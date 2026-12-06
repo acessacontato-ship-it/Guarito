@@ -29,9 +29,22 @@ function urlAutorizacao({ clientId, retorno, estado }) {
 
 // ----- mensagens -----
 const de64 = s => Buffer.from(String(s || ""), "base64url").toString("utf8");
-const semTags = h => String(h).replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, "\n").replace(/<[^>]+>/g, " ")
-  .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&#(\d+);/g, (_, n) => { try { return String.fromCodePoint(+n); } catch (e) { return " "; } });
-const arrumar = t => String(t).replace(/\r/g, "").replace(/[ \t ​‌͏]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+// Entidades de HTML (&zwnj; &nbsp; &aacute; &#8204; &#x200c;) viram o caractere de verdade, também no texto puro: muita loja manda assim.
+const NOMES = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", zwnj: "", zwj: "", shy: "", lrm: "", rlm: "", ensp: " ", emsp: " ", thinsp: " ", ndash: "–", mdash: "—",
+  hellip: "…", laquo: "«", raquo: "»", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", bull: "•", middot: "·", copy: "©", reg: "®", trade: "™", deg: "°", ordm: "º", ordf: "ª", euro: "€", iexcl: "¡", iquest: "¿", times: "×", rarr: "→", larr: "←" };
+const ACENTO = { acute: "́", grave: "̀", circ: "̂", tilde: "̃", uml: "̈", cedil: "̧" };
+const ponto = n => { try { return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : " "; } catch (e) { return " "; } };
+const entidades = t => String(t)
+  .replace(/&#x([0-9a-f]{1,6});/gi, (_, h) => ponto(parseInt(h, 16))).replace(/&#(\d{1,7});/g, (_, n) => ponto(+n))
+  .replace(/&([a-zA-Z])(acute|grave|circ|tilde|uml|cedil);/g, (_, l, a) => (l + ACENTO[a]).normalize("NFC"))
+  .replace(/&([a-zA-Z]{2,8});/g, (m, n) => (n in NOMES ? NOMES[n] : n.toLowerCase() in NOMES ? NOMES[n.toLowerCase()] : m));
+const semTags = h => String(h).replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, "\n").replace(/<[^>]+>/g, " ");
+// Tira o que não se vê (caracteres de largura zero que as lojas usam para encher a prévia), encurta endereços enormes e junta espaços.
+const arrumar = t => entidades(t).replace(/\r/g, "")
+  .replace(/[­͏؜ᅟᅠ឴឵᠋-᠎​-‏‪-‮⁠-⁤︀-️﻿]/g, "")
+  .replace(/[\t  -   　]/g, " ")
+  .replace(/(https?:\/\/[^\s/<>()\[\]"']+)\/[^\s<>()\[\]"']{48,}/gi, "$1/…")
+  .replace(/ {2,}/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 function achar(parte, tipo, nivel = 0) {
   if (!parte || nivel > 8) return "";
   if (parte.mimeType === tipo && parte.body && parte.body.data && !(parte.filename || "")) return de64(parte.body.data);
