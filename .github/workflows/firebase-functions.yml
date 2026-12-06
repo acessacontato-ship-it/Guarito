@@ -99,3 +99,10 @@ jobs:
           echo "status $S"
           if [ "$S" = 503 ]; then echo "::warning::As funções estão no ar, mas o banco de dados (Firestore) ainda não foi criado no projeto. Sem ele ninguém consegue criar conta."; exit 0; fi
           test "$S" = 401
+      - name: Conferir se a leitura do Gmail está ligada
+        run: |
+          # a volta do Google sem pedido nenhum responde 400 quando as chaves do Gmail estão no servidor e 503 quando faltam
+          S=$(curl -s -o /dev/null -w '%{http_code}' "https://us-central1-escala--velha-joana.cloudfunctions.net/retornogmail")
+          echo "status $S"
+          if [ "$S" = 503 ]; then echo "::warning::A leitura do Gmail está desligada: faltam os segredos GMAIL_CLIENT_ID e GMAIL_CLIENT_SECRET."; exit 0; fi
+          test "$S" = 400
