@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.06-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.06-4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1129,10 +1129,10 @@ let confirmaReal=false, ajBusy=false;
 const haQuanto=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")};
 function renderAjustes(box){
   const temCodigo=!!localStorage.getItem(CODIGO_KEY), ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
-  const st=!real?"":syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="sem_codigo"?"Falta o código de acesso para sincronizar.":syncState==="codigo_errado"?"O código de acesso não confere. Digite de novo abaixo.":syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
+  const st=!real?"":syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="sem_codigo"?"Falta o código de acesso para sincronizar.":syncState==="codigo_errado"?"O código de acesso não confere. Digite de novo abaixo.":syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="banco"?"Por enquanto está guardado só neste aparelho: falta ligar o banco de dados do servidor. Assim que ligar, sincronizo sozinho.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
   box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+
   `<div class="aj cardy"><span class="label">Seus dados</span>${real?
-    `<b>Usando de verdade</b><small>O que você anota fica guardado e aparece igual no tablet, no computador e no celular. ${st}</small>
+    `<b>Usando de verdade</b><small>O que você anota fica guardado${syncState==="banco"?"":" e aparece igual no tablet, no computador e no celular"}. ${st}</small>
      <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="exemplos">Voltar aos exemplos</button></div>`:
     `<b>Vendo exemplos</b><small>As tarefas, contas e e-mails que aparecem agora são de demonstração e reiniciam todo dia. Quando quiser, comece a usar de verdade: os exemplos somem e tudo o que você anotar fica guardado e sincronizado.</small>
      <div class="btns"><button class="btn primary" data-aj="real" ${ajBusy?"disabled":""}>${ajBusy?"Preparando…":confirmaReal?"Confirmar: limpar exemplos e começar":"Começar a usar de verdade"}</button></div>`}</div>
@@ -1378,7 +1378,7 @@ async function pedirSync(dados){
   const codigo=localStorage.getItem(CODIGO_KEY); if(!codigo) return {erro:"sem_codigo"};
   let r; try{r=await fetch(SYNC_URL,{method:"POST",headers:{"content-type":"application/json","x-guarito-codigo":codigo},body:JSON.stringify({dados})})}catch(_){return {erro:"rede"}}
   if(r.status===401){localStorage.removeItem(CODIGO_KEY);return {erro:"codigo_errado"}}
-  if(!r.ok) return {erro:r.status===429?"limite":"servidor"};
+  if(!r.ok) return {erro:r.status===429?"limite":r.status===503||r.status===404?"banco":"servidor"};
   try{return await r.json()}catch(_){return {erro:"servidor"}}}
 function redesenhar(){renderDock(); const ae=document.activeElement, digitando=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&sheet.contains(ae);
   if(openArea&&openArea!=="decor"&&openArea!=="chat"&&!digitando){const b=$("#sheetIn"),sc=b.scrollTop;renderSheet();b.scrollTop=sc}}
@@ -1392,11 +1392,11 @@ async function sync(){
   }finally{syncing=false;if(openArea==="ajustes"&&!sheet.contains(document.activeElement))renderSheet()}}
 // liga o modo "de verdade": se outro aparelho já começou, pega os dados de lá; senão começa limpo
 async function comecarDeVerdade(){
-  const j=await pedirSync({}); if(j.erro) return j.erro;
+  const j=await pedirSync({}); if(j.erro&&j.erro!=="banco") return j.erro;   // sem o banco no servidor, começa guardando só neste aparelho
   real=true; try{localStorage.setItem(MODEKEY,"real")}catch(e){}
   mails=[]; uid=Math.floor(Math.random()*8e8+1e8)*1000; bid=uid+5e5; const guardada=mem;
   unpack(j.dados&&j.dados.real?j.dados:{}); guardada.forEach(m=>{if(!mem.some(x=>x.t===m.t))mem.push({id:uid++,t:m.t,u:0})});
-  shadow.clear(); if(j.dados&&j.dados.real)reshadow(); save(); syncState="ok"; lastSync=Date.now(); return ""}
+  shadow.clear(); if(j.dados&&j.dados.real)reshadow(); save(); syncState=j.erro||"ok"; lastSync=Date.now(); return ""}
 function voltarParaExemplos(){real=false;try{localStorage.setItem(MODEKEY,"exemplos")}catch(e){} location.reload()}
 setInterval(()=>{if(real&&!document.hidden)sync()},75000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return; if(new Date().toDateString()!==now.toDateString()){location.reload();return} if(real)syncSoon(200)});

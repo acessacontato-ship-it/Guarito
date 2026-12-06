@@ -125,6 +125,11 @@ exports.sincronizar = onRequest(
       res.json({ dados });
     } catch (e) {
       if (e && e.grande) return res.status(413).json({ erro: "tamanho" });
+      // banco ainda não criado no projeto (ou API desligada): o app avisa e segue guardando só no aparelho
+      if (e && (e.code === 5 || e.code === 7 || /NOT_FOUND|does not exist|has not been used|is disabled/i.test(String(e.message)))) {
+        console.error("Firestore indisponível", e.code, e.message);
+        return res.status(503).json({ erro: "banco" });
+      }
       console.error("Erro ao sincronizar", e && e.code, e && e.message);
       res.status(500).json({ erro: "interno" });
     }

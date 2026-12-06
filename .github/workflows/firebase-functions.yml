@@ -32,6 +32,8 @@ jobs:
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
       - name: Garantir o banco de dados (Firestore, dentro da cota grátis)
+        # se a conta de publicação não puder criar o banco, o resto segue; o banco é criado uma vez pelo painel do Firebase
+        continue-on-error: true
         run: |
           gcloud auth activate-service-account --key-file="$GOOGLE_APPLICATION_CREDENTIALS" --quiet
           gcloud config set project escala--velha-joana --quiet
@@ -61,10 +63,11 @@ jobs:
           S=000
           for i in 1 2 3 4 5 6; do
             S=$(curl -s -o "$RUNNER_TEMP/resp.json" -w '%{http_code}' -X POST "$URL" -H 'content-type: application/json' -H "x-guarito-codigo: $CODIGO" -d '{"dados":{}}' || true)
-            [ "$S" = 200 ] && break
+            [ "$S" = 200 ] || [ "$S" = 503 ] && break
             sleep 10
           done
           echo "status $S"
+          if [ "$S" = 503 ]; then echo "A função está no ar, mas o banco de dados (Firestore) ainda não foi criado no projeto."; exit 0; fi
           test "$S" = 200
           node -e 'const d=require(process.argv[1]).dados;if(!Array.isArray(d.tasks))process.exit(1);console.log("resposta no formato certo")' "$RUNNER_TEMP/resp.json"
       - name: Conferir que código errado é recusado
