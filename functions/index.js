@@ -203,3 +203,152 @@ exports.conta = onRequest(
     }
   }
 );
+
+/* ---------- Gmail: cada pessoa conecta as contas que quiser (somente leitura) ---------- */
+const G = require("./gmail");
+const RETORNO = "https://us-central1-escala--velha-joana.cloudfunctions.net/retornogmail";
+const temGoogle = () => !!(process.env.GMAIL_CLIENT_ID && process.env.GMAIL_CLIENT_SECRET);
+const gmailDocs = async uid => (await db().collection("guarito_gmail").where("uid", "==", uid).get()).docs;
+const contaPublica = d => ({ id: d.id.split("__").pop(), email: d.data().email, area: d.data().area || "", erro: d.data().erro || "" });
+
+async function pedirToken(campos) {
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: process.env.GMAIL_CLIENT_ID, client_secret: process.env.GMAIL_CLIENT_SECRET, ...campos }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error("token " + r.status); e.revogado = j.error === "invalid_grant"; throw e; }
+  return j;
+}
+async function gmailGet(at, caminho) {
+  const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + caminho, { headers: { authorization: "Bearer " + at } });
+  if (!r.ok) { const e = new Error("gmail " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+// Caixa de entrada dos últimos 14 dias: a lista de ids, quais estão sem ler e o conteúdo só das que o app ainda não tem.
+async function lerCaixa(doc, conhecidos) {
+  const at = (await pedirToken({ grant_type: "refresh_token", refresh_token: G.decifrar(doc.data().rt, process.env.GMAIL_CLIENT_SECRET) })).access_token;
+  const lista = q => gmailGet(at, "messages?maxResults=" + q[1] + "&q=" + encodeURIComponent(q[0]));
+  const [todas, semLer] = await Promise.all([lista(["in:inbox newer_than:14d", 30]), lista(["in:inbox is:unread newer_than:14d", 60])]);
+  const ids = (todas.messages || []).map(m => String(m.id)), abertas = new Set((semLer.messages || []).map(m => String(m.id)));
+  const buscar = ids.filter(id => !conhecidos.has(id)), mensagens = [];
+  for (let i = 0; i < buscar.length; i += 6)
+    mensagens.push(...(await Promise.all(buscar.slice(i, i + 6).map(id => gmailGet(at, "messages/" + id + "?format=full").then(G.resumir).catch(() => null)))));
+  return { ids, naoLidas: ids.filter(id => abertas.has(id)), mensagens: mensagens.filter(Boolean) };
+}
+
+const ultimaLeitura = new Map(); // uma leitura a cada 10 s por pessoa, por instância
+exports.gmail = onRequest(
+  { region: "us-central1", cors: ORIGENS, timeoutSeconds: 60, memory: "256MiB", maxInstances: 2, concurrency: 10 },
+  async (req, res) => {
+    if (req.method !== "POST") return res.status(405).json({ erro: "metodo" });
+    const quem = await quemE(req, res); if (!quem) return;
+    const b = req.body || {}, op = b.op;
+    try {
+      if (op === "contas") return res.json({ ligado: temGoogle(), contas: (await gmailDocs(quem.uid)).map(contaPublica) });
+      if (op === "area" || op === "remover") {
+        if (!/^c[0-9a-f]{16}$/.test(String(b.conta))) return res.status(400).json({ erro: "conta" });
+        const ref = db().collection("guarito_gmail").doc(quem.uid + "__" + b.conta), snap = await ref.get();
+        if (!snap.exists || snap.data().uid !== quem.uid) return res.status(404).json({ erro: "conta" });
+        if (op === "area") {
+          const area = typeof b.area === "string" && /^[a-z][a-z0-9]{0,20}$/.test(b.area) ? b.area : "";
+          await ref.update({ area });
+        } else {
+          // tira também a autorização lá no Google (se não der, a conta sai do Guarito do mesmo jeito)
+          if (temGoogle()) try { await fetch("https://oauth2.googleapis.com/revoke", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: G.decifrar(snap.data().rt, process.env.GMAIL_CLIENT_SECRET) }) }); } catch (e) {}
+          await ref.delete();
+        }
+        return res.json({ contas: (await gmailDocs(quem.uid)).map(contaPublica) });
+      }
+      if (!temGoogle()) return res.status(503).json({ erro: "sem_google" });
+      if (op === "iniciar") {
+        const docs = await gmailDocs(quem.uid);
+        if (docs.length >= G.MAX_CONTAS) return res.status(409).json({ erro: "cheio" });
+        const estados = db().collection("guarito_gmail_estados"), velhos = await estados.where("uid", "==", quem.uid).get();
+        await Promise.all(velhos.docs.filter(d => d.data().ate < Date.now()).map(d => d.ref.delete()));
+        const estado = G.novoEstado();
+        await estados.doc(G.idEstado(estado)).set({ uid: quem.uid, nome: quem.nome, fase: "inicio", ate: Date.now() + 10 * 60000 });
+        return res.json({ url: G.urlAutorizacao({ clientId: process.env.GMAIL_CLIENT_ID, retorno: RETORNO, estado }) });
+      }
+      if (op === "ler") {
+        const agora = Date.now();
+        if (agora - (ultimaLeitura.get(quem.uid) || 0) < 10000) return res.status(429).json({ erro: "calma" });
+        if (ultimaLeitura.size > 500) ultimaLeitura.clear();
+        ultimaLeitura.set(quem.uid, agora);
+        const conhecidos = new Set((Array.isArray(b.conhecidos) ? b.conhecidos : []).slice(0, 600).map(String));
+        const docs = await gmailDocs(quem.uid), caixas = {}, mensagens = [], contas = [];
+        await Promise.all(docs.map(async d => {
+          const c = contaPublica(d);
+          try {
+            const r = await lerCaixa(d, conhecidos);
+            caixas[c.id] = { ids: r.ids, naoLidas: r.naoLidas };
+            for (const m of r.mensagens) mensagens.push({ ...m, conta: c.id });
+            if (c.erro) { c.erro = ""; await d.ref.update({ erro: "" }); }
+          } catch (e) {
+            // autorização retirada ou vencida: a pessoa conecta de novo; outros erros são passageiros
+            c.erro = e.revogado || e.status === 401 || e.status === 403 ? "reconectar" : "agora";
+            console.error("Erro ao ler caixa", e.message);
+            if (c.erro === "reconectar") await d.ref.update({ erro: "reconectar" });
+          }
+          contas.push(c);
+        }));
+        return res.json({ contas: contas.sort((x, y) => x.email.localeCompare(y.email)), caixas, mensagens });
+      }
+      return res.status(400).json({ erro: "op" });
+    } catch (e) {
+      if (semBanco(e)) return res.status(503).json({ erro: "banco" });
+      console.error("Erro em gmail", e && e.code, e && e.message);
+      res.status(500).json({ erro: "interno" });
+    }
+  }
+);
+
+// Volta do Google depois que a pessoa autoriza. Primeiro mostra o que vai ser conectado e a quem; só grava depois do "Conectar".
+exports.retornogmail = onRequest(
+  { region: "us-central1", timeoutSeconds: 30, memory: "256MiB", maxInstances: 2, concurrency: 10 },
+  async (req, res) => {
+    res.set({ "cache-control": "no-store", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "x-content-type-options": "nosniff",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" });
+    const pagina = (status, titulo, texto, extra) => res.status(status).type("html").send(G.pagina(titulo, texto, extra));
+    const falha = (status, texto) => pagina(status, "Não deu certo", `<p>${texto}</p><p>Volte ao Guarito e toque de novo em conectar.</p>`);
+    try {
+      if (!temGoogle()) return falha(503, "A conexão com o Gmail ainda não foi ligada no servidor.");
+      const estados = db().collection("guarito_gmail_estados");
+      if (req.method === "GET") {
+        if (req.query.error) return pagina(200, "Conexão cancelada", "<p>Nada foi conectado. Pode fechar esta página.</p>");
+        const estado = String(req.query.state || ""), code = String(req.query.code || "");
+        if (estado.length < 20 || !code) return falha(400, "O pedido chegou incompleto.");
+        const ref = estados.doc(G.idEstado(estado)), snap = await ref.get(), e = snap.exists && snap.data();
+        if (!e || e.fase !== "inicio" || e.ate < Date.now()) return falha(400, "Este pedido de conexão venceu ou já foi usado.");
+        let tok;
+        try { tok = await pedirToken({ grant_type: "authorization_code", code, redirect_uri: RETORNO }); } catch (err) { await ref.delete(); return falha(400, "O Google não confirmou a autorização."); }
+        if (!tok.refresh_token || !String(tok.scope || "").includes(G.ESCOPO)) { await ref.delete(); return falha(400, "Faltou marcar a permissão de leitura dos e-mails na tela do Google."); }
+        const email = String((await gmailGet(tok.access_token, "profile")).emailAddress || "").toLowerCase();
+        if (!email) { await ref.delete(); return falha(400, "Não consegui identificar a conta de e-mail."); }
+        await ref.update({ fase: "confirmar", email, rt: G.cifrar(tok.refresh_token, process.env.GMAIL_CLIENT_SECRET), ate: Date.now() + 10 * 60000 });
+        return pagina(200, "Conectar esta conta?", `<p>O Guarito de <b>${G.esc(e.nome)}</b> (usuário ${G.esc(e.uid)}) vai poder <b>ler</b> os e-mails de <b>${G.esc(email)}</b>.</p><p>Ele não envia, não apaga e não muda nada na conta.</p>`,
+          `<form method="post" action="${RETORNO}"><input type="hidden" name="estado" value="${G.esc(estado)}"><button>Conectar</button></form><small>Se não foi você que pediu isso no seu Guarito, é só fechar esta página.</small>`);
+      }
+      if (req.method === "POST") {
+        const estado = String((req.body && req.body.estado) || "");
+        if (estado.length < 20) return falha(400, "O pedido chegou incompleto.");
+        const ref = estados.doc(G.idEstado(estado));
+        const r = await db().runTransaction(async tx => {
+          const snap = await tx.get(ref), e = snap.exists && snap.data();
+          if (!e || e.fase !== "confirmar" || e.ate < Date.now()) return "vencido";
+          const conta = db().collection("guarito_gmail").doc(e.uid + "__" + G.idConta(e.email)), atual = await tx.get(conta);
+          const todas = await tx.get(db().collection("guarito_gmail").where("uid", "==", e.uid));
+          tx.delete(ref);
+          if (!atual.exists && todas.size >= G.MAX_CONTAS) return "cheio";
+          tx.set(conta, { uid: e.uid, email: e.email, rt: e.rt, area: atual.exists ? atual.data().area || "" : "", erro: "", criado: atual.exists ? atual.data().criado || Date.now() : Date.now() });
+          return "";
+        });
+        if (r === "vencido") return falha(400, "Este pedido de conexão venceu ou já foi usado.");
+        if (r === "cheio") return falha(409, `Já existem ${G.MAX_CONTAS} contas conectadas. Tire uma em E-mails para conectar outra.`);
+        return pagina(200, "Conta conectada!", "<p>Pode fechar esta página e voltar para o Guarito. Os e-mails aparecem lá em instantes.</p>");
+      }
+      return falha(405, "Pedido inválido.");
+    } catch (e) {
+      console.error("Erro em retornogmail", e && e.code, e && e.message);
+      return falha(semBanco(e) ? 503 : 500, "Tive um problema do meu lado.");
+    }
+  }
+);

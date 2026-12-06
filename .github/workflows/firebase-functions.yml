@@ -20,10 +20,19 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GUARITO_CODIGO: ${{ secrets.GUARITO_CODIGO }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
         run: |
           test -n "$ANTHROPIC_API_KEY" || { echo "Falta o segredo ANTHROPIC_API_KEY"; exit 1; }
           test -n "$GUARITO_CODIGO" || { echo "Falta o segredo GUARITO_CODIGO"; exit 1; }
           printf 'ANTHROPIC_API_KEY=%s\nGUARITO_CODIGO=%s\n' "$ANTHROPIC_API_KEY" "$GUARITO_CODIGO" > .env
+          # leitura do Gmail: só liga quando os dois segredos do cliente Google existirem
+          if [ -n "$GMAIL_CLIENT_ID" ] && [ -n "$GMAIL_CLIENT_SECRET" ]; then
+            printf 'GMAIL_CLIENT_ID=%s\nGMAIL_CLIENT_SECRET=%s\n' "$GMAIL_CLIENT_ID" "$GMAIL_CLIENT_SECRET" >> .env
+            echo "Leitura do Gmail: ligada"
+          else
+            echo "Leitura do Gmail: ainda sem os segredos GMAIL_CLIENT_ID e GMAIL_CLIENT_SECRET"
+          fi
       - name: Credencial do Firebase
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -58,7 +67,7 @@ jobs:
       - name: Conferir que sem sessão ninguém conversa nem sincroniza
         run: |
           BASE=https://us-central1-escala--velha-joana.cloudfunctions.net
-          for F in conversar sincronizar; do
+          for F in conversar sincronizar gmail; do
             S=000
             for i in 1 2 3 4 5 6; do
               S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/$F" -H 'content-type: application/json' -d '{}' || true)
