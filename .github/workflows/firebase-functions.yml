@@ -77,3 +77,11 @@ jobs:
             echo "$F: status $S"
             test "$S" = 401
           done
+      - name: Conferir que o código certo é aceito na conversa (sem gastar créditos)
+        env:
+          CODIGO: ${{ secrets.GUARITO_CODIGO }}
+        run: |
+          # conversa vazia: com o código certo a função responde 400 (pedido sem mensagens) em vez de 401
+          S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://us-central1-escala--velha-joana.cloudfunctions.net/conversar" -H 'content-type: application/json' -H "x-guarito-codigo: $CODIGO" -d '{"messages":[]}')
+          echo "status $S"
+          test "$S" = 400
