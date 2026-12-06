@@ -31,6 +31,46 @@ jobs:
           test -n "$SA" || { echo "Falta o segredo FIREBASE_SERVICE_ACCOUNT"; exit 1; }
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+      - name: Garantir o banco de dados (Firestore, dentro da cota grátis)
+        run: |
+          gcloud auth activate-service-account --key-file="$GOOGLE_APPLICATION_CREDENTIALS" --quiet
+          gcloud config set project escala--velha-joana --quiet
+          gcloud services enable firestore.googleapis.com --quiet || echo "Não consegui ligar a API (pode já estar ligada)"
+          if TIPO=$(gcloud firestore databases describe --database="(default)" --format="value(type)" 2>/dev/null); then
+            echo "Banco já existe: $TIPO"
+            test "$TIPO" = "FIRESTORE_NATIVE" || { echo "O banco existe, mas não está no modo nativo do Firestore"; exit 1; }
+          else
+            gcloud firestore databases create --database="(default)" --location=nam5 --type=firestore-native --quiet
+          fi
+      - name: Conferir se o banco está fechado para acesso direto (só a função pode ler e gravar)
+        continue-on-error: true
+        run: |
+          TOKEN=$(gcloud auth print-access-token)
+          REGRA=$(curl -s -H "Authorization: Bearer $TOKEN" "https://firebaserules.googleapis.com/v1/projects/escala--velha-joana/releases/cloud.firestore" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).rulesetName||"")}catch(e){console.log("")}})')
+          if [ -z "$REGRA" ]; then echo "Sem regras publicadas: o acesso direto fica negado."; exit 0; fi
+          curl -s -H "Authorization: Bearer $TOKEN" "https://firebaserules.googleapis.com/v1/$REGRA" > "$RUNNER_TEMP/regras.json"
+          node -e 'const r=require(process.argv[1]);const t=((r.source||{}).files||[]).map(f=>f.content).join("\n").replace(/\/\/.*$/gm,"");const aberta=/allow[^;]*:\s*if\s+true/.test(t)||/allow[^;]*:\s*if\s+request\.time\s*</.test(t)||/allow\s+[a-z, ]+;/.test(t);console.log(aberta?"ATENCAO: as regras do banco parecem abertas":"Regras do banco fechadas ou restritas");process.exit(aberta?1:0)' "$RUNNER_TEMP/regras.json"
       - name: Publicar
         # --force também liga a limpeza automática das imagens antigas (evita custo de armazenamento)
         run: npx -y firebase-tools@latest deploy --only functions --project escala--velha-joana --force --non-interactive
+      - name: Conferir a sincronização (sem mostrar dados)
+        env:
+          CODIGO: ${{ secrets.GUARITO_CODIGO }}
+        run: |
+          URL=https://us-central1-escala--velha-joana.cloudfunctions.net/sincronizar
+          S=000
+          for i in 1 2 3 4 5 6; do
+            S=$(curl -s -o "$RUNNER_TEMP/resp.json" -w '%{http_code}' -X POST "$URL" -H 'content-type: application/json' -H "x-guarito-codigo: $CODIGO" -d '{"dados":{}}' || true)
+            [ "$S" = 200 ] && break
+            sleep 10
+          done
+          echo "status $S"
+          test "$S" = 200
+          node -e 'const d=require(process.argv[1]).dados;if(!Array.isArray(d.tasks))process.exit(1);console.log("resposta no formato certo")' "$RUNNER_TEMP/resp.json"
+      - name: Conferir que código errado é recusado
+        run: |
+          for F in conversar sincronizar; do
+            S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://us-central1-escala--velha-joana.cloudfunctions.net/$F" -H 'content-type: application/json' -H 'x-guarito-codigo: codigo-errado' -d '{}')
+            echo "$F: status $S"
+            test "$S" = 401
+          done
