@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-7"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -413,7 +413,8 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .paws i:first-child{left:0}.paws i:last-child{right:0;background:linear-gradient(200deg,#7a78ff,#35d6cf)}
 .app.peek.open .paws i{transform:none;transition-delay:.5s}
 .sheet-in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:30px 18px 22px;border-radius:inherit;scrollbar-width:thin;display:flex;flex-direction:column;gap:16px}
-.sheet-in>*{flex:none}
+.sheet-in>*,.sheet-in>.cols>*{flex:none}
+.cols{display:contents}
 .sh-head{display:flex;align-items:center;gap:12px}
 .sh-head>div{flex:1;min-width:0}
 .sh-head h2{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em}
@@ -492,6 +493,8 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .mday.today b{background:var(--acc);color:#fff;font-weight:700}
 .mday[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
 .mday .dd{align-self:flex-start}
+.agbar{display:contents}.mhead.soamplo,.mevs{display:none}
+.mevs em{font-style:normal;font-size:10.5px;font-weight:500;line-height:15px;height:15px;width:100%;padding:0 5px;border-radius:6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 20%,transparent);color:color-mix(in srgb,var(--c) 42%,var(--ink))}
 .ev{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2)}
 .ev.new{animation:rise .5s var(--spring)}
 .ev .bar{width:4px;align-self:stretch;border-radius:2px}
@@ -677,12 +680,26 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .app.amplo .hello .hchip{pointer-events:none}
 .app.amplo .bubble{z-index:9;max-width:min(300px,calc(100% - 32px))}
 .app.amplo .sheet-in{padding:22px 24px}
-.app.amplo .sheet-in.c2{display:block;column-count:2;column-gap:20px}
-.app.amplo .sheet-in.c2>*{break-inside:avoid;margin-bottom:16px}
-.app.amplo .sheet-in.c2>.sh-head{column-span:all;margin-bottom:18px}
-.app.amplo .sheet-in.c2>.mails,.app.amplo .sheet-in.c2>.tasks{break-inside:auto}
-.app.amplo .sheet-in.c2>.mails>*,.app.amplo .sheet-in.c2>.tasks>*{break-inside:avoid}
-.app.amplo .sheet-in:not(.c2)>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+.app.amplo .sheet-in.c2>.cols{display:block;column-count:2;column-gap:20px}
+.app.amplo .sheet-in.c2>.cols>*{break-inside:avoid;margin-bottom:16px}
+.app.amplo .sheet-in.c2>.cols>.sh-head{column-span:all;margin-bottom:18px}
+.app.amplo .sheet-in.c2>.cols>.mails,.app.amplo .sheet-in.c2>.cols>.tasks{break-inside:auto}
+.app.amplo .sheet-in.c2>.cols>.mails>*,.app.amplo .sheet-in.c2>.cols>.tasks>*{break-inside:avoid}
+.app.amplo .sheet{container-type:size}
+.app.amplo .agbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.app.amplo .agbar .mhead{order:-1;flex:1;min-width:0;display:flex;justify-content:flex-start;gap:12px}
+.app.amplo .agbar .mhead h3{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.amplo .agbar .mhead .btn{width:34px;height:34px;min-height:0;font-size:18px}
+.app.amplo .agbar .seg{flex:none;width:188px;padding:3px;border-radius:18px}
+.app.amplo .agbar .seg button{height:30px;font-size:13.5px;border-radius:15px}
+.app.amplo .sheet-in.c2>.cols>.agbar,.app.amplo .sheet-in.c2>.cols>.month,.app.amplo .sheet-in.c2>.cols>.week{column-span:all}
+.app.amplo .month .wk{padding:6px 0}
+.app.amplo .mday{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:3px 4px;padding:4px 5px 5px;min-height:0;height:62px}
+@supports (height:1cqh){.app.amplo .mday{height:clamp(58px,calc((100cqh - 262px)/var(--rows,5)),112px)}}
+.app.amplo .mday b{grid-column:2;grid-row:1;width:22px;height:22px;font-size:13px}
+.app.amplo .mday .dd{grid-column:1;grid-row:1;align-self:center;padding-left:2px}
+.app.amplo .mday .mevs{grid-column:1/-1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:2px 8px;min-width:0;min-height:0;overflow:hidden}
+.app.amplo .sheet-in:not(.c2)>*,.app.amplo .sheet-in:not(.c2)>.cols>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 
 /* tela externa do Flip */
 .flipview{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding:18px var(--gr) 24px var(--gl);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);animation:fade .35s}
@@ -1323,6 +1340,13 @@ function taskRow(t,isNew){const di=dueInfo(t);
 
 let fresh=new Set();
 function renderSheet(){
+  pintaFolha(); const k=openArea, box=$("#sheetIn");
+  /* o conteúdo das folhas em lista fica dentro de .cols: é ele que vira duas colunas na tela larga, e a folha continua rolando para baixo */
+  if(k&&(k in AREAS||["agenda","contas","ajustes","email"].includes(k))&&!box.querySelector(":scope>.cols")){
+    const ae=document.activeElement, d=document.createElement("div"); d.className="cols"; d.append(...box.childNodes); box.append(d);
+    if(ae&&ae!==document.activeElement&&box.contains(ae)) try{ae.focus({preventScroll:true})}catch(e){}}
+}
+function pintaFolha(){
   const k=openArea, box=$("#sheetIn");
   if(!k) return;
   if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","ajustes"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
@@ -1561,12 +1585,12 @@ function renderAgenda(box){
     const off0=Math.round((first-now)/DAY)-first.getDay();
     const rows=Math.ceil((first.getDay()+new Date(sel.getFullYear(),sel.getMonth()+1,0).getDate())/7);
     const cells=[...Array(rows*7)].map((_,i)=>off0+i);
-    grid=`<div class="mhead"><h3>${(m=>m.charAt(0).toUpperCase()+m.slice(1))(sel.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}))}</h3><div class="btns"><button class="btn" data-mstep="-1" aria-label="Mês anterior">‹</button><button class="btn" data-mstep="1" aria-label="Próximo mês">›</button></div></div>
-    <div class="month">${["dom","seg","ter","qua","qui","sex","sáb"].map(w=>`<span class="wk">${w}</span>`).join("")}${cells.map(d=>{const dt=at(d),dots=events.filter(e=>e.d===d).map(e=>e.a);
-      return `<button class="mday${dt.getMonth()!==sel.getMonth()?" out":""}${d===0?" today":""}" data-day="${d}" aria-pressed="${d===selDay}" aria-label="${dt.getDate()} de ${dt.toLocaleDateString("pt-BR",{month:"long"})}${dots.length?`, ${dots.length} compromisso${dots.length>1?"s":""}`:""}"><b>${dt.getDate()}</b><span class="dd">${dots.slice(0,4).map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span></button>`}).join("")}</div>`;
+    grid=`<div class="agbar">${seg}<div class="mhead"><h3>${(m=>m.charAt(0).toUpperCase()+m.slice(1))(sel.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}))}</h3><div class="btns"><button class="btn" data-mstep="-1" aria-label="Mês anterior">‹</button><button class="btn" data-mstep="1" aria-label="Próximo mês">›</button></div></div></div>
+    <div class="month" style="--rows:${rows}">${["dom","seg","ter","qua","qui","sex","sáb"].map(w=>`<span class="wk">${w}</span>`).join("")}${cells.map(d=>{const dt=at(d),doDia=events.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t)),dots=doDia.map(e=>e.a);
+      return `<button class="mday${dt.getMonth()!==sel.getMonth()?" out":""}${d===0?" today":""}" data-day="${d}" aria-pressed="${d===selDay}" aria-label="${dt.getDate()} de ${dt.toLocaleDateString("pt-BR",{month:"long"})}${dots.length?`, ${dots.length} compromisso${dots.length>1?"s":""}`:""}"><b>${dt.getDate()}</b><span class="dd">${dots.slice(0,4).map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span><span class="mevs" aria-hidden="true">${doDia.slice(0,4).map(e=>`<em style="--c:var(--${e.a})">${esc(e.title)}</em>`).join("")}</span></button>`}).join("")}</div>`;
   }
-  box.innerHTML=head("agenda","Agenda",(n=>n.length>1?esc(n.slice(0,-1).join(", ")+" e "+n.at(-1))+" juntos":n.length?"Compromissos de "+esc(n[0]):"Seus compromissos")(Object.values(AREAS).map(a=>a.name)))+seg+(calView==="mes"?grid:
-  `<div class="week">${days.map(d=>{const dt=at(d),dots=[...new Set(events.filter(e=>e.d===d).map(e=>e.a))];
+  box.innerHTML=head("agenda","Agenda",(n=>n.length>1?esc(n.slice(0,-1).join(", ")+" e "+n.at(-1))+" juntos":n.length?"Compromissos de "+esc(n[0]):"Seus compromissos")(Object.values(AREAS).map(a=>a.name)))+(calView==="mes"?grid:
+  `<div class="agbar">${seg}<div class="mhead soamplo"><h3>${(([a,b])=>a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${b.toLocaleDateString("pt-BR",{month:"long"})}`:`${a.getDate()} de ${a.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")} a ${b.getDate()} de ${b.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}`)([at(days[0]),at(days[6])])}</h3></div></div><div class="week">${days.map(d=>{const dt=at(d),dots=[...new Set(events.filter(e=>e.d===d).map(e=>e.a))];
     return `<button class="day${d===0?" today":""}" data-day="${d}" aria-pressed="${d===selDay}"><small>${wd(dt)}</small><b>${dt.getDate()}</b><span class="dd">${dots.map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span></button>`}).join("")}</div>`)+`
   <div class="tasks"><span class="label">${label}</span>${evs.map(e=>`<div class="ev${e.fresh?" new":""}"><span class="bar" style="background:var(--${e.a})"></span><span class="tm">${esc(e.t)}</span><div><b>${esc(e.title)}</b><small>${esc(AREAS[e.a].name)}${e.where?" · "+esc(e.where):""}</small></div><button class="del" data-delev="${e.id}" aria-label="Apagar compromisso">${IC.trash}</button></div>`).join("")||`<div class="empty">Nenhum compromisso neste dia.</div>`}</div>
   <form class="evadd" id="evForm"><input type="text" id="evTitle" placeholder="Novo compromisso ${selDay===0?"para hoje":selDay===1?"para amanhã":"em "+at(selDay).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")}" aria-label="Novo compromisso" autocomplete="off" maxlength="80">
