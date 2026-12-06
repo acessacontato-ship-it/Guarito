@@ -3,8 +3,9 @@ const DIA = 864e5;
 const txt = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 const num = v => (typeof v === "number" && isFinite(v) ? v : 0);
 const data = v => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
-const AREAS = ["guara", "acessa", "ufj", "pessoal"];
-const area = v => (AREAS.includes(v) ? v : "pessoal");
+// cada pessoa cadastra as próprias áreas; aqui só se confere o formato da chave (o app corrige uma chave que não exista mais)
+const area = v => (typeof v === "string" && /^[a-z][a-z0-9]{0,20}$/.test(v) ? v : "");
+const palavra = (v, padrao) => (typeof v === "string" && /^[a-z]{1,12}$/.test(v) ? v : padrao);
 
 // Só passam os campos conhecidos, com tipo e tamanho conferidos.
 const FORMAS = {
@@ -12,6 +13,7 @@ const FORMAS = {
   events: e => ({ id: e.id, a: area(e.a), date: data(e.date), t: /^\d{2}:\d{2}$/.test(e.t) ? e.t : "00:00", title: txt(e.title, 120), where: txt(e.where, 120), u: num(e.u) }),
   bills: b => ({ id: b.id, kind: ["boleto", "fatura", "assinatura"].includes(b.kind) ? b.kind : "boleto", name: txt(b.name, 120), src: txt(b.src, 60), val: num(b.val), date: data(b.date), code: txt(b.code, 120), paid: b.paid ? 1 : 0, u: num(b.u) }),
   mem: m => ({ id: m.id, t: txt(m.t, 300), u: num(m.u) }),
+  areas: a => ({ id: a.id, name: txt(a.name, 40).trim() || "Área", ic: palavra(a.ic, "estrela"), cor: palavra(a.cor, "pessoal"), o: num(a.o), u: num(a.u) }),
 };
 const COLS = Object.keys(FORMAS);
 const idOk = id => Number.isSafeInteger(id) && id > 0;

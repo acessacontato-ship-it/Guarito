@@ -55,33 +55,38 @@ jobs:
       - name: Publicar
         # --force também liga a limpeza automática das imagens antigas (evita custo de armazenamento)
         run: npx -y firebase-tools@latest deploy --only functions --project escala--velha-joana --force --non-interactive
-      - name: Conferir a sincronização (sem mostrar dados)
-        env:
-          CODIGO: ${{ secrets.GUARITO_CODIGO }}
+      - name: Conferir que sem sessão ninguém conversa nem sincroniza
         run: |
-          URL=https://us-central1-escala--velha-joana.cloudfunctions.net/sincronizar
-          S=000
-          for i in 1 2 3 4 5 6; do
-            S=$(curl -s -o "$RUNNER_TEMP/resp.json" -w '%{http_code}' -X POST "$URL" -H 'content-type: application/json' -H "x-guarito-codigo: $CODIGO" -d '{"dados":{}}' || true)
-            [ "$S" = 200 ] || [ "$S" = 503 ] && break
-            sleep 10
-          done
-          echo "status $S"
-          if [ "$S" = 503 ]; then echo "A função está no ar, mas o banco de dados (Firestore) ainda não foi criado no projeto."; exit 0; fi
-          test "$S" = 200
-          node -e 'const d=require(process.argv[1]).dados;if(!Array.isArray(d.tasks))process.exit(1);console.log("resposta no formato certo")' "$RUNNER_TEMP/resp.json"
-      - name: Conferir que código errado é recusado
-        run: |
+          BASE=https://us-central1-escala--velha-joana.cloudfunctions.net
           for F in conversar sincronizar; do
-            S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://us-central1-escala--velha-joana.cloudfunctions.net/$F" -H 'content-type: application/json' -H 'x-guarito-codigo: codigo-errado' -d '{}')
+            S=000
+            for i in 1 2 3 4 5 6; do
+              S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/$F" -H 'content-type: application/json' -d '{}' || true)
+              [ "$S" = 401 ] && break
+              sleep 10
+            done
             echo "$F: status $S"
             test "$S" = 401
           done
-      - name: Conferir que o código certo é aceito na conversa (sem gastar créditos)
+      - name: Conferir a criação de conta (sem criar nenhuma e sem mostrar dados)
         env:
           CODIGO: ${{ secrets.GUARITO_CODIGO }}
         run: |
-          # conversa vazia: com o código certo a função responde 400 (pedido sem mensagens) em vez de 401
-          S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://us-central1-escala--velha-joana.cloudfunctions.net/conversar" -H 'content-type: application/json' -H "x-guarito-codigo: $CODIGO" -d '{"messages":[]}')
-          echo "status $S"
+          URL=https://us-central1-escala--velha-joana.cloudfunctions.net/conta
+          # código da equipe errado: recusado
+          S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL" -H 'content-type: application/json' -d '{"op":"criar","usuario":"conferencia","nome":"Conferencia","senha":"senha-de-conferencia","codigo":"codigo-errado"}')
+          echo "código errado: status $S"
+          test "$S" = 401
+          # código certo com usuário inválido: passa pelo código e para na validação (400), sem criar conta
+          node -e 'require("fs").writeFileSync(process.argv[1],JSON.stringify({op:"criar",usuario:"x",nome:"Conferencia",senha:"senha-de-conferencia",codigo:process.env.CODIGO}))' "$RUNNER_TEMP/corpo.json"
+          S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL" -H 'content-type: application/json' --data-binary "@$RUNNER_TEMP/corpo.json")
+          rm -f "$RUNNER_TEMP/corpo.json"
+          echo "código certo: status $S"
           test "$S" = 400
+      - name: Conferir se o banco de dados responde
+        run: |
+          # entrar com um usuário que não existe: 401 quando o banco responde, 503 quando o Firestore ainda não foi criado
+          S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://us-central1-escala--velha-joana.cloudfunctions.net/conta" -H 'content-type: application/json' -d '{"op":"entrar","usuario":"conferencia-nao-existe","senha":"senha-de-conferencia"}')
+          echo "status $S"
+          if [ "$S" = 503 ]; then echo "::warning::As funções estão no ar, mas o banco de dados (Firestore) ainda não foi criado no projeto. Sem ele ninguém consegue criar conta."; exit 0; fi
+          test "$S" = 401
