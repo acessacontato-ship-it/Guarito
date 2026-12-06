@@ -1,0 +1,36 @@
+name: Publicar funções no Firebase
+on:
+  push:
+    branches: [main]
+    paths: ["functions/**", "firebase.json", ".firebaserc", ".github/workflows/firebase-functions.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Instalar dependências
+        run: npm install --omit=dev
+        working-directory: functions
+      - name: Gravar configuração (chaves vêm dos segredos do GitHub)
+        working-directory: functions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GUARITO_CODIGO: ${{ secrets.GUARITO_CODIGO }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Falta o segredo ANTHROPIC_API_KEY"; exit 1; }
+          test -n "$GUARITO_CODIGO" || { echo "Falta o segredo GUARITO_CODIGO"; exit 1; }
+          printf 'ANTHROPIC_API_KEY=%s\nGUARITO_CODIGO=%s\n' "$ANTHROPIC_API_KEY" "$GUARITO_CODIGO" > .env
+      - name: Credencial do Firebase
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$SA" || { echo "Falta o segredo FIREBASE_SERVICE_ACCOUNT"; exit 1; }
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+      - name: Publicar
+        # --force também liga a limpeza automática das imagens antigas (evita custo de armazenamento)
+        run: npx -y firebase-tools@latest deploy --only functions --project escala--velha-joana --force --non-interactive
