@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -317,6 +317,16 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .cerr{margin:0;font-size:13.5px;font-weight:600;color:var(--late)}
 /* boas-vindas e áreas de cada pessoa */
 .app.inicio .dock{opacity:0;pointer-events:none}
+/* antes de entrar: só o olá e o convite, sem dados de ninguém */
+.app.fora .dock,.app.fora .calbtn,.app.fora #helloChip{display:none}
+.app.fora .hello p{max-width:24ch}
+.hconta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hconta[hidden]{display:none}
+.hconta .hchip{margin-top:0;height:46px;padding:0 24px;border-radius:23px;font-size:16px}
+.hconta .hchip.cheio{background:var(--ink);color:var(--solid);box-shadow:0 8px 22px -10px rgba(30,20,60,.55)}
+.app.fora.mini:has(.bubble.show) .hello{opacity:1}
+.app.mini .hconta{margin-top:8px;gap:8px}
+.app.mini .hconta .hchip{height:36px;padding:0 16px;font-size:14px}
 .ini{display:flex;flex-direction:column;gap:14px;padding:6px 4px 4px}
 .ini h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.02em}
 .ini p{margin:0;color:var(--mut);font-size:15px}
@@ -750,7 +760,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
     <button class="calbtn glass" data-open="agenda" aria-label="Abrir a agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg></button>
     <b id="today"></b>
   </header>
-  <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button> <button class="hchip glass" data-open="ajustes" id="helloLogin" hidden>Entrar</button></div>
+  <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <div class="bubble glass" id="bubble" role="status"></div>
   <div class="decobar glass" id="decobar" hidden></div>
 
@@ -956,6 +966,7 @@ function save(){
 function registrar(t){logs.unshift({id:uid++,t:String(t).slice(0,200),ts:Date.now()});logs=logs.slice(0,100)}
 
 const app=$("#app"), scene=$("#scene"), mascot=$("#mascot"), bubble=$("#bubble"), sheet=$("#sheet");
+app.classList.toggle("fora",!real);
 {const d=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});$("#today").textContent=(d.charAt(0).toUpperCase()+d.slice(1)).replace("-feira","")}
 $("#calMonth").textContent=new Date().toLocaleDateString("pt-BR",{month:"short"}).replace(".","").toUpperCase();
 
@@ -1075,7 +1086,7 @@ function poke(){
   B.kick(1.2);
   if(cur==="sleep"){setState("stretch",1600);say("Acordei! Em que posso ajudar?");return}
   if(isPeek()){setState("cheer",700);return}
-  const a=[["wave",2400,greet()],["cheer",900,"Eba! Vamos nessa."],["spin",1000,homeAlert()]][pokeN++%3];
+  const a=[["wave",2400,greet()],["cheer",900,real?"Eba! Vamos nessa.":"Que bom ver você por aqui!"],["spin",1000,homeAlert()]][pokeN++%3];
   setState(a[0],a[1]);say(a[2])}
 
 function dueInfo(t){
@@ -1132,6 +1143,7 @@ const compraNome=c=>c.x.item||`Pedido ${c.x.loja}`;
 const dueTxt=d=>d<0?(d===-1?"venceu ontem":`venceu há ${-d} dias`):d===0?"vence hoje":d===1?"vence amanhã":d<7?"vence "+at(d).toLocaleDateString("pt-BR",{weekday:"long"}):`vence em ${d} dias`;
 const billsDue=()=>bills.filter(x=>!x.paid&&x.kind!=="assinatura");
 function homeAlert(){
+  if(!real) return "Toque em Entrar para a gente começar.";
   const av=avisos().find(m=>m.unread); if(av) return `${esc(lerEmail(av).titulo)} em ${esc(ACCTS[av.a].name)}: vale conferir. <button data-gomail="${av.id}">Ver</button>`;
   const cu=compras().find(c=>c.x.urgente&&c.m.unread); if(cu) return `${esc(cu.x.loja)}: “${esc(compraNome(cu))}” ${cu.x.fase==="taxa"?"está com imposto a pagar":cu.x.fase==="problema"?"precisa de atenção":cu.x.faseTxt}. <button data-open="contas" data-bf="compras">Ver</button>`;
   const t=tasks.filter(t=>!t.d&&t.due!=null).sort((a,b)=>a.due-b.due)[0];
@@ -1142,12 +1154,14 @@ function homeAlert(){
   return `${esc(AREAS[t.a].name)}: “${esc(t.t)}” ${when}. <button data-open="${t.a}">Ver</button>`;
 }
 const hello=()=>{const h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"};
-function greet(){const n=events.filter(e=>e.d===0).length;return `${hello()}, ${NOME}! Hoje tem ${n} compromisso${n!==1?"s":""}.`}
+function greet(){if(!real)return "Olá! Eu sou o Guarito.";const n=events.filter(e=>e.d===0).length;return `${hello()}, ${NOME}! Hoje tem ${n} compromisso${n!==1?"s":""}.`}
 function renderHello(){
+  $("#helloLogin").hidden=real;
+  if(!real){$("#helloT").textContent="Olá!";$("#helloS").textContent="Eu sou o Guarito, seu assistente. Entre para a gente começar.";return}
   const cs=cards().filter(x=>!x.end), nu=cs.filter(x=>!seenCards.has(x.id)).length;
   $("#helloChip").innerHTML=`${IC.resumo}Resumo do dia${nu?`<i>${nu}</i>`:""}`;
   const n=events.filter(e=>e.d===0).length, p=tasks.filter(t=>!t.d&&t.due!=null&&t.due<=1).length;
-  $("#helloT").textContent=hello()+", "+NOME+"."; $("#helloLogin").hidden=real;
+  $("#helloT").textContent=hello()+", "+NOME+".";
   const b=billsDue().filter(x=>x.due<=2).length, parts=[`${n} compromisso${n!==1?"s":""}`];
   if(p) parts.push(`${p} prazo${p!==1?"s":""}`); if(b) parts.push(`${b} conta${b!==1?"s":""}`);
   $("#helloS").textContent="Hoje tem "+(parts.length>1?parts.slice(0,-1).join(", ")+" e "+parts.at(-1):parts[0])+(p||b?" por perto.":" e nada apertado.");
@@ -1186,6 +1200,7 @@ let calView="semana", mailFilter="todos", openMail=null, draftBusy=false;
 let iniPasso=0, iniSel=[], iniMsg="", iniT=[], delArea=null;
 const WORKSPOT={resumo:0,guara:-30,acessa:0,ufj:0,pessoal:30,agenda:-30,email:0,contas:0,chat:0};
 function openSheet(k){
+  if(!real&&k!=="ajustes") return;                       // sem entrar só existe a folha da conta
   if(real&&!areas.length) k="inicio";                    // primeiro acesso: antes de tudo, as áreas
   else if(k==="inicio"||(!AREAS[k]&&!(k in MNAME)&&k!=="chat")) return;
   toggleMenu(false); app.classList.toggle("inicio",k==="inicio");
@@ -1206,7 +1221,7 @@ function openSheet(k){
   else hush();
 }
 function closeSheet(){if(openArea==="inicio"&&real&&!areas.length)return;iniLimpa();app.classList.remove("inicio");openArea=null;openMail=null;selId=null;app.classList.remove("open","decor","chat","resumo");sheet.setAttribute("aria-hidden","true");sheet.style.transform="";
-  layout();renderRoom();renderDock();setState(restState());gazeRest();say(homeAlert())}
+  layout();renderRoom();renderDock();setState(restState());gazeRest();if(real)say(homeAlert());else hush()}
 function head(k,name,sub,extra=""){return `<div class="sh-head"><span class="ic" style="--c:var(--${k})">${IC[k]}</span><div><h2>${name}</h2><small>${sub}</small></div>${extra}<button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>`}
 function taskRow(t,isNew){const di=dueInfo(t);
   return `<button class="task${isNew?" new":""}" style="--c:var(--${t.a})" role="checkbox" aria-checked="${!!t.d}" data-t="${t.id}">
@@ -1243,13 +1258,7 @@ function renderSheet(){
 /* ---------- ajustes: dados, código de acesso, memória e registro do que o Guarito fez ---------- */
 let contaAba="entrar", contaMsg="", contaBusy=false;
 const haQuanto=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")};
-function renderAjustes(box){
-  const ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
-  const st=syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="banco"?"Por enquanto está guardado só neste aparelho: falta ligar o banco de dados do servidor.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
-  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+(real?
-  `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Você entrou como ${esc(eu.usuario)}. O que você anota fica guardado só na sua conta e aparece igual em todos os aparelhos em que você entrar. ${st}</small>
-     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`:
-  `<div class="aj cardy"><span class="label">Sua conta</span><small>Sem entrar, você vê só exemplos, que reiniciam todo dia. Com a sua conta, tarefas, agenda, contas e a memória do Guarito são só suas e ficam guardadas.</small>
+const contaCartao=()=>`<div class="aj cardy"><small>${contaAba==="criar"?"Escolha um usuário e uma senha. O código da equipe é o que você recebeu de quem cuida do Guarito.":"Entre com o seu usuário e a sua senha. O que você anota é só seu e aparece igual em todos os seus aparelhos."}</small>
      <div class="seg" role="group" aria-label="Conta"><button data-caba="entrar" aria-pressed="${contaAba==="entrar"}">Entrar</button><button data-caba="criar" aria-pressed="${contaAba==="criar"}">Criar conta</button></div>
      <form class="cform" id="contaForm" autocomplete="on">
        ${contaAba==="criar"?`<input id="cNome" placeholder="Seu nome" aria-label="Seu nome" maxlength="40" autocomplete="name">`:""}
@@ -1257,7 +1266,15 @@ function renderAjustes(box){
        <input id="cSenha" type="password" placeholder="${contaAba==="criar"?"Crie uma senha (8 ou mais caracteres)":"Senha"}" aria-label="Senha" maxlength="100" autocomplete="${contaAba==="criar"?"new-password":"current-password"}">
        ${contaAba==="criar"?`<input id="cCodigo" type="password" placeholder="Código da equipe" aria-label="Código da equipe" autocomplete="off">`:""}
        ${contaMsg?`<p class="cerr" role="alert">${esc(contaMsg)}</p>`:""}
-       <button class="btn primary" ${contaBusy?"disabled":""}>${contaBusy?"Um instante…":contaAba==="criar"?"Criar minha conta":"Entrar"}</button></form></div>`)+(real&&areas.length?`
+       <button class="btn primary" ${contaBusy?"disabled":""}>${contaBusy?"Um instante…":contaAba==="criar"?"Criar minha conta":"Entrar"}</button></form></div>`;
+function renderAjustes(box){
+  const ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
+  const st=syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="banco"?"Por enquanto está guardado só neste aparelho: falta ligar o banco de dados do servidor.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
+  if(!real){box.innerHTML=head("ajustes",contaAba==="criar"?"Criar conta":"Entrar","Guarito · versão "+esc(ver))+contaCartao();return}
+  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+(real?
+  `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Você entrou como ${esc(eu.usuario)}. O que você anota fica guardado só na sua conta e aparece igual em todos os aparelhos em que você entrar. ${st}</small>
+     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`:
+contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
@@ -1836,6 +1853,7 @@ document.addEventListener("click",e=>{
     if(delArea!==id){delArea=id;renderSheet();say(`Apagar ${esc(a.name)}? Toque de novo para confirmar.`);return}
     delArea=null; const n=tasks.filter(t=>t.a==="z"+id).length+events.filter(x=>x.a==="z"+id).length; areas=areas.filter(x=>x.id!==id); registrar(`Apaguei a área ${a.name}`); mudouArea();
     say(n?`Apaguei ${esc(a.name)}. O que estava nela foi para ${esc(Object.values(AREAS)[0].name)}.`:`Apaguei ${esc(a.name)}.`); return}
+  const hc=e.target.closest("[data-conta]"); if(hc){contaAba=hc.dataset.conta;contaMsg="";openSheet("ajustes");return}
   const ca=e.target.closest("[data-caba]"); if(ca){contaAba=ca.dataset.caba;contaMsg="";renderSheet();return}
   const dm=e.target.closest("[data-delmem]"); if(dm){mem=mem.filter(m=>m.id!==+dm.dataset.delmem);save();renderSheet();say("Esqueci.");return}
   const de=e.target.closest("[data-delev]"); if(de){events=events.filter(x=>x.id!==+de.dataset.delev);save();renderSheet();renderDock();say("Compromisso apagado.");return}
@@ -2107,7 +2125,7 @@ try{first=!localStorage.getItem(key);localStorage.setItem(key,"1")}catch(e){}
 if(first) setState("wave",2800);
 {let aviso="";try{aviso=sessionStorage.getItem("guarito-aviso")||"";sessionStorage.removeItem("guarito-aviso")}catch(e){}
  if(aviso){setState("wave",2600);setTimeout(()=>say(esc(aviso),7000),700)}
- else setTimeout(()=>{if(!openArea&&!flipOpen)say(homeAlert(),9000)},first?3000:1400)}
+ else if(real) setTimeout(()=>{if(!openArea&&!flipOpen)say(homeAlert(),9000)},first?3000:1400)}
 life();
 
 /* ===== Guarito v4: gota mole. Motor de molas: o corpo é uma curva recalculada a cada quadro ===== */
