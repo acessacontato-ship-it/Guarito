@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-6"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-7"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -668,6 +668,21 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .app.short.narrow .mi .mic{width:30px;height:30px}
 .app.short.narrow .mi small{display:none}
 .app.desk .dock{width:min(560px,calc(100% - var(--panel) - 32px))}
+/* tela larga com o Guarito no cantinho: o painel ocupa quase tudo e a barra fica embaixo, de ponta a ponta */
+.amplob{display:none}.app.desk:not(.mini) .amplob{display:grid}
+.amplob svg{width:19px;height:19px}.amplob[aria-pressed="true"]{color:var(--chat)}
+.app.amplo .sheet{width:var(--pw);bottom:calc(var(--dk-nav) + 24px)}
+.app.amplo .dock{left:16px;transform:none;width:calc(100% - 32px);max-width:none}
+.app.amplo .hello,.app.amplo .top{opacity:0;pointer-events:none}
+.app.amplo .hello .hchip{pointer-events:none}
+.app.amplo .bubble{z-index:9;max-width:min(300px,calc(100% - 32px))}
+.app.amplo .sheet-in{padding:22px 24px}
+.app.amplo .sheet-in.c2{display:block;column-count:2;column-gap:20px}
+.app.amplo .sheet-in.c2>*{break-inside:avoid;margin-bottom:16px}
+.app.amplo .sheet-in.c2>.sh-head{column-span:all;margin-bottom:18px}
+.app.amplo .sheet-in.c2>.mails,.app.amplo .sheet-in.c2>.tasks{break-inside:auto}
+.app.amplo .sheet-in.c2>.mails>*,.app.amplo .sheet-in.c2>.tasks>*{break-inside:avoid}
+.app.amplo .sheet-in:not(.c2)>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 
 /* tela externa do Flip */
 .flipview{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding:18px var(--gr) 24px var(--gl);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);animation:fade .35s}
@@ -861,6 +876,8 @@ const IC={
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
   email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 7l8 6 8-6"/></svg>',
+  ampliar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6"/></svg>',
+  encolher:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10h-5V5M5 14h5v5M14 10l6-6M10 14l-6 6"/></svg>',
   backArrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
@@ -1058,23 +1075,31 @@ function placeMascot(dur=.8,ease="var(--soft)"){
   app.style.setProperty("--mt",dur+"s");app.style.setProperty("--me",ease);
   mascot.style.setProperty("--mx",t.x+"px");mascot.style.setProperty("--my",t.y+"px");mascot.style.setProperty("--ms",t.s);
   placeBubble(t)}
-let Z=1;
+let Z=1, amploOn=false; try{amploOn=localStorage.getItem("guarito-amplo")==="1"}catch(e){}
 // tablet e monitor grande: tudo um pouco maior (zoom do app inteiro); telas baixas (capa do Flip, celular deitado): modo compacto
 function pickZoom(){const w=innerWidth,h=innerHeight,m=Math.min(w,h),touch=matchMedia("(pointer:coarse)").matches;
-  if(touch&&m>=560) return m>=880?1.4:m>=700?1.25:1.12;
+  if(touch&&m>=560){let z=m>=880?1.4:m>=700?1.25:1.12;
+    if(h>=620) z=Math.min(z,h/620);                 // o zoom não pode encolher a altura a ponto de virar modo compacto
+    if(w>=760&&w>h*.85) z=Math.min(z,w/760);        // tablet deitado e dobrável aberto: sobra largura para o painel ao lado
+    return Math.max(1,Math.round(z*100)/100)}
   if(!touch&&w>=1700&&h>=950) return 1.15;
   return 1}
 function layout(dur=.8){
   const z=pickZoom(); if(z!==Z){Z=z;app.style.zoom=z===1?"":z}
-  const W=app.clientWidth,H=app.clientHeight,desk=W>=920||(W>=740&&W>H*1.25),mini=H<580;
-  const pw=Math.min(460,W*(desk&&W<920?.46:.4)), panel=desk&&openArea?pw+32:0;
+  const W=app.clientWidth,H=app.clientHeight,desk=W>=920||(W>=740&&W>H*.85),mini=H<580;
+  // tela larga: o painel ocupa mais da metade; com "Guarito no cantinho" (amplo) ele ocupa quase tudo e o Guarito fica numa faixa à esquerda
+  const amplo=desk&&!mini&&amploOn&&!!openArea&&openArea!=="decor"&&openArea!=="inicio", lateral=Math.max(150,Math.min(210,W*.2));
+  const pw=amplo?W-lateral-16:desk?Math.max(Math.min(380,W*.5),Math.min(640,W*.54)):Math.min(460,W*.4), panel=desk&&openArea?pw+(amplo?16:32):0;
   let S=Math.min(W*.86,H*.44,400), feet=Math.min(H-134-16-58,H*.74);
+  if(amplo){S=Math.min(lateral*.95,H*.3);feet=H-96}
+  else if(desk&&!mini&&H<740) S=Math.min(S,H*.37);      // tela larga e baixa: Guarito um pouco menor para a saudação não encostar na data
   if(mini){feet=H-88;S=Math.max(120,Math.min((W-panel)*.8,(feet-(desk?64:86))/.5,400))}
   else if(openArea==="decor"&&!desk){S=Math.min(W*.78,H*.3,330);feet=H*.56-30}
   else S=Math.max(150,S);
   const cx=(W-panel)/2, cy=feet-S*.445;
   const sheetTop=mini?58:Math.max(192,H*.21);
-  G={W,H,S,cx,cy,desk,panel,mini,sheetTop};
+  G={W,H,S,cx,cy,desk,panel,mini,sheetTop,amplo};
+  app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["agenda","contas","ajustes"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
   app.style.setProperty("--st",sheetTop+"px");app.classList.toggle("mini",mini);app.classList.toggle("short",H<620);app.classList.toggle("narrow",W<430);app.classList.toggle("tiny",H<440);
   app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
   app.style.setProperty("--hz",(cy+S*.27)+"px");app.style.setProperty("--hy",Math.max(150,cy+S*.445-S*.75*.557-88)+"px");app.style.setProperty("--pw",pw+"px");app.style.setProperty("--panel",panel+"px");
@@ -1289,7 +1314,7 @@ function openSheet(k){
 }
 function closeSheet(){if(openArea==="inicio"&&real&&!areas.length)return;if(openNovo!=null)leNovo();iniLimpa();app.classList.remove("inicio");openArea=null;openMail=null;openNovo=null;selId=null;app.classList.remove("open","decor","chat","resumo");sheet.setAttribute("aria-hidden","true");sheet.style.transform="";
   layout();renderRoom();renderDock();setState(restState());gazeRest();if(real)say(homeAlert());else hush()}
-function head(k,name,sub,extra=""){return `<div class="sh-head"><span class="ic" style="--c:var(--${k})">${IC[k]}</span><div><h2>${name}</h2><small>${sub}</small></div>${extra}<button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>`}
+function head(k,name,sub,extra=""){return `<div class="sh-head"><span class="ic" style="--c:var(--${k})">${IC[k]}</span><div><h2>${name}</h2><small>${sub}</small></div>${extra}<button class="hbtn amplob" data-amplo aria-pressed="${amploOn}" aria-label="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}" title="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}">${amploOn?IC.encolher:IC.ampliar}</button><button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>`}
 function taskRow(t,isNew){const di=dueInfo(t);
   return `<button class="task${isNew?" new":""}" style="--c:var(--${t.a})" role="checkbox" aria-checked="${!!t.d}" data-t="${t.id}">
     <span class="bx">${IC.check}</span>
@@ -1300,6 +1325,7 @@ let fresh=new Set();
 function renderSheet(){
   const k=openArea, box=$("#sheetIn");
   if(!k) return;
+  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","ajustes"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
   if(k==="agenda") return renderAgenda(box);
   if(k==="chat") return renderChat(box);
   if(k==="email") return renderMail(box);
@@ -1539,7 +1565,7 @@ function renderAgenda(box){
     <div class="month">${["dom","seg","ter","qua","qui","sex","sáb"].map(w=>`<span class="wk">${w}</span>`).join("")}${cells.map(d=>{const dt=at(d),dots=events.filter(e=>e.d===d).map(e=>e.a);
       return `<button class="mday${dt.getMonth()!==sel.getMonth()?" out":""}${d===0?" today":""}" data-day="${d}" aria-pressed="${d===selDay}" aria-label="${dt.getDate()} de ${dt.toLocaleDateString("pt-BR",{month:"long"})}${dots.length?`, ${dots.length} compromisso${dots.length>1?"s":""}`:""}"><b>${dt.getDate()}</b><span class="dd">${dots.slice(0,4).map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span></button>`}).join("")}</div>`;
   }
-  box.innerHTML=head("agenda","Agenda","Guará, Acessa, UFJ e Pessoal juntos")+seg+(calView==="mes"?grid:
+  box.innerHTML=head("agenda","Agenda",(n=>n.length>1?esc(n.slice(0,-1).join(", ")+" e "+n.at(-1))+" juntos":n.length?"Compromissos de "+esc(n[0]):"Seus compromissos")(Object.values(AREAS).map(a=>a.name)))+seg+(calView==="mes"?grid:
   `<div class="week">${days.map(d=>{const dt=at(d),dots=[...new Set(events.filter(e=>e.d===d).map(e=>e.a))];
     return `<button class="day${d===0?" today":""}" data-day="${d}" aria-pressed="${d===selDay}"><small>${wd(dt)}</small><b>${dt.getDate()}</b><span class="dd">${dots.map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span></button>`}).join("")}</div>`)+`
   <div class="tasks"><span class="label">${label}</span>${evs.map(e=>`<div class="ev${e.fresh?" new":""}"><span class="bar" style="background:var(--${e.a})"></span><span class="tm">${esc(e.t)}</span><div><b>${esc(e.title)}</b><small>${esc(AREAS[e.a].name)}${e.where?" · "+esc(e.where):""}</small></div><button class="del" data-delev="${e.id}" aria-label="Apagar compromisso">${IC.trash}</button></div>`).join("")||`<div class="empty">Nenhum compromisso neste dia.</div>`}</div>
@@ -1984,6 +2010,7 @@ document.addEventListener("click",e=>{
   const mct=e.target.closest("[data-mconta]"); if(mct){mailConta=mct.dataset.mconta;try{localStorage.setItem("guarito5-mconta-"+(eu?eu.usuario:""),mailConta)}catch(e){}const sx=$(".mcontas")?.scrollLeft||0;renderSheet();const n=$(".mcontas");if(n)n.scrollLeft=sx;return}
   const mf=e.target.closest("[data-mf]"); if(mf){mailFilter=mf.dataset.mf;renderSheet();return}
   const ml=e.target.closest("[data-mail]"); if(ml){mailFull=false;openMail=+ml.dataset.mail;const m=mails.find(x=>x.id===openMail);m.unread=0;save();renderDock();renderSheet();$("#sheetIn").scrollTop=0;say(`E-mail de ${esc(m.from)}. Quer que eu responda?`);return}
+  if(e.target.closest("[data-amplo]")){amploOn=!amploOn;try{localStorage.setItem("guarito-amplo",amploOn?"1":"0")}catch(e){}const sc=$("#sheetIn").scrollTop;layout();renderSheet();$("#sheetIn").scrollTop=sc;setState(restState());say(amploOn?"Fico aqui no cantinho.":"Voltei para o lado.",2600);return}
   if(e.target.closest("[data-novo]")){const n=criaNovo();openNovo=n.id;renderSheet();$("#sheetIn").scrollTop=0;say("Para quem é? Diga o que escrever que eu escrevo.");return}
   const na=e.target.closest("[data-novoabrir]"); if(na){openNovo=+na.dataset.novoabrir;openMail=null;if(openArea!=="email")openSheet("email");else{renderSheet();$("#sheetIn").scrollTop=0}return}
   if(e.target.closest("[data-novovoltar]")){const n=leNovo();if(n&&!n.para&&!n.assunto&&!n.corpo){novos=novos.filter(x=>x.id!==n.id);guardaNovos()}openNovo=null;renderSheet();return}
