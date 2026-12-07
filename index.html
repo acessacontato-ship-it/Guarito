@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-21"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-22"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -16,7 +16,60 @@ window.claude={use:function(n){return Promise.resolve(n==="dictation"?dict:n==="
 window.__gBack=function(){try{if(app.classList.contains("menu-open")||flipOpen||openArea){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));return true}}catch(e){}return false};
 var last="";setInterval(function(){try{var a=document.getElementById("app");if(!a)return;var pr=document.getElementById("gBar");if(!pr){pr=document.createElement("i");pr.id="gBar";pr.style.cssText="display:none;background:var(--base)";a.appendChild(pr)}var c=getComputedStyle(pr).backgroundColor;if(c&&c!==last){last=c;var m=c.match(/[\d.]+/g).map(Number);var lum=.299*m[0]+.587*m[1]+.114*m[2];N.bars(c,lum<128)}}catch(e){}},600);
 })();
-</script></head><body>
+</script>
+<script>
+/* App do Windows (casca Tauri): ditado do próprio Windows e a bolinha flutuante. Tudo isto só vale dentro do app instalado. */
+(function(){var T=window.__TAURI_INTERNALS__;if(!T||!window.__gWin||window.GuaritoNative)return;
+var inv=function(c,a){return T.invoke(c,a||{})};window.__gInv=inv;
+window.__gBolinha=window.__gWin.janela==="bolinha";if(window.__gBolinha)document.documentElement.classList.add("bolinha");
+var L={partial:[],final:[],state:[]},sil=3000,semNativo=false;try{sil=+localStorage.getItem("guarito-win-sil")||3000}catch(e){}
+window.__gDict={emit:function(k,d){(L[k]||[]).forEach(function(f){try{f(d)}catch(e){}})}};
+var dict={start:function(){if(semNativo)return Promise.reject({code:"windows_h"});
+   return inv("ditar_iniciar",{silencio:sil}).catch(function(e){var c=String(e||"");
+     if(/^(sem_idioma|privacidade)/.test(c)){semNativo=true;return Promise.reject({code:"windows_h",motivo:c})}
+     return Promise.reject({code:/^not_granted/.test(c)?"not_granted":"windows_h",motivo:c})})},
+ stop:function(){return inv("ditar_parar").catch(function(){})},
+ onPartial:function(f){L.partial.push(f)},onFinal:function(f){L.final.push(f)},onState:function(f){L.state.push(f)},
+ silencio:function(ms){sil=ms|0;try{localStorage.setItem("guarito-win-sil",String(sil))}catch(e){}},silencioAtual:function(){return sil}};
+window.claude={use:function(n){return Promise.resolve(n==="dictation"?dict:null)}};
+})();
+</script><style>
+html.bolinha,html.bolinha body,html.bolinha .app{background:transparent!important}
+html.bolinha .sky,html.bolinha .glow,html.bolinha .cena,html.bolinha .grain,html.bolinha .floor,html.bolinha #items,html.bolinha header.top,html.bolinha .hello,html.bolinha .upd,html.bolinha .decobar,html.bolinha .flipview,html.bolinha .scrim,html.bolinha #menu,html.bolinha #menuBtn,html.bolinha #bubble,html.bolinha #bShadow,html.bolinha .prop,html.bolinha .zzz,html.bolinha .sheet .grab,html.bolinha .sheet .paws{display:none!important}
+html.bolinha .mascot{cursor:default;pointer-events:none}
+html.bolinha .world,html.bolinha .mascot{transition:none!important}
+html.bolinha .mascot::before,html.bolinha .mascot::after{top:62%;width:86%}
+#bola,#bolaHit,#bolaPainel,#bolaBar{display:none}
+html.bolinha #bola{display:block;position:absolute;z-index:0;left:calc(var(--bx,0px) + 10px);top:calc(var(--by,0px) + 10px);width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(120% 120% at 30% 20%,#fff 0%,var(--solid) 55%,color-mix(in srgb,var(--solid) 80%,var(--acc) 20%) 100%);
+  box-shadow:0 4px 14px rgba(20,12,60,.28),inset 0 0 0 1px rgba(255,255,255,.7);transition:transform .3s var(--spring),opacity .3s;opacity:.94}
+html.bolinha #bolaHit{display:block;position:absolute;z-index:30;left:calc(var(--bx,0px) + 10px);top:calc(var(--by,0px) + 10px);width:64px;height:64px;border-radius:50%;cursor:pointer;background:none;border:0;padding:0}
+html.bolinha #bolaHit:hover~#bola,html.bolinha .app.bola-aberta #bola{transform:scale(1.06);opacity:1}
+html.bolinha .room{z-index:1;pointer-events:none;clip-path:circle(31px at calc(var(--bx,0px) + 42px) calc(var(--by,0px) + 42px))}
+html.bolinha .app:not(.bola-aberta) .sheet,html.bolinha .app:not(.bola-aberta) .dock{display:none!important}
+html.bolinha .app.bola-aberta #bolaPainel{display:block;position:absolute;z-index:0;left:8px;right:8px;top:8px;bottom:8px;border-radius:26px;background:var(--solid);box-shadow:0 6px 22px rgba(20,12,60,.3),inset 0 0 0 1px rgba(255,255,255,.6)}
+html.bolinha .app.bola-aberta.bv-baixo #bolaPainel{bottom:86px}
+html.bolinha .app.bola-aberta.bv-cima #bolaPainel{top:86px}
+html.bolinha .app.bola-aberta #bolaBar{display:flex;position:absolute;z-index:9;left:16px;right:16px;gap:5px}
+html.bolinha .app.bv-baixo #bolaBar{top:18px}
+html.bolinha .app.bv-cima #bolaBar{bottom:18px}
+#bolaBar button{flex:1 1 auto;height:32px;padding:0 9px;border-radius:16px;white-space:nowrap;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 12.5px var(--ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#bolaBar button:hover{background:var(--field)}
+#bolaBar button.x{flex:none;width:32px;padding:0}
+#bolaBar svg{width:16px;height:16px}
+html.bolinha .app.bola-aberta .sheet{left:8px!important;right:8px!important;width:auto!important;transform:none!important;border-radius:0 0 26px 26px!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
+html.bolinha .app.bola-aberta.bv-baixo .sheet{top:60px!important;bottom:86px!important}
+html.bolinha .app.bola-aberta.bv-cima .sheet{top:86px!important;bottom:60px!important;border-radius:26px 26px 0 0!important}
+html.bolinha .app.bola-aberta .sheet-in{padding:6px 14px 14px}
+html.bolinha .app.bola-aberta .sheet-in>.sh-head{display:none}
+html.bolinha .app.bola-aberta .dock{left:8px!important;width:auto!important;transform:none!important;height:56px}
+html.bolinha .app.bola-aberta.bv-baixo .dock{top:auto!important;bottom:22px!important}
+html.bolinha .app.bola-aberta.bv-cima .dock{bottom:auto!important;top:22px!important}
+html.bolinha .app.bola-aberta.bh-dir .dock{left:8px!important;right:90px!important}
+html.bolinha .app.bola-aberta.bh-esq .dock{left:90px!important;right:8px!important}
+html.bolinha .app.bola-aberta .ask{height:52px;background:var(--solid);box-shadow:0 4px 16px rgba(20,12,60,.22),inset 0 0 0 1px var(--line)}
+</style>
+</head><body>
 <title>Guarito</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1262,6 +1315,7 @@ function setState(s,ms){clearTimeout(stateTimer);cur=s;paint();if(ms)stateTimer=
 function flag(f,on){if(flags.has(f)===!!on)return;on?flags.add(f):flags.delete(f);paint()}
 
 function target(){
+  if(window.__gBolinha) return{x:0,y:.445*G.S,s:1};
   if(isPeek()){const w=Math.min(G.mini?104:216,G.W*.56);return{x:G.W/2-G.cx,y:G.sheetTop+w*.07+8-G.cy,s:w/(G.S*.75)}}
   return{x:spot/400*G.S,y:.445*G.S,s:1}}
 function placeBubble(t=target()){
@@ -1284,6 +1338,7 @@ function pickZoom(){const w=innerWidth,h=innerHeight,m=Math.min(w,h),touch=match
   if(!touch&&w>=1700&&h>=950) return 1.15;
   return 1}
 function layout(dur=.8){
+  if(window.__gBolinha){layoutBola(dur);return}
   const z=pickZoom(); if(z!==Z){Z=z;app.style.zoom=z===1?"":z}
   const W=app.clientWidth,H=app.clientHeight,desk=W>=920||(W>=740&&W>H*.85),mini=H<580;
   // tela larga: o painel ocupa mais da metade; com "Guarito no cantinho" (amplo) ele ocupa quase tudo e o Guarito fica numa faixa à esquerda
@@ -1312,6 +1367,7 @@ function layout(dur=.8){
 /* voo dos personagens de asa: sai do chão, dá uma volta pela tela e pousa no mesmo lugar */
 let vooAlt=0, vooRaf=0;
 function voar(){
+  if(window.__gBolinha) return false;
   if(vooRaf||bReduce||!BICHOS[avatar].wing||openArea||dragging||flipOpen||flags.has("walking")||cur==="sleep"||bubble.classList.contains("show")) return false;
   const t0=performance.now(), dur=5400, x0=spot/400*G.S, lim=Math.max(0,(G.W-G.panel)/2-G.S*.36), A=Math.min(lim,G.S*.5)*(Math.random()<.5?-1:1);
   const H=Math.max(36,Math.min(G.S*.62,G.cy+.445*G.S-G.S*.62-64));
@@ -1326,6 +1382,7 @@ function voar(){
   vooRaf=requestAnimationFrame(passo); return true}
 let walkT;
 function walkTo(u,cb){
+  if(window.__gBolinha){cb&&cb();return}
   if(isPeek()){cb&&cb();return}
   const lim=Math.max(0,((G.W-G.panel)/2-G.S*.3)/G.S*400); u=Math.max(-lim,Math.min(lim,u));
   const d=Math.abs(u-spot); if(d<8){cb&&cb();return}
@@ -1509,6 +1566,7 @@ let mailFull=false, resErro={}; const resBusy=new Set(), CURTO=320;
 let iniPasso=0, iniSel=[], iniMsg="", iniT=[], delArea=null;
 const WORKSPOT={resumo:0,guara:-30,acessa:0,ufj:0,pessoal:30,agenda:-30,email:0,contas:0,chat:0};
 function openSheet(k){
+  if(window.__gBolinha&&k!=="chat"){if(k!=="inicio"&&real)window.__gInv("abrir_app",{area:k}).catch(()=>{});return}   // na bolinha do Windows só a conversa; o resto abre no app
   if(!real&&k!=="ajustes") return;                       // sem entrar só existe a folha da conta
   if(real&&!areas.length) k="inicio";                    // primeiro acesso: antes de tudo, as áreas
   else if(k==="inicio"||(!AREAS[k]&&!(k in MNAME)&&k!=="chat")) return;
@@ -1664,6 +1722,7 @@ contaCartao())+(real&&areas.length?`
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
 ${vozCartao()}
+${winCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
     <form class="add" id="memForm"><input id="memInput" placeholder="Ex.: prefiro reuniões à tarde" aria-label="Novo lembrete para o Guarito" autocomplete="off" maxlength="200"><button>Guardar</button></form></div>
@@ -2097,7 +2156,7 @@ async function lerGmail(minMs=120000){
     if(chegou.length){gEsperando=false; say(`Conta ${esc(chegou[0].email)} conectada!`,7000); setState("cheer",1200)}
     else if(novos.length&&!primeira&&!openArea&&!flipOpen) say(novos.length===1?`Chegou e-mail de ${esc(novos[0].from)}. <button data-gomail="${novos[0].id}">Ver</button>`:`Chegaram ${novos.length} e-mails novos. <button data-open="email">Ver</button>`,9000);
   }finally{gBusy=false; redesenhar(); gPinta()}}
-if(real){setTimeout(()=>lerGmail(0),2500); setInterval(()=>{if(!document.hidden)lerGmail(280000)},300000);
+if(real&&!window.__gBolinha){setTimeout(()=>lerGmail(0),2500); setInterval(()=>{if(!document.hidden)lerGmail(280000)},300000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>lerGmail(gEsperando?0:120000),gEsperando?800:300)})}
 // contas da equipe: criar, entrar e sair
 const CONTA_URL=PONTE_URL.replace(/conversar$/,"conta");
@@ -2178,7 +2237,8 @@ function startListening(target){
   if(listening){dict.stop().catch(()=>{});return}
   draft="";liveText="";
   dict.start().catch(err=>{listening=false;app.classList.remove("listening");syncMic();setState(restState());
-    if(err&&err.code==="not_granted") addSys("O microfone não foi liberado. Você pode digitar normalmente.");});
+    if(err&&err.code==="not_granted") addSys("O microfone não foi liberado. Você pode digitar normalmente.");
+    else if(err&&err.code==="windows_h") ditadoDoWindows(err.motivo);});
   tts?.stop?.();
   if(dictTarget==="flip"){flipState("listen");flipLive("");return}
   if(dictTarget==="chat"&&openArea!=="chat") openSheet("chat");
@@ -2689,7 +2749,7 @@ const VERSAO=document.querySelector('meta[name="guarito-versao"]')?.content||"";
 async function verAtualizacao(){
   if(document.hidden||Date.now()-updUlt<60000||!VERSAO||!/^https?:$/.test(location.protocol)||!$("#upd").hidden) return; updUlt=Date.now();
   try{const r=await fetch("index.html",{cache:"no-store",headers:{Range:"bytes=0-1500"}}); if(!r.ok) return;
-    const m=(await r.text()).slice(0,4000).match(/name="guarito-versao" content="([^"]+)"/); if(m&&m[1]!==VERSAO) $("#upd").hidden=false}catch(e){}}
+    const m=(await r.text()).slice(0,4000).match(/name="guarito-versao" content="([^"]+)"/); if(m&&m[1]!==VERSAO){if(window.__gBolinha&&!app.classList.contains("bola-aberta")){location.reload();return} $("#upd").hidden=false}}catch(e){}}
 $("#upd").addEventListener("click",()=>{$("#upd").querySelector("span").textContent="Atualizando…";try{if(window.GuaritoNative&&GuaritoNative.reload){GuaritoNative.reload();return}}catch(e){}location.reload()});
 setTimeout(verAtualizacao,15000); setInterval(verAtualizacao,600000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(verAtualizacao,1500)});
 
@@ -2910,5 +2970,83 @@ function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cy
   if(V.wing){const wy=cyc-RY*.1,w=[-1,1].map(sg=>gWing(bEdge(p,wy,sg)-sg*14,wy,sg,-.12,1.1));
     atras+=`<linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="-36" y1="170" x2="336" y2="230">${asaStops(k)}</linearGradient>${w.map(g=>`<path d="${g.d}" fill="url(#${id}a)"/>`).join("")}<path d="${w.map(g=>g.v).join("")}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round"/>`}
   return `<svg class="pd st-idle v-${k}" viewBox="${k==="guarito"&&!largo?"46 96 208 200":"0 12 300 288"}" aria-hidden="true"><defs><mask id="${id}" ${M}><g filter="url(#goo2)" fill="#fff"><path d="${bPath(p)}"/>${massa}</g></mask></defs><g class="mb">${atras}<g mask="url(#${id})">${cor}${pts?`<g filter="url(#bPtB)" stroke-width="9" stroke-linejoin="round">${pts}</g>`:""}</g>${cima}<g transform="translate(150 214)">${bEl.face.innerHTML}</g><g transform="translate(150 134)">${bEl.top.innerHTML}</g></g></svg>`}
+
+/* ---------- App do Windows: as duas janelas conversam pelo armazenamento do aparelho; a bolinha flutuante ---------- */
+let winCfg=null, avisouWinH=false, ditandoWin=0;
+function winCartao(){
+  if(!window.__gWin||window.__gBolinha||!winCfg) return "";
+  return `<div class="aj cardy"><span class="label">No computador</span><small>A bolinha do Guarito fica num canto da tela, por cima das outras janelas. Clique nela para falar ou escrever; arraste para mudar de lugar; botão direito abre o app.</small>
+    <div class="seg" role="group" aria-label="Guarito no Windows"><button data-win="bolinha" aria-pressed="${!!winCfg.bolinha}">Bolinha no canto</button><button data-win="auto" aria-pressed="${!!winCfg.auto}">Abrir com o Windows</button></div>
+    <small style="margin-top:6px">Atalhos em qualquer programa: Ctrl+Alt+G para escrever, Ctrl+Alt+V para falar. Fechar a janela não desliga o Guarito: ele fica no ícone perto do relógio.</small></div>`}
+function ditadoDoWindows(motivo){
+  if(!window.__gInv) return;
+  if(!avisouWinH){avisouWinH=true;addSys(/privacidade/.test(motivo||"")?"Abri o ditado do Windows: fale e depois aperte Enter. Para eu mesmo ouvir, ligue “Reconhecimento de fala online” em Configurações, Privacidade, Fala.":"Abri o ditado do Windows: fale e depois aperte Enter. Para eu ouvir sozinho, instale a fala em português em Configurações, Hora e idioma, Fala.")}
+  const i=$(dictCampo()); if(i)i.focus(); ditandoWin=Date.now();
+  setTimeout(()=>window.__gInv("ditado_windows").catch(()=>{}),120)}
+function layoutBola(dur=0){
+  const ab=app.classList.contains("bola-aberta"), bx=ab?parseFloat(app.style.getPropertyValue("--bx"))||0:0, by=ab?parseFloat(app.style.getPropertyValue("--by"))||0:0;
+  const S=88, cx=bx+42, cy=by+42-.12*S;
+  G={W:app.clientWidth,H:app.clientHeight,S,cx,cy,desk:false,panel:0,mini:false,sheetTop:60,amplo:false};
+  app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
+  app.classList.add("narrow");app.classList.remove("desk","mini","amplo","peek","short","tiny");
+  if(flags.has("peek"))flag("peek",false);
+  placeMascot(dur)}
+if(window.__gWin&&window.__gInv){
+  const inv=window.__gInv;
+  // o que a outra janela (app ou bolinha) mudou chega aqui na hora
+  addEventListener("storage",e=>{
+    if(!e.key||!real){if(e.key===SESSAO_KEY)location.reload();return}
+    const lista=v=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?a:null}catch(_){return null}};
+    if(e.key===SESSAO_KEY){location.reload();return}
+    if(e.key===REALKEY){syncSoon(2500);return}
+    if(e.key===MAILKEY){const m=lista(e.newValue);if(m){mails=m.filter(x=>x&&x.gid);mid=Math.max(mid,...mails.map(x=>x.id+1));try{gPinta()}catch(_){}}return}
+    if(e.key===GCKEY){const g=lista(e.newValue);if(g)gcontas=g;return}
+    if(e.key===NOVOKEY){const n=lista(e.newValue);if(n){novos=n.filter(x=>x&&x.id);if(openArea==="email"&&openNovo==null&&!window.__gBolinha)renderSheet()}}});
+  // virou o dia com o app ligado: recarrega quando ninguém estiver usando
+  const dia=new Date().toDateString();
+  setInterval(()=>{if(new Date().toDateString()!==dia&&!busy&&!listening&&!app.classList.contains("bola-aberta")&&(window.__gBolinha||document.hidden))location.reload()},600000);
+  if(!window.__gBolinha){
+    window.__gAbrir=k=>{try{if(k&&real){if(openArea!==k)openSheet(k)}}catch(_){}};
+    inv("config_ler").then(c=>{winCfg=c;if(openArea==="ajustes")renderSheet()}).catch(()=>{});
+    document.addEventListener("click",e=>{const b=e.target.closest("[data-win]");if(!b||!winCfg)return;const k=b.dataset.win;
+      inv("config_definir",{chave:k,valor:!winCfg[k]}).then(c=>{winCfg=c;if(openArea==="ajustes"){const x=$("#sheetIn"),sc=x.scrollTop;renderSheet();x.scrollTop=sc}}).catch(()=>{})});
+  }else{
+    const P=document.createElement("div");P.id="bolaPainel";
+    const H=document.createElement("button");H.id="bolaHit";H.type="button";H.title="Guarito";H.setAttribute("aria-label","Guarito: clique para falar ou escrever");
+    const B=document.createElement("div");B.id="bola";B.setAttribute("aria-hidden","true");
+    const bar=document.createElement("div");bar.id="bolaBar";
+    bar.innerHTML=`<button data-bab="app">Abrir o app</button><button data-bab="agenda">Agenda</button><button data-bab="email">E-mails</button><button class="x" data-bab="esconder" aria-label="Esconder a bolinha" title="Esconder a bolinha (volta pelo ícone perto do relógio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="x" data-bab="fechar" aria-label="Fechar" title="Fechar">${IC.x}</button>`;
+    app.prepend(P); app.append(H,B,bar);
+    let aberta=false, mexendo=false, pd=null, arrastou=false;
+    const trocar=async(fn)=>{app.style.visibility="hidden";try{await fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{app.style.visibility=""}))}};
+    const fechada=()=>{aberta=false;app.classList.remove("bola-aberta","bv-baixo","bv-cima","bh-dir","bh-esq");app.style.setProperty("--bx","0px");app.style.setProperty("--by","0px");
+      if(openArea)closeSheet(); layoutBola(0)};
+    async function abrirBola(){
+      if(aberta||mexendo) return; if(!real){inv("abrir_app",{}).catch(()=>{});return}
+      mexendo=true;
+      try{await trocar(async()=>{const r=String(await inv("bolinha_abrir",{aberto:true})), [canto,bx,by]=r.split("|"), [v,h]=canto.split("-");
+        app.classList.add("bola-aberta","bv-"+v,"bh-"+h); app.style.setProperty("--bx",(+bx||0)+"px"); app.style.setProperty("--by",(+by||0)+"px"); aberta=true;
+        openSheet("chat"); layoutBola(0)})}catch(_){}
+      mexendo=false}
+    async function fecharBola(){
+      if(!aberta||mexendo) return; mexendo=true;
+      if(listening){try{dict.stop()}catch(_){}}
+      try{await trocar(async()=>{await inv("bolinha_abrir",{aberto:false}).catch(()=>{}); fechada()})}catch(_){}
+      mexendo=false}
+    window.__gBola={
+      desfocou(){if(aberta&&!busy&&!listening&&Date.now()-ditandoWin>90000&&!($("#chatInput")?.value||"").trim())fecharBola()},
+      fechou(){if(aberta)fechada()},
+      async atalho(modo){if(!aberta)await abrirBola(); if(!aberta)return; if(modo==="falar"){if(!listening)startListening("chat")} else setTimeout(()=>$("#chatInput")?.focus(),60)}};
+    H.addEventListener("pointerdown",e=>{if(e.button!==0)return;pd={x:e.screenX,y:e.screenY};arrastou=false});
+    H.addEventListener("pointermove",e=>{if(!pd||aberta)return;if(Math.hypot(e.screenX-pd.x,e.screenY-pd.y)>4){pd=null;arrastou=true;inv("bolinha_arrastar").catch(()=>{})}});
+    H.addEventListener("pointerup",()=>{pd=null});
+    H.addEventListener("click",()=>{if(arrastou){arrastou=false;return} aberta?fecharBola():abrirBola().then(()=>setTimeout(()=>$("#chatInput")?.focus(),80))});
+    H.addEventListener("contextmenu",e=>{e.preventDefault();inv("abrir_app",{}).catch(()=>{})});
+    bar.addEventListener("click",e=>{const b=e.target.closest("[data-bab]");if(!b)return;const k=b.dataset.bab;
+      if(k==="fechar")fecharBola(); else if(k==="esconder")inv("bolinha_mostrar",{ligar:false}).catch(()=>{}); else inv("abrir_app",{area:k==="app"?null:k}).catch(()=>{})});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&aberta){e.preventDefault();e.stopImmediatePropagation();fecharBola()}},true);
+    layoutBola(0);
+  }
+}
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>
