@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-11"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-12"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1443,14 +1443,13 @@ function renderAjustes(box){
   const ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
   const st=syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="banco"?"Por enquanto está guardado só neste aparelho: falta ligar o banco de dados do servidor.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
   if(!real){box.innerHTML=head("ajustes",contaAba==="criar"?"Criar conta":"Entrar","Guarito · versão "+esc(ver))+contaCartao();return}
-  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+(real?
+  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+avatarCartao()+(real?
   `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Você entrou como ${esc(eu.usuario)}. O que você anota fica guardado só na sua conta e aparece igual em todos os aparelhos em que você entrar. ${st}</small>
      <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`:
 contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
-${avatarCartao()}
 ${vozCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
@@ -2312,8 +2311,10 @@ function addItem(k){
   setState("cheer",900);
 }
 function renderDecor(box){
-  const tabs=[["itens","Itens"],["fundo","Atmosfera e piso"],["prontos","Prontos"]];
+  const tabs=[["bicho","Guarito"],["itens","Itens"],["fundo","Fundo e piso"],["prontos","Prontos"]];
   let body="";
+  if(decoTab==="bicho") body=`<div class="bichos" role="group" aria-label="Aparência do Guarito">${Object.entries(BICHOS).map(([k,b])=>`<button class="bicho" data-bicho="${k}" aria-pressed="${avatar===k}">${miniBlob(k,1)}<span>${b.nome}</span></button>`).join("")}</div>
+    <div class="tip">Toque para trocar a aparência do Guarito neste aparelho.</div>`;
   if(decoTab==="itens") body=`<div class="chips">${Object.entries(CATS).map(([k,n])=>`<button class="chip" data-dcat="${k}" aria-pressed="${decoCat===k}">${n}</button>`).join("")}</div>
     <div class="cat">${Object.entries(ITEMS).filter(([,d])=>d.c===decoCat).map(([k,d])=>`<button class="tile" data-add="${k}"><span class="pv">${itSvg(k)}</span>${d.n}</button>`).join("")}</div>
     <div class="tip">Toque num item para colocar no ambiente. Depois arraste para mudar de lugar e use a barra de cima para aumentar, espelhar ou remover.</div>`;
