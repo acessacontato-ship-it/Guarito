@@ -254,7 +254,41 @@ async function lerCaixa(doc, conhecidos) {
   return { ids, naoLidas: ids.filter(id => abertas.has(id)), mensagens: mensagens.filter(Boolean) };
 }
 
+// O dia de uma conta: e-mails que chegaram desde a meia-noite, quantos foram respondidos e quais são importantes.
+// Só cabeçalhos (sem o corpo). desde = meia-noite do aparelho em milissegundos; so = "importantes" lê só o que está sem ler.
+async function diaDaConta(doc, desde, cfg, so) {
+  const at = (await pedirToken({ grant_type: "refresh_token", refresh_token: G.decifrar(doc.data().rt, process.env.GMAIL_CLIENT_SECRET) })).access_token;
+  const seg = Math.floor(desde / 1000);
+  const lista = (q, n) => gmailGet(at, "messages?maxResults=" + n + "&q=" + encodeURIComponent(q)).then(j => (j.messages || []).map(m => String(m.id)));
+  const cab = id => gmailGet(at, "messages/" + id + "?format=metadata&" + G.CAMPOS_CAB).then(G.cabecalho).catch(() => null);
+  const varios = async ids => { const o = []; for (let i = 0; i < ids.length; i += 8) o.push(...(await Promise.all(ids.slice(i, i + 8).map(cab)))); return o.filter(Boolean); };
+  const [chegaram, semLer, enviados] = await Promise.all([
+    so ? Promise.resolve([]) : lista("in:inbox after:" + seg, 100),
+    lista("in:inbox is:unread after:" + seg, 40),
+    so ? Promise.resolve([]) : lista("in:sent after:" + seg, 40),
+  ]);
+  const abertos = await varios(semLer), meus = await varios(enviados);
+  const importantes = abertos.map(m => ({ m, motivo: R.importante(m, cfg) })).filter(x => x.motivo)
+    .map(({ m, motivo }) => ({ gid: m.gid, tid: m.tid, de: m.de, assunto: m.assunto, motivo, ts: m.ts }));
+  // respondido = enviado hoje em resposta a outro e-mail; a lista de conversas serve para o app marcar o que já teve resposta
+  const respostas = meus.filter(m => m.resposta);
+  return { novos: chegaram.length, naoLidos: semLer.length, enviados: meus.length, respondidos: respostas.length,
+    conversas: [...new Set(respostas.map(m => m.tid))], importantes };
+}
+const R = require("./resumo");
+async function cfgDe(uid, veio) {
+  if (veio && typeof veio === "object") return R.config(veio);
+  try {
+    const snap = await db().collection("guarito_dados").doc(uid).get();
+    const p = snap.exists ? JSON.parse(snap.data().json).prefs : null;
+    return R.config(p && p.j ? JSON.parse(p.j).fim : null);
+  } catch (e) { return R.config(null); }
+}
+const hojeOk = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const desdeOk = v => typeof v === "number" && isFinite(v) && v > Date.now() - 3 * 864e5 && v < Date.now() + 864e5;
+
 const ultimaLeitura = new Map(); // uma leitura a cada 10 s por pessoa, por instância
+const ultimoDia = new Map();
 exports.gmail = onRequest(
   { region: "us-central1", cors: ORIGENS, timeoutSeconds: 60, memory: "256MiB", maxInstances: 2, concurrency: 10 },
   async (req, res) => {
@@ -276,6 +310,31 @@ exports.gmail = onRequest(
           await ref.delete();
         }
         return res.json({ contas: (await gmailDocs(quem.uid)).map(contaPublica) });
+      }
+      // dia: números do dia por conta (para a folha "Como foi o seu dia"); importantes: o que está sem ler e merece aviso;
+      // resumo: o dia inteiro já em frases, para a notificação do celular (com os dados guardados da pessoa)
+      if (op === "dia" || op === "importantes" || op === "resumo") {
+        if (!desdeOk(b.desde)) return res.status(400).json({ erro: "desde" });
+        if (op === "resumo" && !hojeOk(b.hoje)) return res.status(400).json({ erro: "hoje" });
+        const agora = Date.now(), chave = quem.uid + ":" + op;
+        if (agora - (ultimoDia.get(chave) || 0) < 10000) return res.status(429).json({ erro: "calma" });
+        if (ultimoDia.size > 500) ultimoDia.clear();
+        ultimoDia.set(chave, agora);
+        const cfg = await cfgDe(quem.uid, op === "resumo" ? null : b.cfg);
+        const docs = temGoogle() ? await gmailDocs(quem.uid) : [], contas = {};
+        await Promise.all(docs.map(async d => {
+          const c = contaPublica(d);
+          try { contas[c.id] = { email: c.email, area: c.area, ...(await diaDaConta(d, b.desde, cfg, op === "importantes")) }; }
+          catch (e) { contas[c.id] = { email: c.email, area: c.area, erro: e.revogado || e.status === 401 || e.status === 403 ? "reconectar" : "agora" }; console.error("Erro no dia da conta", e.message); }
+        }));
+        const todas = Object.values(contas).filter(c => !c.erro);
+        const mail = docs.length ? { novos: todas.reduce((s, c) => s + c.novos, 0), respondidos: todas.reduce((s, c) => s + c.respondidos, 0),
+          enviados: todas.reduce((s, c) => s + c.enviados, 0), importantes: todas.flatMap(c => c.importantes.map(i => ({ ...i, conta: c.email }))).sort((x, y) => y.ts - x.ts) } : null;
+        if (op !== "resumo") return res.json({ contas, mail });
+        let dados = {};
+        try { const snap = await db().collection("guarito_dados").doc(quem.uid).get(); if (snap.exists) dados = JSON.parse(snap.data().json); } catch (e) { dados = {}; }
+        const r = R.dia(dados, b.hoje, mail);
+        return res.json({ titulo: r.titulo, curta: r.curta, frase: r.frase, nome: String(quem.nome || "").split(" ")[0] });
       }
       if (!temGoogle()) return res.status(503).json({ erro: "sem_google" });
       if (op === "iniciar") {

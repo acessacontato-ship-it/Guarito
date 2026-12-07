@@ -65,8 +65,24 @@ function resumir(msg) {
     gid: String(msg.id), tid: String(msg.threadId || ""), de: nomeDe(h.from), assunto: String(h.subject || "(sem assunto)").slice(0, 200),
     corpo: textoDe(msg.payload) || arrumar(msg.snippet || "").slice(0, 300), ts: +msg.internalDate || 0,
     naoLido: (msg.labelIds || []).includes("UNREAD") ? 1 : 0,
+    // para o app saber o que é importante: endereço de quem mandou, rótulos do Gmail e se veio de lista ou propaganda
+    end: enderecoDe(h.from), lbl: rotulos(msg.labelIds), lista: deLista(h),
   };
 }
+function enderecoDe(de) { const s = String(de || ""), m = s.match(/<([^>]+)>/); return (m ? m[1] : s).trim().toLowerCase().slice(0, 120); }
+const ROTULOS = ["IMPORTANT", "CATEGORY_PERSONAL", "CATEGORY_PROMOTIONS", "CATEGORY_SOCIAL", "CATEGORY_UPDATES", "CATEGORY_FORUMS"];
+const rotulos = l => (Array.isArray(l) ? l.filter(x => ROTULOS.includes(x)) : []);
+const deLista = h => (h["list-unsubscribe"] || h["list-id"] || /bulk|list/i.test(h.precedence || "") ? 1 : 0);
+// Só os cabeçalhos (sem o corpo), para contar o dia e achar o que é importante gastando pouco
+function cabecalho(msg) {
+  const h = {}; for (const x of (msg.payload && msg.payload.headers) || []) h[String(x.name).toLowerCase()] = x.value;
+  return {
+    gid: String(msg.id), tid: String(msg.threadId || ""), de: nomeDe(h.from), end: enderecoDe(h.from), para: nomeDe(h.to),
+    assunto: String(h.subject || "(sem assunto)").slice(0, 200), corpo: arrumar(msg.snippet || "").slice(0, 300), ts: +msg.internalDate || 0,
+    resposta: h["in-reply-to"] ? 1 : 0, naoLido: (msg.labelIds || []).includes("UNREAD") ? 1 : 0, lbl: rotulos(msg.labelIds), lista: deLista(h),
+  };
+}
+const CAMPOS_CAB = ["From", "To", "Subject", "In-Reply-To", "List-Unsubscribe", "List-Id", "Precedence"].map(c => "metadataHeaders=" + c).join("&");
 
 // ----- página que o navegador mostra na volta do Google -----
 const esc = s => String(s).replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -79,4 +95,4 @@ button{margin-top:14px;height:50px;padding:0 26px;border:0;border-radius:25px;fo
 <body><main><h1>${esc(titulo)}</h1>${texto}${extra}</main></body></html>`;
 }
 
-module.exports = { ESCOPO, MAX_CONTAS, idConta, idEstado, novoEstado, cifrar, decifrar, urlAutorizacao, textoDe, nomeDe, resumir, pagina, esc };
+module.exports = { ESCOPO, MAX_CONTAS, idConta, idEstado, novoEstado, cifrar, decifrar, urlAutorizacao, textoDe, nomeDe, resumir, cabecalho, CAMPOS_CAB, pagina, esc };
