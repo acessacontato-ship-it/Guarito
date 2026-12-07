@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-9"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -168,10 +168,17 @@ h1,h2,h3,p{margin:0}
 .pd.a-acessa .acc-headset,.pd.a-ufj .acc-cap,.pd.a-guara .acc-book,.pd.a-pessoal .acc-flower,.pd.a-email .acc-letter{opacity:1;transform:none}
 .pd .prop{opacity:0;transform:translateY(14px) scale(.8);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .3s,transform .55s var(--spring)}
 .pd.st-work .p-laptop,.pd.st-read .p-book,.pd.st-write .p-cal{opacity:1;transform:none}
+.pd.peek #bTail,.pd.peek #bTip{display:none}
 .pd.peek .shadow,.pd.peek .p-laptop,.pd.peek .p-book{opacity:0!important}
 .fpanda .mb{transform-origin:150px 288px;animation:bl-mini 3.4s ease-in-out infinite}
 @keyframes bl-mini{50%{transform:scale(1.035,.965)}}
 .pd .fshade{fill:#17142b;opacity:.16;filter:blur(2px)}
+.pd .vf{display:none}.pd.v-gato .vf-gato,.pd.v-morcego .vf-morcego,.pd.v-guara .vf-guara{display:block}
+.pd .vm{transition:opacity .15s}.pd.talking .vm,.pd.st-eat .vm,.pd.st-yawn .vm{opacity:0}
+.bichos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.bicho{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;border-radius:20px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2);font-size:12.5px;font-weight:600;color:var(--mut);transition:transform .3s var(--spring),box-shadow .2s,color .2s}
+.bicho svg{width:100%;max-width:92px;pointer-events:none}
+.bicho[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc),0 10px 18px -12px var(--shade);transform:translateY(-2px)}
 
 /* topo e saudação */
 .top{position:absolute;left:0;right:0;top:0;z-index:4;pointer-events:none;display:flex;align-items:center;gap:10px;padding:14px var(--gr) 0 var(--gl);padding-right:calc(var(--gr) + var(--panel));color:var(--on);transition:opacity .35s,padding .7s var(--soft)}
@@ -409,8 +416,8 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .sheet .grab{position:absolute;left:0;right:0;top:0;height:26px;z-index:2;touch-action:none;cursor:grab}
 .sheet .grab::after{content:"";position:absolute;left:50%;top:9px;width:38px;height:4.5px;border-radius:3px;background:var(--mut);opacity:.35;transform:translateX(-50%)}
 .paws{position:absolute;left:50%;top:-10px;width:118px;height:22px;transform:translateX(-50%);pointer-events:none;z-index:3}
-.paws i{position:absolute;top:-2px;width:34px;height:26px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:linear-gradient(160deg,#ff5fa8,#7a78ff);box-shadow:0 4px 8px -2px rgba(20,10,80,.45);transform:scale(0);transition:transform .4s var(--spring)}
-.paws i:first-child{left:0}.paws i:last-child{right:0;background:linear-gradient(200deg,#7a78ff,#35d6cf)}
+.paws i{position:absolute;top:-2px;width:34px;height:26px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:linear-gradient(160deg,var(--b1,#ff5fa8),var(--b0,#7a78ff));box-shadow:0 4px 8px -2px rgba(20,10,80,.45);transform:scale(0);transition:transform .4s var(--spring)}
+.paws i:first-child{left:0}.paws i:last-child{right:0;background:linear-gradient(200deg,var(--b0,#7a78ff),var(--b2,#35d6cf))}
 .app.peek.open .paws i{transform:none;transition-delay:.5s}
 .sheet-in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:30px 18px 22px;border-radius:inherit;scrollbar-width:thin;display:flex;flex-direction:column;gap:16px}
 .sheet-in>*,.sheet-in>.cols>*{flex:none}
@@ -775,6 +782,9 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <path id="sBand" d="M74 226C72 180 106 154 150 154C194 154 228 180 226 226C212 196 184 184 150 184C116 184 88 196 74 226Z"/>
   <path id="sPatch" d="M129 82C139 90 138 106 126 115C116 122 102 119 99 108C96 95 113 75 129 82Z"/>
   <!--bl-defs-->
+  <filter id="goo2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>
+  <linearGradient id="bgSock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1420" stop-opacity="0"/><stop offset=".55" stop-color="#2b1420" stop-opacity=".62"/><stop offset="1" stop-color="#2b1420" stop-opacity=".8"/></linearGradient>
+  <g id="bgMais"></g>
   <radialGradient id="bg1"><stop offset="0" stop-color="#ff5fa8"/><stop offset=".55" stop-color="#ff5fa8" stop-opacity=".75"/><stop offset="1" stop-color="#ff5fa8" stop-opacity="0"/></radialGradient>
   <radialGradient id="bg2"><stop offset="0" stop-color="#35d6cf"/><stop offset=".55" stop-color="#35d6cf" stop-opacity=".75"/><stop offset="1" stop-color="#35d6cf" stop-opacity="0"/></radialGradient>
   <radialGradient id="bg3"><stop offset="0" stop-color="#ffc861"/><stop offset=".5" stop-color="#ffc861" stop-opacity=".8"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient>
@@ -799,7 +809,9 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
               <path id="bBody" d="M150 134C206 134 244 176 244 230C244 270 222 288 150 288C78 288 56 270 56 230C56 176 94 134 150 134Z" stroke="none"/>
               <circle id="bT1" r="0" stroke="none"/><circle id="bT2" r="0" stroke="none"/><circle id="bT3" r="0" stroke="none"/>
               <path id="bAL" fill="none" stroke-width="0"/><path id="bAR" fill="none" stroke-width="0"/><circle id="bHL" r="0" stroke="none"/><circle id="bHR" r="0" stroke="none"/>
+              <path id="bEL" stroke="none"/><path id="bER" stroke="none"/><path id="bTail" stroke="none"/>
             </g></mask>
+            <mask id="bmW" maskUnits="userSpaceOnUse" x="-110" y="-90" width="520" height="480"><path id="bWL" fill="#fff"/><path id="bWR" fill="#fff"/></mask>
           </defs>
           <ellipse class="shadow" id="bShadow" cx="150" cy="289" rx="96" ry="7"/>
           <g class="prop p-cal"><g transform="translate(2 58) rotate(4 262 128)"><path d="M252 88q9-13 18 0" fill="none" stroke="#b9b4dd" stroke-width="2.400" stroke-linecap="round"/><circle cx="261" cy="80.500" r="2.600" fill="#8f89c4"/>
@@ -809,18 +821,25 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
             <g fill="#d9d6f5"><circle cx="244" cy="122" r="3.2"/><circle cx="261" cy="122" r="3.2"/><circle cx="278" cy="122" r="3.2"/><circle cx="244" cy="136" r="3.2"/><circle cx="278" cy="136" r="3.2"/><circle cx="244" cy="150" r="3.2"/><circle cx="261" cy="150" r="3.2"/></g>
             <circle cx="261" cy="136" r="5" fill="#ff5fa8"/>
           </g></g>
+          <g id="bWings" mask="url(#bmW)" style="display:none"><use href="#bColor"/><rect x="-110" y="-90" width="520" height="480" fill="#17142b" opacity=".34"/><path id="bWV" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></g>
           <g mask="url(#bm)"><g id="bColor">
             <rect x="-90" y="-70" width="480" height="440" fill="#7a78ff"/>
             <g class="swirl"><circle cx="92" cy="176" r="112" fill="url(#bg1)"/><circle cx="226" cy="262" r="124" fill="url(#bg2)"/><circle cx="196" cy="128" r="84" fill="url(#bg3)"/></g>
             <rect x="-90" y="-70" width="480" height="440" fill="url(#bNoise)" opacity=".55" style="mix-blend-mode:soft-light"/>
             <ellipse cx="116" cy="172" rx="52" ry="32" fill="url(#bg4)"/>
           </g></g>
+          <g id="bOver"><path id="bIL"/><path id="bIR"/><path id="bTip" fill="#fff" opacity=".88"/></g>
           <g id="bFace">
+            <g class="vf vf-guara"><ellipse cx="0" cy="17" rx="20" ry="13.5" fill="#fff" opacity=".6"/></g>
             <ellipse class="patch" cx="-27" cy="0" rx="15.500" ry="21" transform="rotate(24 -27 0)"/><ellipse class="patch" cx="27" cy="0" rx="15.500" ry="21" transform="rotate(-24 27 0)"/>
             <g class="eye"><circle class="w" cx="-25" cy="-2" r="6.2"/><circle class="pupil" cx="-25" cy="-2" r="3"/><circle cx="-23.4" cy="-3.800" r="1" fill="#fff"/></g><g class="eye"><circle class="w" cx="25" cy="-2" r="6.2"/><circle class="pupil" cx="25" cy="-2" r="3"/><circle cx="26.6" cy="-3.800" r="1" fill="#fff"/></g>
             <path class="esm" d="M-32 0q7-9 14 0"/><path class="esm" d="M18 0q7-9 14 0"/>
             <path class="ecl" d="M-32-2q7 6 14 0"/><path class="ecl" d="M18-2q7 6 14 0"/>
             <ellipse class="mouthO" cx="0" cy="25" rx="7" ry="5.500"/>
+            <g class="vf vf-gato"><g class="vm"><path d="M-4 9.500h8q1.500 0 .5 1.400l-3.200 3.700q-1.300 1.300-2.600 0l-3.200-3.700q-1-1.400.5-1.400z" fill="#17142b"/><path d="M0 15.500q-1 5.500-7.500 4M0 15.500q1 5.500 7.500 4" fill="none" stroke="#17142b" stroke-width="2.300" stroke-linecap="round"/></g>
+              <path d="M-45 11l-21-4M-45 16.500l-22 2.500M-44 22l-19 9M45 11l21-4M45 16.500l22 2.500M44 22l19 9" fill="none" stroke="#17142b" stroke-width="1.800" stroke-linecap="round" opacity=".55"/></g>
+            <g class="vf vf-morcego"><g class="vm"><path d="M-9.500 13q9.500 7.500 19 0" fill="none" stroke="#17142b" stroke-width="2.300" stroke-linecap="round"/><path d="M-7.200 15.600l2.800 6.600 2.800-4.800zM7.200 15.600l-2.800 6.600-2.800-4.800z" fill="#fff"/></g></g>
+            <g class="vf vf-guara"><g class="vm"><path d="M-5.500 8.500h11q1.800 0 .7 1.700l-4 4.300q-2.200 1.900-4.400 0l-4-4.300q-1.100-1.700.7-1.700z" fill="#17142b"/><path d="M0 15.500v3.500M-6.500 20q3.200 3.200 6.500-1q3.300 4.200 6.500 1" fill="none" stroke="#17142b" stroke-width="2.200" stroke-linecap="round"/></g></g>
           </g>
           <g id="bTop">
             <g class="acc acc-letter"><g transform="rotate(-7)"><rect x="-21" y="-27" width="42" height="29" rx="6" fill="#fff"/><path d="M-16-20l16 11 16-11" fill="none" stroke="#ff5fa8" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></g></g>
@@ -1070,12 +1089,22 @@ $("#calMonth").textContent=new Date().toLocaleDateString("pt-BR",{month:"short"}
 /* ---------- panda: estado, posição e vida própria ---------- */
 let stateTimer, openArea=null, selDay=0, busy=false, listening=false, cur="idle", spot=0;
 const flags=new Set();
+/* ---------- aparências do Guarito: o mesmo corpo mole, com orelhas, asas, rabo e cores próprias ---------- */
+var BICHOS={
+  guarito:{nome:"Original",cor:["#7a78ff","#ff5fa8","#35d6cf","#ffc861"],oi:"Voltei ao meu jeitinho de sempre."},
+  morcego:{nome:"Morcego",cor:["#5a49d6","#a45cff","#2f9bff","#ff7ac8"],oi:"Abri as asas. Gostou?",alto:56,
+    ear:{e:.1,df:.043,h:84,tilt:23,bo:10,bi:-5,in:"#17142b",io:.36},wing:1},
+  gato:{nome:"Gatinho",cor:["#ff8fa8","#ffad5c","#c58bff","#ffe38a"],oi:"Miau! Agora sou um gatinho.",alto:30,
+    ear:{e:.1,df:.044,h:54,tilt:15,bo:7,bi:4,in:"#fff",io:.55},tail:{k:[-58,16],p:[-62,-58],w:s=>8.5-1.5*s,sw:9}},
+  guara:{nome:"Guará",cor:["#ff8a3d","#ff5f6d","#ffb44d","#ffe0a8"],oi:"Auuu! O lobo-guará chegou.",meia:1,alto:60,
+    ear:{e:.082,df:.043,h:78,tilt:9,bo:5,bi:1,in:"#fff",io:.7},tail:{k:[-84,6],p:[-90,-74],w:s=>8+16*Math.sin(Math.PI*Math.pow(s,.9)),sw:6,tip:.6}}};
+var avatar="guarito"; try{avatar=localStorage.getItem("guarito-avatar")||"guarito"}catch(e){} if(!BICHOS[avatar])avatar="guarito";
 let G={W:0,H:0,S:320,cx:0,cy:0,desk:false,panel:0,sheetTop:192};
 const isPeek=()=>!!openArea&&openArea!=="decor"&&!G.desk;
 function restState(){if(busy)return"think";if(listening)return"listen";
   if(openArea==="inicio")return iniPasso?"idle":"write";
   return {contas:"read",agenda:"write",pessoal:"relax",guara:"read",acessa:"work",ufj:"work",email:"work"}[J(openArea)]||"idle"}
-function paint(){const a=openArea&&!["chat","decor","inicio"].includes(openArea)?" a-"+J(openArea):"";scene.setAttribute("class","pd st-"+cur+a+[...flags].map(f=>" "+f).join(""))}
+function paint(){const a=openArea&&!["chat","decor","inicio"].includes(openArea)?" a-"+J(openArea):"";scene.setAttribute("class","pd st-"+cur+a+" v-"+avatar+[...flags].map(f=>" "+f).join(""))}
 function setState(s,ms){clearTimeout(stateTimer);cur=s;paint();if(ms)stateTimer=setTimeout(()=>setState(restState()),ms)}
 function flag(f,on){if(flags.has(f)===!!on)return;on?flags.add(f):flags.delete(f);paint()}
 
@@ -1085,7 +1114,7 @@ function target(){
 function placeBubble(t=target()){
   const h=G.S*.75*t.s, bw=bubble.offsetWidth||240, max=G.W-G.panel-bw/2-12;
   bubble.style.setProperty("--bx",Math.max(bw/2+12,Math.min(max,G.cx+t.x))+"px");
-  const acc=({ufj:50,email:30,guara:24,pessoal:10,acessa:8}[J(openArea)]||0)*h/300;
+  const acc=Math.max({ufj:50,email:30,guara:24,pessoal:10,acessa:8}[J(openArea)]||0,BICHOS[avatar].alto||0)*h/300;
   bubble.style.setProperty("--by",Math.max((bubble.offsetHeight||44)+8,G.cy+t.y-h*.557-(acc?6:14)-acc)+"px")}
 function placeMascot(dur=.8,ease="var(--soft)"){
   const t=target();
@@ -1377,6 +1406,8 @@ let contaAba="entrar", contaMsg="", contaBusy=false;
 const haQuanto=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")};
 // Voz: qual voz responde e quanto tempo de silêncio o Guarito espera antes de parar de ouvir.
 const SILS=[[2000,"2 s"],[3000,"3 s"],[4500,"4,5 s"],[6000,"6 s"]];
+function avatarCartao(){return `<div class="aj cardy"><span class="label">Aparência do Guarito</span><small>Escolha o jeitinho dele neste aparelho. Por dentro continua o mesmo assistente.</small>
+    <div class="bichos" role="group" aria-label="Aparência do Guarito">${Object.entries(BICHOS).map(([k,b])=>`<button class="bicho" data-bicho="${k}" aria-pressed="${avatar===k}">${miniBlob(k,1)}<span>${b.nome}</span></button>`).join("")}</div></div>`}
 function vozCartao(){
   if(!tts&&!dict) return "";
   const vs=tts?.voices?tts.voices():[], antigo=!!window.GuaritoNative&&(window.__gNativo||0)<3, pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
@@ -1407,6 +1438,7 @@ contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
+${avatarCartao()}
 ${vozCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
@@ -2077,6 +2109,7 @@ document.addEventListener("click",e=>{
     if(delArea!==id){delArea=id;renderSheet();say(`Apagar ${esc(a.name)}? Toque de novo para confirmar.`);return}
     delArea=null; const n=tasks.filter(t=>t.a==="z"+id).length+events.filter(x=>x.a==="z"+id).length; areas=areas.filter(x=>x.id!==id); registrar(`Apaguei a área ${a.name}`); mudouArea();
     say(n?`Apaguei ${esc(a.name)}. O que estava nela foi para ${esc(Object.values(AREAS)[0].name)}.`:`Apaguei ${esc(a.name)}.`); return}
+  const bi=e.target.closest("[data-bicho]"); if(bi){if(bi.dataset.bicho!==avatar){setAvatar(bi.dataset.bicho);document.querySelectorAll(".bicho").forEach(b=>b.setAttribute("aria-pressed",String(b===bi)));setState("cheer",1500);say(esc(BICHOS[avatar].oi),5000)}return}
   const vz=e.target.closest("[data-voz]"); if(vz){if(vz.dataset.voz&&tts?.setVoice){tts.setVoice(vz.dataset.voz);vozCfg.voz=vz.dataset.voz;guardaVoz()} document.querySelectorAll(".vz").forEach(b=>b.setAttribute("aria-pressed",String(b===vz)));
     setTimeout(()=>tts?.speak(`Oi, ${NOME}! Eu sou o Guarito. Esta é a minha voz.`,{language:"pt-BR"})?.catch?.(()=>{}),150);return}
   const sl=e.target.closest("[data-sil]"); if(sl){vozCfg.sil=+sl.dataset.sil;guardaVoz();dict?.silencio?.(vozCfg.sil);renderSheet();return}
@@ -2323,7 +2356,7 @@ function renderFlip(){
   flipScene=cl;
   $("#flipText").textContent=flipDefault();
 }
-function flipState(st,ms){if(!flipScene)return;clearTimeout(flipTimer);flipScene.setAttribute("class","pd st-"+st);
+function flipState(st,ms){if(!flipScene)return;clearTimeout(flipTimer);flipScene.setAttribute("class","pd st-"+st+" v-"+avatar);
   document.querySelectorAll(".fmic").forEach(b=>b.setAttribute("aria-pressed",String(st==="listen")));
   if(ms)flipTimer=setTimeout(()=>flipState("idle"),ms)}
 function flipSay(t,label="Guarito"){const l=$("#flipLabel"),x=$("#flipText");if(l)l.textContent=label;if(x)x.textContent=t}
@@ -2370,17 +2403,55 @@ life();
 
 /* ===== Guarito v4: gota mole. Motor de molas: o corpo é uma curva recalculada a cada quadro ===== */
 const E$=id=>document.getElementById(id);
-const bEl={body:E$("bBody"),t:[E$("bT1"),E$("bT2"),E$("bT3")],aL:E$("bAL"),aR:E$("bAR"),hL:E$("bHL"),hR:E$("bHR"),face:E$("bFace"),top:E$("bTop"),sh:E$("bShadow"),pen:E$("bPen"),fh:[E$("fh1"),E$("fh2")],fs:[E$("fs1"),E$("fs2")]};
+const bEl={body:E$("bBody"),t:[E$("bT1"),E$("bT2"),E$("bT3")],aL:E$("bAL"),aR:E$("bAR"),hL:E$("bHL"),hR:E$("bHR"),face:E$("bFace"),top:E$("bTop"),sh:E$("bShadow"),pen:E$("bPen"),fh:[E$("fh1"),E$("fh2")],fs:[E$("fs1"),E$("fs2")],
+  color:E$("bColor"),e:[E$("bEL"),E$("bER")],ei:[E$("bIL"),E$("bIR")],tail:E$("bTail"),tip:E$("bTip"),w:[E$("bWL"),E$("bWR")],wv:E$("bWV"),wings:E$("bWings"),over:E$("bOver"),sock:null};
 const bReduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const GROUND=288,RX=94,RY=86,NP=28;
 const B={sx:1,sy:1,lean:0,fx:0,hop:0,vhop:0,air:false,E:0,t:0,px:null,py:null,vx:0,vy:0,spin:0,last:"",
   tails:[{x:0,y:0},{x:0,y:0},{x:0,y:0}],aL:{a:0,l:0,r:0,ex:0,ey:0},aR:{a:0,l:0,r:0,ex:0,ey:0},f1:{x:122,y:276,r:0},f2:{x:178,y:276,r:0},penO:0,faceO:1,
+  eL:{x:0,y:0},eR:{x:0,y:0},eh:1,et:0,tw:3,wa:0,wk:1.1,wr:-.12,wp:0,tl:{x:0,y:0},
   kick(a=1){this.vsy=(this.vsy||0)+2.4*a;this.vsx=(this.vsx||0)-2*a;this.E=Math.min(1,this.E+.5*a)}};
 function bSp(o,k,tg,K,C,dt){const v="v"+k;o[v]=(o[v]||0)+((tg-o[k])*K-(o[v]||0)*C)*dt;o[k]+=o[v]*dt}
 function bPath(p){const n=p.length,f=v=>v.toFixed(1);let d="M"+f(p[0][0])+" "+f(p[0][1]);
   for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
     d+="C"+f(b[0]+(c[0]-a[0])/6)+" "+f(b[1]+(c[1]-a[1])/6)+" "+f(c[0]-(e[0]-b[0])/6)+" "+f(c[1]-(e[1]-b[1])/6)+" "+f(c[0])+" "+f(c[1])}
   return d+"Z"}
+// ----- peças das aparências. Todas nascem do contorno do corpo, então acompanham cada esticada e achatada -----
+const bF=q=>q[0].toFixed(1)+" "+q[1].toFixed(1);
+function bAt(p,f){const n=p.length,x=(((f%1)+1)%1)*n,i=Math.floor(x),u=x-i,a=p[i%n],b=p[(i+1)%n];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}
+function bRest(){const p=[],cyc=GROUND-RY*.8;for(let i=0;i<NP;i++){const th=i/NP*Math.PI*2,s=Math.sin(th);let x=Math.cos(th)*RX,y=cyc+s*RY;
+  if(s<0)x*=1+.07*s;if(y>GROUND-14)x*=1+.1*Math.min(1,(y-GROUND+14)/14);if(y>GROUND)y=GROUND;p.push([150+x,y])}return p}
+// Orelha: triângulo de lados curvos sobre o contorno. Devolve o desenho de fora (entra na massa do corpo) e o miolo (por cima).
+function gEar(p,C,D,sg,hk,ta,wx,wy,lean=0){
+  const f=.75+sg*D.e,M=bAt(p,f),A=bAt(p,f-sg*D.df),O=bAt(p,f+sg*D.df);
+  let nx=lean/100,ny=-1;const nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;   // "para cima" do corpo, já com a inclinação dele
+  const an=sg*(D.tilt+ta)*Math.PI/180,c=Math.cos(an),s=Math.sin(an),dx=nx*c-ny*s,dy=nx*s+ny*c,h=D.h*hk,T=[M[0]+dx*h+wx,M[1]+dy*h+wy];
+  const pin=(q,k)=>[q[0]+(C[0]-q[0])*k,q[1]+(C[1]-q[1])*k],mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],up=q=>[q[0]+nx*7,q[1]+ny*7];
+  const mk=(A,O,T,bo,bi,pk)=>{const G=[(A[0]+O[0]+T[0])/3,(A[1]+O[1]+T[1])/3],ct=(q,b)=>{const mx=(q[0]+T[0])/2,my=(q[1]+T[1])/2,ox=mx-G[0],oy=my-G[1],l=Math.hypot(ox,oy)||1;return[mx+ox/l*b,my+oy/l*b]};
+    return "M"+bF(pin(O,pk))+"L"+bF(O)+"Q"+bF(ct(O,bo))+" "+bF(T)+"Q"+bF(ct(A,bi))+" "+bF(A)+"L"+bF(pin(A,pk))+"Z"};
+  return{out:mk(A,O,T,D.bo,D.bi,.22),inn:mk(up(mix(M,A,.5)),up(mix(M,O,.5)),mix(M,T,.68),D.bo*.5,D.bi*.5,0)}}
+// Asa de morcego: ponta para cima e três recortes embaixo, girando em torno do ombro.
+const WING=[[-18,-8],[14,-46],[62,-42],[47,-20],[49,3],[38,-8],[28,13],[18,-2],[8,19],[-18,15]];
+function gWing(ax,ay,sg,phi,k){const c=Math.cos(phi),s=Math.sin(phi),P=WING.map(([x,y])=>[ax+sg*(x*c-y*s)*k,ay+(x*s+y*c)*k]);
+  return{d:"M"+bF(P[0])+"Q"+bF(P[1])+" "+bF(P[2])+"Q"+bF(P[3])+" "+bF(P[4])+"Q"+bF(P[5])+" "+bF(P[6])+"Q"+bF(P[7])+" "+bF(P[8])+"L"+bF(P[9])+"Z",
+    v:"M"+bF(P[0])+"L"+bF(P[4])+"M"+bF(P[0])+"L"+bF(P[6])+"M"+bF(P[0])+"L"+bF(P[8])}}
+// Rabo: uma curva com largura que varia do começo à ponta (fino no gato, peludo no lobo-guará, que ainda tem a ponta branca).
+function gTail(A,D,lx,ly){const K=[A[0]+D.k[0]+lx*.4,A[1]+D.k[1]],P=[A[0]+D.p[0]+lx,A[1]+D.p[1]+ly],N=10,L=[],R=[],tl=[],tr=[];
+  for(let i=0;i<=N;i++){const s=i/N,u=1-s,x=u*u*A[0]+2*u*s*K[0]+s*s*P[0],y=u*u*A[1]+2*u*s*K[1]+s*s*P[1];
+    let tx=2*u*(K[0]-A[0])+2*s*(P[0]-K[0]),ty=2*u*(K[1]-A[1])+2*s*(P[1]-K[1]);const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=D.w(s);
+    L.push([x-ty*w,y+tx*w]);R.push([x+ty*w,y-tx*w]);
+    if(D.tip&&s>=D.tip){tl.push([x-ty*w*.66,y+tx*w*.66]);tr.push([x+ty*w*.66,y-tx*w*.66])}}
+  return{d:bPath(L.concat(R.reverse())),tip:D.tip?bPath(tl.concat(tr.reverse())):""}}
+const bCor0=E$("bColor").innerHTML;
+function bCorHTML(k){if(k==="guarito")return bCor0;const V=BICHOS[k];
+  return `<rect x="-90" y="-70" width="480" height="440" fill="${V.cor[0]}"/><g class="swirl"><circle cx="92" cy="176" r="112" fill="url(#bg1-${k})"/><circle cx="226" cy="262" r="124" fill="url(#bg2-${k})"/><circle cx="196" cy="128" r="84" fill="url(#bg3-${k})"/></g><rect x="-90" y="-70" width="480" height="440" fill="url(#bNoise)" opacity=".55" style="mix-blend-mode:soft-light"/><ellipse cx="116" cy="172" rx="52" ry="32" fill="url(#bg4)"/>${V.meia?`<rect class="bsock" x="-90" y="246" width="480" height="58" fill="url(#bgSock)"/>`:""}`}
+E$("bgMais").innerHTML=Object.entries(BICHOS).filter(([k])=>k!=="guarito").map(([k,b])=>[1,2,3].map(i=>`<radialGradient id="bg${i}-${k}"><stop offset="0" stop-color="${b.cor[i]}"/><stop offset="${i===3?.5:.55}" stop-color="${b.cor[i]}" stop-opacity="${i===3?.8:.75}"/><stop offset="1" stop-color="${b.cor[i]}" stop-opacity="0"/></radialGradient>`).join("")).join("");
+function aplicaAvatar(){const V=BICHOS[avatar];bEl.color.innerHTML=bCorHTML(avatar);bEl.sock=bEl.color.querySelector(".bsock");
+  if(V.ear)bEl.ei.forEach(x=>{x.setAttribute("fill",V.ear.in);x.setAttribute("opacity",V.ear.io)});else bEl.e.concat(bEl.ei).forEach(x=>x.setAttribute("d",""));
+  if(!V.tail){bEl.tail.setAttribute("d","");bEl.tip.setAttribute("d","")}
+  bEl.wings.style.display=V.wing?"":"none";
+  const r=document.documentElement.style;["--b0","--b1","--b2"].forEach((n,i)=>r.setProperty(n,V.cor[i]));paint()}
+function setAvatar(k){if(!BICHOS[k]||k===avatar)return;avatar=k;try{localStorage.setItem("guarito-avatar",k)}catch(e){}aplicaAvatar();B.kick(1.4)}
 // Braços em coordenadas polares presas à lateral do corpo: [ângulo (0 = para fora, negativo = para cima), comprimento, raio da mão].
 // Assim o braço sempre nasce do corpo e gira em arco; nunca atravessa a cabeça nem fica solto.
 function bArms(st,t){
@@ -2434,6 +2505,25 @@ function blobFrame(now){
     if(!B.air){if(y>gy-14) x*=1+.1*Math.min(1,(y-gy+14)/14); if(y>gy) y=gy}
     pts.push([150+x+sh(y),y])}
   bEl.body.setAttribute("d",bPath(pts));
+  // orelhas, asas e rabo da aparência escolhida
+  const V=BICHOS[avatar], C0=[150+sh(cyc),cyc], dorm=st==="sleep"||st==="relax";
+  if(V.ear){const lis=st==="listen";
+    bSp(B,"eh",(lis?1.16:dorm?.8:st==="cheer"||st==="wave"?1.07:1)*Math.min(1.12,.55+.45*B.sy)*Math.min(1,.2+B.sx),120,10,dt);
+    bSp(B,"et",lis?-8:dorm?30:st==="think"?6:0,90,9,dt);
+    if(!bReduce&&t>B.tw){B.tw=t+2.5+Math.random()*5;const o=Math.random()<.5?B.eL:B.eR;o.vx=(o.vx||0)+(Math.random()<.5?-1:1)*120}
+    [["eL",0,-1],["eR",1,1]].forEach(([k,i,sg])=>{const o=B[k];
+      bSp(o,"x",Math.max(-16,Math.min(16,-B.vx*.04)),130,7,dt);bSp(o,"y",Math.max(-10,Math.min(14,-B.vy*.03-(B.air?B.vhop*.012:0))),130,7,dt);
+      const g=gEar(pts,C0,V.ear,sg,B.eh,B.et,o.x,o.y,B.lean);bEl.e[i].setAttribute("d",g.out);bEl.ei[i].setAttribute("d",g.inn)})}
+  if(V.wing){const rapido=B.air||flags.has("fly")||flags.has("walking")||st==="cheer"||st==="wave";
+    bSp(B,"wa",bReduce?0:rapido?.5:dorm?.03:.1,60,10,dt);bSp(B,"wk",dorm?.72:rapido?1.22:1.1,80,11,dt);bSp(B,"wr",dorm?.75:st==="listen"?-.3:-.12,70,10,dt);
+    B.wp+=dt*(rapido?19:2.1);
+    const wy=Math.min(gy-34,cyc-ry*.1), kq=B.wk*Math.min(1.1,(rx/RX+ry/RY)/2), phi=B.wr+Math.sin(B.wp)*B.wa; let vv="";
+    [[0,-1],[1,1]].forEach(([i,sg])=>{const ed=bEdge(pts,wy,sg), g=gWing((ed==null?150+sg*rx*.9:ed)-sg*14,wy,sg,phi,kq);bEl.w[i].setAttribute("d",g.d);vv+=g.v});
+    bEl.wv.setAttribute("d",vv)}
+  if(V.tail){const ty0=Math.min(gy-20,cyc+ry*.5), ed=bEdge(pts,ty0,-1), o=B.tl;
+    bSp(o,"x",Math.max(-22,Math.min(22,-B.vx*.05))+(bReduce?0:Math.sin(t*1.5)*V.tail.sw),60,7,dt);bSp(o,"y",(bReduce?0:Math.cos(t*1.5)*V.tail.sw*.35)+(dorm?16:0),60,7,dt);
+    const g=gTail([(ed==null?150-rx*.8:ed)+18,ty0],V.tail,o.x,o.y);bEl.tail.setAttribute("d",g.d);bEl.tip.setAttribute("d",g.tip)}
+  if(bEl.sock)bEl.sock.setAttribute("transform","translate(0 "+B.hop.toFixed(1)+")");
   // rastro: só enquanto desliza pelo chão; fora disso as gotas voltam para dentro do corpo
   const trail=flags.has("walking")&&!isPeek()&&!flags.has("fly");
   let gx=px,gyy=py; const rate=[11,8.5,7], rad=[36,25,15];
@@ -2476,11 +2566,20 @@ function blobFrame(now){
   B.faceO+=((B.sx<.5?0:1)-B.faceO)*Math.min(1,dt*18); bEl.face.style.opacity=B.faceO.toFixed(2);
   bEl.face.setAttribute("transform",`translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(B.lean*.35+GZ.x*2).toFixed(1)}) scale(${fsx.toFixed(3)} ${fsy.toFixed(3)})`);
   const tp=pts[Math.round(NP*.75)];
-  bEl.top.setAttribute("transform",`translate(${tp[0].toFixed(1)} ${tp[1].toFixed(1)}) rotate(${(B.lean*.5).toFixed(1)}) scale(${Math.min(1.1,B.sx).toFixed(3)} ${Math.min(1.1,.6+.4*B.sy).toFixed(3)})`); bEl.top.style.opacity=B.faceO.toFixed(2);
+  bEl.top.setAttribute("transform",`translate(${tp[0].toFixed(1)} ${tp[1].toFixed(1)}) rotate(${(B.lean*.5).toFixed(1)}) scale(${Math.min(1.1,B.sx).toFixed(3)} ${Math.min(1.1,.6+.4*B.sy).toFixed(3)})`); bEl.top.style.opacity=bEl.over.style.opacity=B.faceO.toFixed(2);
   bEl.sh.setAttribute("rx",(rx*1.02).toFixed(1)); bEl.sh.style.opacity=(.2*(1-Math.min(.7,-B.hop/90))).toFixed(2);
 }
+if(avatar!=="guarito")aplicaAvatar();
 requestAnimationFrame(blobFrame);
 mascot.addEventListener("pointerdown",()=>B.kick(1.5));
-function miniBlob(){return `<svg class="pd st-idle" viewBox="46 96 208 200" aria-hidden="true"><defs><clipPath id="mbClip"><path d="M150 134C206 134 244 176 244 230C244 270 222 288 150 288C78 288 56 270 56 230C56 176 94 134 150 134Z"/></clipPath></defs><g class="mb"><g clip-path="url(#mbClip)">${E$("bColor").innerHTML}</g><g transform="translate(150 214)">${bEl.face.innerHTML}</g><g transform="translate(150 134)">${bEl.top.innerHTML}</g></g></svg>`}
+let mbN=0;
+// Miniatura parada, com a aparência pedida (a tela do Flip e a escolha nos Ajustes usam esta).
+function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cyc=GROUND-RY*.8,C=[150,cyc],cor=bCorHTML(k),M='maskUnits="userSpaceOnUse" x="-110" y="-90" width="520" height="480"';
+  let massa="",cima="",atras="";
+  if(V.ear){[-1,1].forEach(sg=>{const g=gEar(p,C,V.ear,sg,1,0,0,0);massa+=`<path d="${g.out}"/>`;cima+=`<path d="${g.inn}" fill="${V.ear.in}" opacity="${V.ear.io}"/>`})}
+  if(V.tail){const g=gTail([bEdge(p,cyc+RY*.5,-1)+18,cyc+RY*.5],V.tail,0,0);massa+=`<path d="${g.d}"/>`;if(g.tip)cima+=`<path d="${g.tip}" fill="#fff" opacity=".88"/>`}
+  if(V.wing){const wy=cyc-RY*.1,w=[-1,1].map(sg=>gWing(bEdge(p,wy,sg)-sg*14,wy,sg,-.12,1.1));
+    atras=`<mask id="${id}w" ${M}>${w.map(g=>`<path d="${g.d}" fill="#fff"/>`).join("")}</mask><g mask="url(#${id}w)">${cor}<rect x="-110" y="-90" width="520" height="480" fill="#17142b" opacity=".34"/><path d="${w.map(g=>g.v).join("")}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round"/></g>`}
+  return `<svg class="pd st-idle v-${k}" viewBox="${k==="guarito"&&!largo?"46 96 208 200":"0 12 300 288"}" aria-hidden="true"><defs><mask id="${id}" ${M}><g filter="url(#goo2)" fill="#fff"><path d="${bPath(p)}"/>${massa}</g></mask></defs><g class="mb">${atras}<g mask="url(#${id})">${cor}</g>${cima}<g transform="translate(150 214)">${bEl.face.innerHTML}</g><g transform="translate(150 134)">${bEl.top.innerHTML}</g></g></svg>`}
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>
