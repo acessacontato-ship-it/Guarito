@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-15"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -202,7 +202,7 @@ h1,h2,h3,p{margin:0}
 .pd .acc{opacity:0;transform:translateY(12px) scale(.4);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s,transform .5s var(--spring)}
 .pd.a-acessa .acc-headset,.pd.a-ufj .acc-cap,.pd.a-guara .acc-book,.pd.a-pessoal .acc-flower,.pd.a-email .acc-letter{opacity:1;transform:none}
 .pd .prop{opacity:0;transform:translateY(14px) scale(.8);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .3s,transform .55s var(--spring)}
-.pd.st-work .p-laptop,.pd.st-read .p-book,.pd.st-write .p-cal{opacity:1;transform:none}
+.pd.st-work .p-laptop,.pd.st-read .p-book,.pd.st-write .p-cal,.pd.placa .p-placa{opacity:1;transform:none}
 .pd.peek #bTail,.pd.peek #bTip{display:none}
 .pd.peek .shadow,.pd.peek .p-laptop,.pd.peek .p-book{opacity:0!important}
 .fpanda .mb{transform-origin:150px 288px;animation:bl-mini 3.4s ease-in-out infinite}
@@ -869,7 +869,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
               <path id="bAL" fill="none" stroke-width="0"/><path id="bAR" fill="none" stroke-width="0"/><circle id="bHL" r="0" stroke="none"/><circle id="bHR" r="0" stroke="none"/>
               <path id="bEL" stroke="none"/><path id="bER" stroke="none"/><path id="bTail" stroke="none"/>
             </g></mask>
-            <mask id="bmW" maskUnits="userSpaceOnUse" x="-110" y="-90" width="520" height="480"><path id="bWL" fill="#fff"/><path id="bWR" fill="#fff"/></mask>
+            <linearGradient id="bgAsa" gradientUnits="userSpaceOnUse" x1="-36" y1="170" x2="336" y2="230"></linearGradient>
           </defs>
           <ellipse class="shadow" id="bShadow" cx="150" cy="289" rx="96" ry="7"/>
           <g class="prop p-cal"><g transform="translate(2 58) rotate(4 262 128)"><path d="M252 88q9-13 18 0" fill="none" stroke="#b9b4dd" stroke-width="2.400" stroke-linecap="round"/><circle cx="261" cy="80.500" r="2.600" fill="#8f89c4"/>
@@ -879,13 +879,18 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
             <g fill="#d9d6f5"><circle cx="244" cy="122" r="3.2"/><circle cx="261" cy="122" r="3.2"/><circle cx="278" cy="122" r="3.2"/><circle cx="244" cy="136" r="3.2"/><circle cx="278" cy="136" r="3.2"/><circle cx="244" cy="150" r="3.2"/><circle cx="261" cy="150" r="3.2"/></g>
             <circle cx="261" cy="136" r="5" fill="#ff5fa8"/>
           </g></g>
-          <g id="bWings" mask="url(#bmW)" style="display:none"><use href="#bColor"/><rect id="bWS" x="-110" y="-90" width="520" height="480" fill="#17142b" opacity=".34"/><path id="bWV" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></g>
+          <g id="bWings" style="display:none"><path id="bWL" fill="url(#bgAsa)"/><path id="bWR" fill="url(#bgAsa)"/><path id="bWV" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></g>
           <g mask="url(#bm)"><g id="bColor">
             <rect x="-90" y="-70" width="480" height="440" fill="#7a78ff"/>
             <g class="swirl"><circle cx="92" cy="176" r="112" fill="url(#bg1)"/><circle cx="226" cy="262" r="124" fill="url(#bg2)"/><circle cx="196" cy="128" r="84" fill="url(#bg3)"/></g>
             <rect x="-90" y="-70" width="480" height="440" fill="url(#bNoise)" opacity=".55" style="mix-blend-mode:soft-light"/>
             <ellipse cx="116" cy="172" rx="52" ry="32" fill="url(#bg4)"/>
           </g></g>
+          <g class="prop p-placa"><g transform="rotate(6 284 250)"><rect x="281" y="150" width="6.500" height="112" rx="3.200" fill="#a9763f"/><rect x="281" y="150" width="2.600" height="112" rx="1.300" fill="#c8935a"/>
+            <rect x="232" y="102" width="104" height="56" rx="13" fill="#8a5a2c"/><rect x="235" y="105" width="98" height="50" rx="10.500" fill="#fff4dc"/>
+            <text x="284" y="130" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="19" fill="#3a2414">Oi, Tom!</text>
+            <text x="284" y="146" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="9.400" fill="#8a5a2c">feito para você</text>
+            <ellipse cx="284.500" cy="224" rx="10" ry="8.500" style="fill:var(--gt0,#17142b)"/><ellipse cx="282" cy="221.500" rx="4" ry="2.600" fill="#fff" opacity=".14"/></g></g>
           <g id="bOver"><path id="bIL"/><path id="bIR"/><path id="bTip" fill="#fff" opacity=".88"/></g>
           <g id="bFace">
             <g class="vf vf-guara"><ellipse cx="0" cy="17" rx="20" ry="13.5" fill="#fff" opacity=".6"/></g>
@@ -1168,6 +1173,12 @@ var famDe=k=>Object.keys(FAMS).find(f=>FAMS[f].mods.includes(k))||"guarito";
 var avatar="guarito", avUlt={}, minhasCores={}, corSlot=null;
 try{avatar=localStorage.getItem("guarito-avatar")||"guarito";avUlt=JSON.parse(localStorage.getItem("guarito-avatar-mod")||"{}")||{};minhasCores=JSON.parse(localStorage.getItem("guarito-avatar-cores")||"{}")||{}}catch(e){}
 if(!BICHOS[avatar])avatar="guarito";
+// Presente: o morcego preto foi desenhado pensando no Tom. Na primeira vez que ele abrir o app, o Guarito já vem assim (uma vez só: depois ele troca se quiser)
+// e dá as boas-vindas com uma plaquinha. Estados: "0" nada feito, "1" visual aplicado, "2" plaquinha já vista.
+const PRES_KEY="guarito-presente-"+(eu?eu.usuario:""), presDele=real&&/(^|[^a-z])(tom|wellington)([^a-z]|$)/.test((String(eu.nome||"")+" "+String(eu.usuario||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
+let presEst="2", presFundo=false; if(presDele){try{presEst=localStorage.getItem(PRES_KEY)||"0"}catch(e){presEst="2"}}
+if(presEst==="0"){avatar="morcegop";avUlt.morcego="morcegop";delete minhasCores.morcegop;presEst="1";presFundo=true;
+  try{localStorage.setItem("guarito-avatar",avatar);localStorage.setItem("guarito-avatar-mod",JSON.stringify(avUlt));localStorage.setItem("guarito-avatar-cores",JSON.stringify(minhasCores));localStorage.setItem(PRES_KEY,"1")}catch(e){}}
 var corDe=k=>{const m=minhasCores[k];return Array.isArray(m)&&m.length===4&&m.every(c=>/^#[0-9a-f]{6}$/i.test(c))?m:BICHOS[k].cor};
 var guardaAvatar=()=>{try{localStorage.setItem("guarito-avatar",avatar);localStorage.setItem("guarito-avatar-mod",JSON.stringify(avUlt));localStorage.setItem("guarito-avatar-cores",JSON.stringify(minhasCores))}catch(e){}};
 // cor em matiz, força e luz (para os controles deslizantes) e de volta
@@ -1287,7 +1298,7 @@ let lastAct=Date.now(), lifeT, flipOpen=false, dragging=null;
 function life(){
   clearTimeout(lifeT);
   lifeT=setTimeout(()=>{
-    if(!document.hidden&&!openArea&&!busy&&!listening&&!dragging&&!flipOpen&&!vooRaf&&!flags.has("walking")&&(cur==="idle"||cur==="sleep")){
+    if(!document.hidden&&!openArea&&!busy&&!listening&&!dragging&&!flipOpen&&!vooRaf&&!flags.has("walking")&&!flags.has("placa")&&(cur==="idle"||cur==="sleep")){
       if(Date.now()-lastAct>80000){if(cur!=="sleep"){setState("yawn",2600);clearTimeout(stateTimer);stateTimer=setTimeout(()=>{setState("sleep");hush()},2600)}}
       else if(cur==="idle"&&!vooRaf){const r=Math.random();
         if(BICHOS[avatar].wing&&Math.random()<.34) voar();
@@ -1500,14 +1511,25 @@ let contaAba="entrar", contaMsg="", contaBusy=false;
 const haQuanto=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")};
 // Voz: qual voz responde e quanto tempo de silêncio o Guarito espera antes de parar de ouvir.
 const SILS=[[2000,"2 s"],[3000,"3 s"],[4500,"4,5 s"],[6000,"6 s"]];
-function avatarEscolha(){const f=famDe(avatar),F=FAMS[f],c=corDe(avatar),meu=c!==BICHOS[avatar].cor,hsl=corSlot!=null?hexHsl(c[corSlot]):null;
-  return `<div class="bichos fams" role="group" aria-label="Personagem">${Object.entries(FAMS).map(([k,x])=>`<button class="bicho" data-fam="${k}" aria-pressed="${f===k}">${miniBlob(k===f?avatar:avUlt[k]&&x.mods.includes(avUlt[k])?avUlt[k]:x.mods[0],1)}<span>${x.nome}</span></button>`).join("")}</div>
-    <span class="label vlab">Variações do ${F.nome==="Original"?"Guarito original":F.nome.toLowerCase()}</span>
-    <div class="bichos vars" role="group" aria-label="Variação">${F.mods.map(k=>`<button class="bicho" data-bicho="${k}" aria-pressed="${avatar===k}">${miniBlob(k,1)}<span>${BICHOS[k].v}</span></button>`).join("")}</div>
-    <span class="label vlab">Cores do degradê${meu?" · suas cores":""}</span>
+const famMod=k=>avUlt[k]&&FAMS[k].mods.includes(avUlt[k])?avUlt[k]:FAMS[k].mods[0];
+function avVars(){const F=FAMS[famDe(avatar)];return `<span class="label vlab">Variações do ${F.nome==="Original"?"Guarito original":F.nome.toLowerCase()}</span>
+    <div class="bichos vars" role="group" aria-label="Variação">${F.mods.map(k=>`<button class="bicho" data-bicho="${k}" aria-pressed="${avatar===k}">${miniBlob(k,1)}<span>${BICHOS[k].v}</span></button>`).join("")}</div>`}
+function avCores(){const c=corDe(avatar),meu=c!==BICHOS[avatar].cor,hsl=corSlot!=null?hexHsl(c[corSlot]):null;
+  return `<span class="label vlab">Cores do degradê${meu?" · suas cores":""}</span>
     <div class="cslots" role="group" aria-label="Cores do degradê">${c.map((x,i)=>`<button class="cslot" data-cslot="${i}" aria-pressed="${corSlot===i}" aria-label="${["Cor de base","Primeira cor","Segunda cor","Terceira cor"][i]}" style="background:${x}"></button>`).join("")}${meu?`<button class="btn cvolta" data-cores0>Voltar às originais</button>`:""}</div>
-    ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-cmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor"></label><label>Força<input type="range" class="rg" data-cmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-cmix="2" min="2" max="96" value="${hsl[2]}" aria-label="Luz"></label></div>`:`<small>Toque numa bolinha para mudar aquela cor.</small>`}
+    ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-cmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor"></label><label>Força<input type="range" class="rg" data-cmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-cmix="2" min="2" max="96" value="${hsl[2]}" aria-label="Luz"></label></div>`:`<small>Toque numa bolinha para mudar aquela cor.</small>`}`}
+function avatarEscolha(){const f=famDe(avatar);
+  return `<div class="bichos fams" role="group" aria-label="Personagem">${Object.entries(FAMS).map(([k,x])=>{const m=k===f?avatar:famMod(k);return `<button class="bicho" data-fam="${k}" data-mod="${m}" aria-pressed="${f===k}">${miniBlob(m,1)}<span>${x.nome}</span></button>`}).join("")}</div>
+    <div class="avvars">${avVars()}</div><div class="avcores">${avCores()}</div>
     <label class="chave fjunto"><input type="checkbox" id="fundoJunto" ${fundoJunto?"checked":""}><i></i><span>Trocar o fundo junto com o personagem</span></label>`}
+// Depois de trocar de personagem, só o que mudou é redesenhado: refazer a folha inteira recriava todas as miniaturas e fazia a tela piscar no celular.
+function avatarRefresca(famMudou){const f=famDe(avatar);
+  document.querySelectorAll(".fams .bicho").forEach(b=>{const k=b.dataset.fam;b.setAttribute("aria-pressed",String(k===f));
+    if(k===f&&b.dataset.mod!==avatar){b.dataset.mod=avatar;b.querySelector("svg").outerHTML=miniBlob(avatar,1)}});
+  document.querySelectorAll(".avvars").forEach(v=>{if(famMudou)v.innerHTML=avVars();else v.querySelectorAll(".bicho").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bicho===avatar)))});
+  document.querySelectorAll(".avcores").forEach(v=>v.innerHTML=avCores());
+  document.querySelectorAll(".destbox").forEach(v=>v.innerHTML=destaqueEscolha())}
+function avatarCartao(){return `<div class="aj cardy"><span class="label">Aparência do Guarito</span><small>Escolha o personagem neste aparelho. Por dentro continua o mesmo assistente.</small>${avatarEscolha()}<div class="destbox">${destaqueEscolha()}</div></div>`}
 // Cor de destaque: a cor do dia de hoje, dos avisos e dos realces. Cada fundo tem a sua; a pessoa pode trocar por fundo.
 var destaques={}; try{destaques=JSON.parse(localStorage.getItem("guarito-destaque")||"{}")||{}}catch(e){destaques={}}
 var destMix=false;
@@ -1529,7 +1551,6 @@ function destaqueEscolha(){const a=curAtmo(), meu=hex6(destaques[a]), pre=meu&&D
   return `<span class="label vlab">Cor de destaque</span><small>É a cor do dia de hoje, dos avisos e dos realces. Vale para o fundo “${ATMOS[a].n}”; cada fundo guarda a sua.</small>
     <div class="sw dsts" role="group" aria-label="Cor de destaque"><button class="swb dst" data-dest="" aria-pressed="${!meu}"><i style="background:${destBase}"></i>Do fundo</button>${DESTS.map(([c,n])=>`<button class="swb dst" data-dest="${c}" aria-pressed="${meu===c&&!destMix}"><i style="background:${c}"></i>${n}</button>`).join("")}<button class="swb dst outra" data-dest="outra" aria-pressed="${destMix||fora}"><i${fora&&!destMix?` style="background:${meu}"`:""}></i>Outra</button></div>
     ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-dmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor de destaque"></label><label>Força<input type="range" class="rg" data-dmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-dmix="2" min="8" max="92" value="${hsl[2]}" aria-label="Luz"></label></div>`:""}`}
-function avatarCartao(){return `<div class="aj cardy"><span class="label">Aparência do Guarito</span><small>Escolha o personagem neste aparelho. Por dentro continua o mesmo assistente.</small>${avatarEscolha()}${destaqueEscolha()}</div>`}
 function vozCartao(){
   if(!tts&&!dict) return "";
   const vs=tts?.voices?tts.voices():[], antigo=!!window.GuaritoNative&&(window.__gNativo||0)<3, pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
@@ -2178,7 +2199,7 @@ document.addEventListener("click",e=>{
   const ad=e.target.closest("[data-add]"); if(ad){addItem(ad.dataset.add);return}
   const dsw=e.target.closest(".swb[data-dest]"); if(dsw){const a=curAtmo(),v=dsw.dataset.dest,sc=$("#sheetIn").scrollTop;
     if(v==="outra"){destMix=!destMix;if(destMix&&!hex6(destaques[a]))destaques[a]=destBase}else{destMix=false;if(v)destaques[a]=v;else delete destaques[a]}
-    guardaDestaque();aplicaDestaque();renderSheet();$("#sheetIn").scrollTop=sc;return}
+    guardaDestaque();aplicaDestaque();document.querySelectorAll(".destbox").forEach(x=>x.innerHTML=destaqueEscolha());$("#sheetIn").scrollTop=sc;return}
   const am=e.target.closest(".swb[data-atmo]"); if(am){snap();room.atmo=am.dataset.atmo;saveRoom();renderRoom();renderSheet();return}
   const fl=e.target.closest("[data-floor]"); if(fl){snap();room.floor=fl.dataset.floor;saveRoom();renderRoom();renderSheet();return}
   const pr=e.target.closest("[data-preset]"); if(pr){snap();room=fromPreset(pr.dataset.preset);selId=null;saveRoom();renderRoom();renderSheet();setState("cheer",900);say(`Ambiente ${PRESETS[pr.dataset.preset].n}!`);return}
@@ -2235,9 +2256,9 @@ document.addEventListener("click",e=>{
     say(n?`Apaguei ${esc(a.name)}. O que estava nela foi para ${esc(Object.values(AREAS)[0].name)}.`:`Apaguei ${esc(a.name)}.`); return}
   const bfam=e.target.closest("[data-fam]"), bi=bfam||e.target.closest("[data-bicho]");
   if(bi){const k=bfam?(avUlt[bfam.dataset.fam]&&FAMS[bfam.dataset.fam].mods.includes(avUlt[bfam.dataset.fam])?avUlt[bfam.dataset.fam]:FAMS[bfam.dataset.fam].mods[0]):bi.dataset.bicho;
-    if(k!==avatar){corSlot=null;const fa=famDe(avatar);setAvatar(k);if(fundoJunto&&famDe(k)!==fa&&ATMOS[FAMS[famDe(k)].fundo]){snap();room.atmo=FAMS[famDe(k)].fundo;saveRoom();renderRoom()}const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc;setState("cheer",1500);say(esc(BICHOS[avatar].oi),5000)}return}
-  const cs=e.target.closest("[data-cslot]"); if(cs){corSlot=corSlot===+cs.dataset.cslot?null:+cs.dataset.cslot;const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc;return}
-  if(e.target.closest("[data-cores0]")){delete minhasCores[avatar];corSlot=null;guardaAvatar();fazGrad();aplicaAvatar();const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc;return}
+    if(k!==avatar){corSlot=null;const fa=famDe(avatar);setAvatar(k);if(fundoJunto&&famDe(k)!==fa&&ATMOS[FAMS[famDe(k)].fundo]&&room.atmo!==FAMS[famDe(k)].fundo){snap();room.atmo=FAMS[famDe(k)].fundo;saveRoom();renderRoom()}avatarRefresca(famDe(k)!==fa);setState("cheer",1500);say(esc(BICHOS[avatar].oi),5000)}return}
+  const cs=e.target.closest("[data-cslot]"); if(cs){corSlot=corSlot===+cs.dataset.cslot?null:+cs.dataset.cslot;avatarRefresca(false);return}
+  if(e.target.closest("[data-cores0]")){delete minhasCores[avatar];corSlot=null;guardaAvatar();fazGrad();aplicaAvatar();document.querySelectorAll(`[data-mod="${avatar}"] svg,.vars [data-bicho="${avatar}"] svg`).forEach(x=>x.outerHTML=miniBlob(avatar,1));avatarRefresca(false);return}
   const vz=e.target.closest("[data-voz]"); if(vz){if(vz.dataset.voz&&tts?.setVoice){tts.setVoice(vz.dataset.voz);vozCfg.voz=vz.dataset.voz;guardaVoz()} document.querySelectorAll(".vz").forEach(b=>b.setAttribute("aria-pressed",String(b===vz)));
     setTimeout(()=>tts?.speak(`Oi, ${NOME}! Eu sou o Guarito. Esta é a minha voz.`,{language:"pt-BR"})?.catch?.(()=>{}),150);return}
   const sl=e.target.closest("[data-sil]"); if(sl){vozCfg.sil=+sl.dataset.sil;guardaVoz();dict?.silencio?.(vozCfg.sil);renderSheet();return}
@@ -2267,10 +2288,10 @@ document.addEventListener("click",e=>{
 // cores do degradê: enquanto o dedo arrasta, o Guarito muda na hora; ao soltar, a escolha é guardada
 document.addEventListener("input",e=>{const m=e.target.closest&&e.target.closest("[data-cmix]"); if(!m||corSlot==null)return;
   const c=corDe(avatar).slice(), hsl=hexHsl(c[corSlot]), novo=!minhasCores[avatar]; hsl[+m.dataset.cmix]=+m.value; c[corSlot]=hslHex(hsl[0],hsl[1],hsl[2]); minhasCores[avatar]=c;
-  fazGrad(); if(novo)aplicaAvatar(); else{bEl.color.firstElementChild.setAttribute("fill",c[0]);pintaPatas()}
+  fazGrad(); if(novo)aplicaAvatar(); else{bEl.color.firstElementChild.setAttribute("fill",c[0]);pintaPatas();E$("bgAsa").innerHTML=asaStops(avatar)}
   const b=document.querySelector(`.cslot[data-cslot="${corSlot}"]`); if(b)b.style.background=c[corSlot]});
 document.addEventListener("change",e=>{if(e.target.id==="fundoJunto"){fundoJunto=e.target.checked;try{localStorage.setItem("guarito-avatar-fundo",fundoJunto?"1":"0")}catch(x){}if(fundoJunto&&ATMOS[FAMS[famDe(avatar)].fundo]){snap();room.atmo=FAMS[famDe(avatar)].fundo;saveRoom();renderRoom()}return}
-  if(e.target.closest&&e.target.closest("[data-cmix]")){guardaAvatar();const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc}});
+  if(e.target.closest&&e.target.closest("[data-cmix]")){guardaAvatar();document.querySelectorAll(`[data-mod="${avatar}"] svg,.vars [data-bicho="${avatar}"] svg`).forEach(x=>x.outerHTML=miniBlob(avatar,1));avatarRefresca(false)}});
 document.addEventListener("input",e=>{const m=e.target.closest&&e.target.closest("[data-dmix]"); if(!m)return;
   const a=curAtmo(), hsl=hexHsl(hex6(destaques[a])||destBase); hsl[+m.dataset.dmix]=+m.value; destaques[a]=hslHex(hsl[0],hsl[1],hsl[2]); aplicaDestaque()});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("[data-dmix]"))guardaDestaque()});
@@ -2412,6 +2433,7 @@ try{room=JSON.parse(localStorage.getItem("guarito4-room")||"null")}catch(e){}
 if(!room||!Array.isArray(room.items)||!FLOORS[room.floor]){room=fromPreset("padrao");room.atmo=null}
 if(room.atmo&&!ATMOS[room.atmo]) room.atmo=null;
 room.items=room.items.filter(it=>ITEMS[it.k]);
+if(presFundo){room.atmo="luar";try{localStorage.setItem("guarito4-room",JSON.stringify(room))}catch(e){}}
 function saveRoom(){try{localStorage.setItem("guarito4-room",JSON.stringify(room))}catch(e){}}
 function snap(){undoStack.push(clone(room));if(undoStack.length>30)undoStack.shift()}
 const curAtmo=()=>room.atmo||"rose";
@@ -2460,7 +2482,7 @@ function renderDecor(box){
     <div class="cat">${Object.entries(ITEMS).filter(([,d])=>d.c===decoCat).map(([k,d])=>`<button class="tile" data-add="${k}"><span class="pv">${itSvg(k)}</span>${d.n}</button>`).join("")}</div>
     <div class="tip">Toque num item para colocar no ambiente. Depois arraste para mudar de lugar e use a barra de cima para aumentar, espelhar ou remover.</div>`;
   if(decoTab==="fundo"){const ca=curAtmo(); body=`<div><span class="label">Atmosfera</span><div class="sw">${Object.entries(ATMOS).map(([k,w])=>`<button class="swb" data-atmo="${k}" aria-pressed="${ca===k}"><i style="background:${w.pv}"></i>${w.n}</button>`).join("")}</div></div>
-    <div class="aj" style="padding:0">${destaqueEscolha()}</div>
+    <div class="aj destbox" style="padding:0">${destaqueEscolha()}</div>
     <div><span class="label">Piso</span><div class="sw">${Object.entries(FLOORS).map(([k,f])=>`<button class="swb" data-floor="${k}" aria-pressed="${room.floor===k}"><i style="background:${f.pv}"></i>${f.n}</button>`).join("")}</div></div>`}
   if(decoTab==="prontos") body=`<div class="presets">${Object.entries(PRESETS).map(([k,p])=>`<button class="preset" data-preset="${k}"><span class="mini" style="background:${ATMOS[p.atmo].pv}">${[...new Set(p.items.map(i=>i.k))].filter(x=>!["tapete","luzinhas","bandeirinhas"].includes(x)).slice(0,3).map(itSvg).join("")}</span><b>${p.n}</b><small>${p.d}</small></button>`).join("")}</div>
     <div class="tip">Escolher um ambiente pronto troca a decoração atual. Dá para desfazer.</div>`;
@@ -2553,7 +2575,13 @@ try{first=!localStorage.getItem(key);localStorage.setItem(key,"1")}catch(e){}
 if(first) setState("wave",2800);
 {let aviso="";try{aviso=sessionStorage.getItem("guarito-aviso")||"";sessionStorage.removeItem("guarito-aviso")}catch(e){}
  if(aviso){setState("wave",2600);setTimeout(()=>say(esc(aviso),7000),700)}
+ else if(presEst==="1") setTimeout(mostraPlaca,first?1900:1200);
  else if(real) setTimeout(()=>{if(!openArea&&!flipOpen)say(homeAlert(),9000)},first?3000:1400)}
+// Plaquinha do presente: só no salão, uma vez. Se a pessoa estiver em outra tela agora, fica para a próxima abertura.
+function mostraPlaca(){if(openArea||flipOpen||presEst!=="1")return; presEst="2";try{localStorage.setItem(PRES_KEY,"2")}catch(e){}
+  clearTimeout(walkT);flag("walking",false);flag("placa",true);setState("wave",3000);
+  say("Oi, Tom! Este visual de morcego foi feito especialmente pensando em você. Espero que goste!",13000);
+  setTimeout(()=>{flag("placa",false);if(!openArea&&!flipOpen)setTimeout(()=>say(homeAlert(),8000),900)},14500)}
 life();
 
 /* ===== Guarito v4: gota mole. Motor de molas: o corpo é uma curva recalculada a cada quadro ===== */
@@ -2600,13 +2628,17 @@ function gTail(A,D,lx,ly){const K=[A[0]+D.k[0]+lx*.4,A[1]+D.k[1]],P=[A[0]+D.p[0]
 const bCor0=E$("bColor").innerHTML;
 function bCorHTML(k){if(k==="guarito"&&corDe(k)===BICHOS[k].cor)return bCor0;const V=BICHOS[k];
   return `<rect x="-90" y="-70" width="480" height="440" fill="${corDe(k)[0]}"/><g class="swirl"><circle cx="92" cy="176" r="112" fill="url(#bg1-${k})"/><circle cx="226" cy="262" r="124" fill="url(#bg2-${k})"/><circle cx="196" cy="128" r="84" fill="url(#bg3-${k})"/></g><rect x="-90" y="-70" width="480" height="440" fill="url(#bNoise)" opacity=".55" style="mix-blend-mode:soft-light"/><ellipse cx="116" cy="172" rx="52" ry="32" fill="url(#bg4)" opacity="${V.luz||1}"/>${V.meia?`<rect class="bsock" x="-90" y="246" width="480" height="58" fill="url(#bgSock)"/>`:""}`}
+// Asas: um degradê simples com as cores do corpo já escurecidas pelo véu. Sem máscara nem cópia do corpo, para não pesar nem piscar no celular.
+const mixHex=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,"0")).join("");
+function asaStops(k){const c=corDe(k),v=BICHOS[k].asa||"#17142b",m=x=>mixHex(x,v,.34);
+  return [[0,c[0]],[.24,mixHex(c[0],c[1],.7)],[.42,c[1]],[.58,mixHex(c[3],c[2],.5)],[.8,mixHex(c[0],c[2],.6)],[1,c[0]]].map(([o,x])=>`<stop offset="${o}" stop-color="${m(x)}"/>`).join("")}
 function fazGrad(){E$("bgMais").innerHTML=Object.keys(BICHOS).map(k=>{const c=corDe(k);return [1,2,3].map(i=>`<radialGradient id="bg${i}-${k}"><stop offset="0" stop-color="${c[i]}"/><stop offset="${i===3?.5:.55}" stop-color="${c[i]}" stop-opacity="${i===3?.8:.75}"/><stop offset="1" stop-color="${c[i]}" stop-opacity="0"/></radialGradient>`).join("")}).join("")}
 fazGrad();
 function pintaPatas(){const r=document.documentElement.style,c=corDe(avatar);["--gt0","--gt1","--gt2"].forEach((n,i)=>r.setProperty(n,c[i]))}
 function aplicaAvatar(){const V=BICHOS[avatar];bEl.color.innerHTML=bCorHTML(avatar);bEl.sock=bEl.color.querySelector(".bsock");
   if(V.ear)bEl.ei.forEach(x=>{x.setAttribute("fill",V.ear.in);x.setAttribute("opacity",V.ear.io)});else bEl.e.concat(bEl.ei).forEach(x=>x.setAttribute("d",""));
   if(!V.tail){bEl.tail.setAttribute("d","");bEl.tip.setAttribute("d","")}
-  bEl.wings.style.display=V.wing?"":"none"; E$("bWS").setAttribute("fill",V.asa||"#17142b");
+  bEl.wings.style.display=V.wing?"":"none"; E$("bgAsa").innerHTML=asaStops(avatar);
   pintaPatas();paint()}
 function setAvatar(k){if(!BICHOS[k]||k===avatar)return;avatar=k;avUlt[famDe(k)]=k;guardaAvatar();aplicaAvatar();B.kick(1.4)}
 // Braços em coordenadas polares presas à lateral do corpo: [ângulo (0 = para fora, negativo = para cima), comprimento, raio da mão].
@@ -2739,7 +2771,7 @@ function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cy
   if(V.ear){[-1,1].forEach(sg=>{const g=gEar(p,C,V.ear,sg,1,0,0,0);massa+=`<path d="${g.out}"/>`;cima+=`<path d="${g.inn}" fill="${V.ear.in}" opacity="${V.ear.io}"/>`})}
   if(V.tail){const g=gTail([bEdge(p,cyc+RY*.5,-1)+18,cyc+RY*.5],V.tail,0,0);massa+=`<path d="${g.d}"/>`;if(g.tip)cima+=`<path d="${g.tip}" fill="#fff" opacity=".88"/>`}
   if(V.wing){const wy=cyc-RY*.1,w=[-1,1].map(sg=>gWing(bEdge(p,wy,sg)-sg*14,wy,sg,-.12,1.1));
-    atras=`<mask id="${id}w" ${M}>${w.map(g=>`<path d="${g.d}" fill="#fff"/>`).join("")}</mask><g mask="url(#${id}w)">${cor}<rect x="-110" y="-90" width="520" height="480" fill="${V.asa||"#17142b"}" opacity=".34"/><path d="${w.map(g=>g.v).join("")}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round"/></g>`}
+    atras=`<linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="-36" y1="170" x2="336" y2="230">${asaStops(k)}</linearGradient>${w.map(g=>`<path d="${g.d}" fill="url(#${id}a)"/>`).join("")}<path d="${w.map(g=>g.v).join("")}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round"/>`}
   return `<svg class="pd st-idle v-${k}" viewBox="${k==="guarito"&&!largo?"46 96 208 200":"0 12 300 288"}" aria-hidden="true"><defs><mask id="${id}" ${M}><g filter="url(#goo2)" fill="#fff"><path d="${bPath(p)}"/>${massa}</g></mask></defs><g class="mb">${atras}<g mask="url(#${id})">${cor}</g>${cima}<g transform="translate(150 214)">${bEl.face.innerHTML}</g><g transform="translate(150 134)">${bEl.top.innerHTML}</g></g></svg>`}
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>
