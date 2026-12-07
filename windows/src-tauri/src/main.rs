@@ -12,6 +12,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::window::{Color, Effect, EffectState, EffectsBuilder};
 use tauri::{
     AppHandle, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, WindowEvent,
@@ -30,13 +31,15 @@ const PAINEL_H: f64 = 560.0;
 #[serde(default)]
 struct Config {
     bolinha: bool,
+    /// a bolinha fica por cima das outras janelas (sobreposta) ou junto com elas
+    cima: bool,
     x: Option<i32>,
     y: Option<i32>,
     iniciado: bool,
 }
 impl Default for Config {
     fn default() -> Self {
-        Config { bolinha: true, x: None, y: None, iniciado: false }
+        Config { bolinha: true, cima: true, x: None, y: None, iniciado: false }
     }
 }
 
@@ -71,7 +74,7 @@ fn gravar_config(app: &AppHandle) {
 
 fn script_inicial(janela: &str) -> String {
     format!(
-        "window.__gWin={{casca:{},janela:{}}};",
+        "window.__gWin={{casca:{},janela:{},vidro:true}};",
         serde_json::to_string(CASCA).unwrap(),
         serde_json::to_string(janela).unwrap()
     )
@@ -153,6 +156,7 @@ fn dentro_da_tela(w: &WebviewWindow, p: PhysicalPosition<i32>) -> PhysicalPositi
 
 fn criar_bolinha(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let url = format!("{SITE}?bolinha=1");
+    let cima = app.state::<Estado>().cfg.lock().unwrap().cima;
     let w = WebviewWindowBuilder::new(app, "bolinha", WebviewUrl::External(url.parse().unwrap()))
         .title("Guarito")
         .inner_size(BOLA, BOLA)
@@ -162,7 +166,7 @@ fn criar_bolinha(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .decorations(false)
         .transparent(true)
         .shadow(false)
-        .always_on_top(true)
+        .always_on_top(cima)
         .skip_taskbar(true)
         .visible(false)
         .initialization_script(script_inicial("bolinha"))
@@ -238,6 +242,24 @@ fn esconder_bolinha(app: &AppHandle) {
     atualizar_menu(app);
 }
 
+/// Vidro do Windows (acrílico: desfoca o que está atrás) e cantos arredondados do Windows 11
+/// enquanto o painel está aberto; fechada, a janela volta a ser só o mascote, sem nada em volta.
+fn vidro(w: &WebviewWindow, ligar: bool) {
+    if ligar {
+        let _ = w.set_effects(
+            EffectsBuilder::new()
+                .effect(Effect::Acrylic)
+                .state(EffectState::Active)
+                .color(Color(255, 255, 255, 24))
+                .build(),
+        );
+        let _ = w.set_shadow(true);
+    } else {
+        let _ = w.set_effects(None);
+        let _ = w.set_shadow(false);
+    }
+}
+
 /// Abre o painel (a janela cresce para o lado em que há espaço) ou volta a ser só a bolinha.
 /// Devolve o canto onde a bolinha fica dentro do painel: "baixo-dir", "cima-esq" etc.
 fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String> {
@@ -250,6 +272,7 @@ fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String>
             return Ok("fechada".into());
         }
         let volta = est.volta.lock().unwrap().take();
+        vidro(&w, false);
         let _ = w.set_size(LogicalSize::new(BOLA, BOLA));
         if let Some(p) = volta {
             let _ = w.set_position(p);
@@ -281,6 +304,7 @@ fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String>
     est.aberta.store(true, Ordering::SeqCst);
     let _ = w.set_size(PhysicalSize::new(pw as u32, ph as u32));
     let _ = w.set_position(PhysicalPosition::new(x, y));
+    vidro(&w, true);
     let _ = w.set_focus();
     // posição da bolinha dentro do painel (px lógicos), para o desenho ficar no mesmo lugar da tela
     let bx = ((bola.x - x) as f64 / sf).round();
@@ -297,27 +321,40 @@ fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String>
 /* ---------------- ícone perto do relógio ---------------- */
 
 fn atualizar_menu(app: &AppHandle) {
-    let on = app.state::<Estado>().cfg.lock().unwrap().bolinha;
+    let (on, cima) = {
+        let c = app.state::<Estado>().cfg.lock().unwrap().clone();
+        (c.bolinha, c.cima)
+    };
     let auto = app.autolaunch().is_enabled().unwrap_or(false);
     if let Some(t) = app.tray_by_id("guarito") {
-        if let Ok(m) = montar_menu(app, on, auto) {
+        if let Ok(m) = montar_menu(app, on, cima, auto) {
             let _ = t.set_menu(Some(m));
         }
     }
 }
 
-fn montar_menu(app: &AppHandle, bolinha: bool, auto: bool) -> tauri::Result<Menu<tauri::Wry>> {
+fn montar_menu(app: &AppHandle, bolinha: bool, cima: bool, auto: bool) -> tauri::Result<Menu<tauri::Wry>> {
     Menu::with_items(
         app,
         &[
             &MenuItem::with_id(app, "abrir", "Abrir o Guarito", true, None::<&str>)?,
             &CheckMenuItem::with_id(app, "bolinha", "Bolinha no canto da tela", true, bolinha, None::<&str>)?,
+            &CheckMenuItem::with_id(app, "cima", "Bolinha sempre por cima das janelas", true, cima, None::<&str>)?,
             &CheckMenuItem::with_id(app, "auto", "Abrir junto com o Windows", true, auto, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, "recarregar", "Recarregar", true, None::<&str>)?,
             &MenuItem::with_id(app, "sair", "Sair do Guarito", true, None::<&str>)?,
         ],
     )
+}
+
+fn definir_cima(app: &AppHandle, ligar: bool) {
+    app.state::<Estado>().cfg.lock().unwrap().cima = ligar;
+    if let Some(w) = app.get_webview_window("bolinha") {
+        let _ = w.set_always_on_top(ligar);
+    }
+    gravar_config(app);
+    atualizar_menu(app);
 }
 
 fn alternar_auto(app: &AppHandle, ligar: bool) {
@@ -376,14 +413,17 @@ fn ditado_windows() -> Result<(), String> {
 struct Info {
     casca: &'static str,
     bolinha: bool,
+    cima: bool,
     auto: bool,
 }
 
 #[tauri::command]
 fn config_ler(app: AppHandle) -> Info {
+    let c = app.state::<Estado>().cfg.lock().unwrap().clone();
     Info {
         casca: CASCA,
-        bolinha: app.state::<Estado>().cfg.lock().unwrap().bolinha,
+        bolinha: c.bolinha,
+        cima: c.cima,
         auto: app.autolaunch().is_enabled().unwrap_or(false),
     }
 }
@@ -402,6 +442,7 @@ fn config_definir(app: AppHandle, chave: String, valor: bool) -> Info {
             alternar_auto(&app, valor);
             atualizar_menu(&app);
         }
+        "cima" => definir_cima(&app, valor),
         _ => {}
     }
     config_ler(app)
@@ -475,7 +516,7 @@ fn main() {
             }
 
             let auto = h.autolaunch().is_enabled().unwrap_or(false);
-            let menu = montar_menu(&h, cfg.bolinha, auto)?;
+            let menu = montar_menu(&h, cfg.bolinha, cfg.cima, auto)?;
             TrayIconBuilder::with_id("guarito")
                 .icon(app.default_window_icon().unwrap().clone())
                 .tooltip("Guarito")
@@ -490,6 +531,10 @@ fn main() {
                         } else {
                             mostrar_bolinha(app)
                         }
+                    }
+                    "cima" => {
+                        let on = app.state::<Estado>().cfg.lock().unwrap().cima;
+                        definir_cima(app, !on);
                     }
                     "auto" => {
                         let on = app.autolaunch().is_enabled().unwrap_or(false);
