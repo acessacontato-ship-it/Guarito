@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-22"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-23"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -2103,6 +2103,11 @@ async function notificar(titulo,texto,tag){
 function nativoAvisos(){if(!NATIVO_AVISOS())return;
   try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp}))}catch(e){}}
 setTimeout(nativoAvisos,1500);
+window.__gAvisosMudou=()=>{if(openArea==="ajustes")ajPinta(); if(NATIVO_AVISOS()&&GuaritoNative.podeAvisar())say("Pronto! Agora eu consigo te avisar.",6000)};
+// no app do celular, uma vez só: o Guarito pergunta se pode mandar avisos (o Android pede a permissão)
+setTimeout(()=>{if(!real||!NATIVO_AVISOS()||typeof GuaritoNative.podeAvisar!=="function"||GuaritoNative.podeAvisar()||openArea||flipOpen)return;
+  try{if(localStorage.getItem("guarito-convite-avisos"))return;localStorage.setItem("guarito-convite-avisos","1")}catch(e){return}
+  setState("wave",1600);say(`Posso te mandar avisos? Só o resumo do dia às ${FIM.hora} e e-mails importantes. <button data-fimperm>Permitir</button>`,20000)},9000);
 // aberto pela notificação: vai direto para o resumo (ou para os e-mails)
 function abrirPeloAviso(a){if(!real)return; a=a||(location.hash.match(/^#abrir=(fimdia|email)$/)||[])[1]; if(!a)return;
   try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){} setTimeout(()=>openSheet(a),600)}
