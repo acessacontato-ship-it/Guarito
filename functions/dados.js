@@ -16,6 +16,8 @@ const FORMAS = {
   areas: a => ({ id: a.id, name: txt(a.name, 40).trim() || "Área", ic: palavra(a.ic, "estrela"), cor: palavra(a.cor, "pessoal"), o: num(a.o), u: num(a.u) }),
 };
 const COLS = Object.keys(FORMAS);
+// Aparência (personagem, cores, fundo, decoração): um texto só, que o app monta e confere ao ler. Aqui só se limita o tamanho.
+const prefs = v => (v && typeof v === "object" && typeof v.j === "string" && v.j.length <= 12000 ? { u: Math.min(num(v.u), Date.now() + 60000), j: v.j } : null);
 const idOk = id => Number.isSafeInteger(id) && id > 0;
 
 function limpar(p) {
@@ -35,6 +37,7 @@ function limpar(p) {
   }
   const log = p && Array.isArray(p.log) ? p.log.slice(0, 300) : [];
   o.log = log.filter(l => l && typeof l === "object" && idOk(l.id)).map(l => ({ id: l.id, t: txt(l.t, 200), ts: num(l.ts) }));
+  const pf = prefs(p && p.prefs); if (pf) o.prefs = pf;
   return o;
 }
 
@@ -53,6 +56,10 @@ function juntar(a, b, agora = Date.now()) {
   const lm = new Map();
   for (const l of [...(a.log || []), ...(b.log || [])]) lm.set(l.id, l);
   o.log = [...lm.values()].sort((x, y) => y.ts - x.ts || y.id - x.id).slice(0, 100);
+  // aparência: vale a alteração mais recente; quem não mandou nada (app antigo) não apaga o que já existe
+  const pa = a.prefs, pb = b.prefs;
+  const pf = !pa ? pb : !pb ? pa : pb.u > pa.u || (pb.u === pa.u && pb.j > pa.j) ? pb : pa;
+  if (pf) o.prefs = pf;
   return o;
 }
 
