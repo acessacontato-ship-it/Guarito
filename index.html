@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-18"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-19"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -385,6 +385,8 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .cform input{height:46px;border:0;outline:none;border-radius:16px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
 .cform input:focus{box-shadow:inset 0 0 0 2px var(--ajustes)}
 .cform .btn{height:46px;border-radius:23px}
+.cform select{height:46px;border:0;outline:none;border-radius:16px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.cform .cok{margin:0;color:var(--ajustes);font-size:14px;font-weight:600}
 .cerr{margin:0;font-size:13.5px;font-weight:600;color:var(--late)}
 .vozes{display:flex;flex-wrap:wrap;gap:8px}
 .vz{height:38px;padding:0 14px;border-radius:19px;font-weight:600;font-size:14px;color:var(--mut);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2);display:inline-flex;align-items:center;gap:6px;transition:transform .25s var(--spring)}
@@ -1565,6 +1567,22 @@ function destaqueEscolha(){const a=curAtmo(), meu=hex6(destaques[a]), pre=meu&&D
   return `<span class="label vlab">Cor de destaque</span><small>É a cor do dia de hoje, dos avisos e dos realces. Vale para o fundo “${ATMOS[a].n}”; cada fundo guarda a sua.</small>
     <div class="sw dsts" role="group" aria-label="Cor de destaque"><button class="swb dst" data-dest="" aria-pressed="${!meu}"><i style="background:${destBase}"></i>Do fundo</button>${DESTS.map(([c,n])=>`<button class="swb dst" data-dest="${c}" aria-pressed="${meu===c&&!destMix}"><i style="background:${c}"></i>${n}</button>`).join("")}<button class="swb dst outra" data-dest="outra" aria-pressed="${destMix||fora}"><i${fora&&!destMix?` style="background:${meu}"`:""}></i>Outra</button></div>
     ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-dmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor de destaque"></label><label>Força<input type="range" class="rg" data-dmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-dmix="2" min="8" max="92" value="${hsl[2]}" aria-label="Luz"></label></div>`:""}`}
+// Trocar senha (de alguém da equipe ou a própria): pede o código da equipe; as sessões antigas da pessoa deixam de valer.
+let senhaAberta=false, senhaEquipe=null, senhaMsg="", senhaFeito="", senhaBusy=false, senhaAlvo="";
+function senhaCartao(){
+  if(!senhaAberta) return `<div class="aj cardy"><span class="label">Senhas da equipe</span><small>Alguém esqueceu a senha? Você pode criar uma senha nova para qualquer pessoa da equipe, ou trocar a sua. Precisa do código da equipe.</small>
+    ${senhaFeito?`<p class="cerr" style="color:var(--ajustes)" role="status">${esc(senhaFeito)}</p>`:""}<div class="btns"><button class="btn" data-aj="senha">Trocar uma senha</button></div></div>`;
+  const lista=senhaEquipe||[{usuario:eu.usuario,nome:eu.nome}];
+  return `<div class="aj cardy"><span class="label">Trocar uma senha</span><small>Escolha a pessoa e crie a senha nova (8 ou mais caracteres). Depois passe a senha para ela: ela entra com o usuário de sempre e pode trocar de novo aqui.</small>
+    <form class="cform" id="senhaForm" autocomplete="off">
+      <select id="sAlvo" aria-label="De quem é a senha">${lista.map(p=>`<option value="${esc(p.usuario)}"${(senhaAlvo||eu.usuario)===p.usuario?" selected":""}>${esc(p.nome)} (usuário ${esc(p.usuario)})${p.usuario===eu.usuario?" · você":""}</option>`).join("")}</select>
+      <input id="sSenha" type="text" placeholder="Senha nova" aria-label="Senha nova" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <input id="sCodigo" type="password" placeholder="Código da equipe" aria-label="Código da equipe" autocomplete="off">
+      ${senhaMsg?`<p class="cerr" role="alert">${esc(senhaMsg)}</p>`:""}
+      <div class="btns"><button class="btn primary" ${senhaBusy?"disabled":""}>${senhaBusy?"Um instante…":"Salvar senha nova"}</button><button class="btn" type="button" data-aj="senhafecha">Cancelar</button></div></form></div>`}
+async function abrirSenha(){senhaAberta=true;senhaMsg="";senhaFeito="";renderSheet();
+  const j=await pedirConta({op:"equipe"},eu.token); if(j.equipe&&senhaAberta){senhaEquipe=j.equipe; const v=$("#sSenha")?.value||""; senhaAlvo=$("#sAlvo")?.value||senhaAlvo; renderSheet(); if($("#sSenha"))$("#sSenha").value=v}
+  else if(j.erro&&senhaAberta){senhaMsg=ERRO_CONTA[j.erro]||"Não consegui carregar a lista da equipe agora.";renderSheet()}}
 function vozCartao(){
   if(!tts&&!dict) return "";
   const vs=tts?.voices?tts.voices():[], antigo=!!window.GuaritoNative&&(window.__gNativo||0)<3, pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
@@ -1590,7 +1608,7 @@ function renderAjustes(box){
   if(!real){box.innerHTML=head("ajustes",contaAba==="criar"?"Criar conta":"Entrar","Guarito · versão "+esc(ver))+contaCartao();return}
   box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+avatarCartao()+(real?
   `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Você entrou como ${esc(eu.usuario)}. O que você anota fica guardado só na sua conta e aparece igual em todos os aparelhos em que você entrar. ${st}</small>
-     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`:
+     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`+senhaCartao():
 contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
@@ -2275,6 +2293,8 @@ document.addEventListener("click",e=>{
   const aj=e.target.closest("[data-aj]"); if(aj){const a=aj.dataset.aj;
     if(a==="sync"){syncState="esperando";renderSheet();sync();return}
     if(a==="sair"){sair();return}
+    if(a==="senha"){abrirSenha();return}
+    if(a==="senhafecha"){senhaAberta=false;senhaMsg="";renderSheet();return}
     return}
   if(e.target.closest("[data-gconectar]")){conectarGmail();return}
   if(e.target.closest("[data-gabrir]")){gEsperando=true;gMsg="";setTimeout(()=>{gUrl=null;if(openArea==="email"&&openMail==null)renderSheet()},600);return}     // o link abre o Google no navegador
@@ -2356,6 +2376,15 @@ document.addEventListener("submit",e=>{
     if(falta){contaMsg=ERRO_CONTA[falta];renderSheet();return}
     contaBusy=true;contaMsg="";const guarda={n:corpo.nome,u:corpo.usuario};renderSheet();
     entrarOuCriar(corpo).then(msg=>{contaBusy=false;if(msg){contaMsg=msg;renderSheet();if($("#cUsuario"))$("#cUsuario").value=guarda.u;if($("#cNome"))$("#cNome").value=guarda.n||""}});return}
+  if(e.target.id==="senhaForm"){ if(senhaBusy)return;
+    const corpo={op:"senha",alvo:$("#sAlvo").value,senha:$("#sSenha").value,codigo:$("#sCodigo").value.trim()}; senhaAlvo=corpo.alvo;
+    if(corpo.senha.length<8){senhaMsg=ERRO_CONTA.senha;renderSheet();$("#sSenha").value=corpo.senha;return}
+    if(!corpo.codigo){senhaMsg="Escreva o código da equipe.";renderSheet();$("#sSenha").value=corpo.senha;return}
+    senhaBusy=true;senhaMsg="";renderSheet();
+    pedirConta(corpo,eu.token).then(j=>{senhaBusy=false;
+      if(j.erro){senhaMsg=j.erro==="naoexiste"?"Não achei essa conta.":ERRO_CONTA[j.erro]||"Não consegui trocar agora. Tente de novo em instantes.";renderSheet();if($("#sSenha"))$("#sSenha").value=corpo.senha;return}
+      const p=(senhaEquipe||[]).find(x=>x.usuario===corpo.alvo), quem=corpo.alvo===eu.usuario?"Sua senha foi trocada.":`Senha de ${p?p.nome.split(" ")[0]:corpo.alvo} trocada. Passe a senha nova para essa pessoa: o usuário é ${corpo.alvo}.`;
+      senhaAberta=false;senhaFeito=quem;renderSheet();setState("cheer",900);say(esc(quem),7000)});return}
   if(e.target.id==="iniForm"){const v=nomeArea($("#iniInput").value); if(!v)return; iniMsg="";
     if(iniSel.some(s=>semAcento(s.name)===semAcento(v))) iniMsg="Essa área já está na lista.";
     else if(iniSel.length>=MAX_AREAS) iniMsg=`Dá para ter até ${MAX_AREAS} áreas.`;

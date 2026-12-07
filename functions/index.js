@@ -194,6 +194,25 @@ exports.conta = onRequest(
       }
       const quem = await quemE(req, res); if (!quem) return;
       if (op === "eu") return res.json({ usuario: quem.uid, nome: quem.nome });
+      if (op === "equipe") {
+        const todos = await db().collection("guarito_usuarios").select("nome").get();
+        return res.json({ equipe: todos.docs.map(d => ({ usuario: d.id, nome: d.data().nome || d.id })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")) });
+      }
+      if (op === "senha") {
+        // Trocar a senha de alguém da equipe (ou a própria): precisa estar dentro de uma conta e saber o código da equipe.
+        if (!codigoConfere(b.codigo)) { contarErro(req); return res.status(401).json({ erro: "codigo" }); }
+        const alvo = String(b.alvo || "").trim().toLowerCase();
+        if (!C.usuarioOk(alvo)) return res.status(400).json({ erro: "usuario" });
+        if (!C.senhaOk(b.senha)) return res.status(400).json({ erro: "senha" });
+        const ref = db().collection("guarito_usuarios").doc(alvo);
+        if (!(await ref.get()).exists) return res.status(404).json({ erro: "naoexiste" });
+        await ref.update({ ...C.resumirSenha(b.senha), trocada: Date.now(), trocadaPor: quem.uid });
+        // as sessões abertas com a senha antiga deixam de valer (menos a de quem está trocando a própria senha agora)
+        const abertas = await db().collection("guarito_sessoes").where("uid", "==", alvo).get();
+        await Promise.all(abertas.docs.filter(d => d.id !== quem.sessao).map(d => d.ref.delete()));
+        for (const [id, v] of sessoes) if (v.quem.uid === alvo && id !== quem.sessao) sessoes.delete(id);
+        return res.json({ ok: true, usuario: alvo });
+      }
       if (op === "sair") { sessoes.delete(quem.sessao); await db().collection("guarito_sessoes").doc(quem.sessao).delete(); return res.json({ ok: true }); }
       return res.status(400).json({ erro: "op" });
     } catch (e) {
