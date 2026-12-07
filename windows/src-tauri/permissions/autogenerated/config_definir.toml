@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-config-definir"
+description = "Enables the config_definir command without any pre-configured scope."
+commands.allow = ["config_definir"]
+
+[[permission]]
+identifier = "deny-config-definir"
+description = "Denies the config_definir command without any pre-configured scope."
+commands.deny = ["config_definir"]

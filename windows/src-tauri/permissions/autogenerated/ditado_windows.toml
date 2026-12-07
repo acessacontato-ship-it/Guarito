@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ditado-windows"
+description = "Enables the ditado_windows command without any pre-configured scope."
+commands.allow = ["ditado_windows"]
+
+[[permission]]
+identifier = "deny-ditado-windows"
+description = "Denies the ditado_windows command without any pre-configured scope."
+commands.deny = ["ditado_windows"]

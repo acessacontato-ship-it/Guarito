@@ -1,0 +1,50 @@
+name: App do Windows
+
+on:
+  push:
+    paths: ["windows/**", ".github/workflows/windows-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: windows/src-tauri }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gerar o instalador (Tauri + NSIS)
+        working-directory: windows/src-tauri
+        run: npx --yes @tauri-apps/cli@2 build --bundles nsis
+      - name: Juntar o instalador
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem windows/src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          if (-not $exe) { throw "O instalador não foi gerado" }
+          New-Item -ItemType Directory -Force saida | Out-Null
+          Copy-Item $exe.FullName saida/Guarito-Windows.exe
+          Copy-Item windows/src-tauri/target/release/Guarito.exe saida/Guarito-programa.exe
+          Get-ChildItem saida | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length/1MB) }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Guarito-Windows
+          path: saida/Guarito-Windows.exe
+      - name: Publicar na página de downloads (só na main)
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content windows/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          $tag = "windows-v$v"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag saida/Guarito-Windows.exe --title "Guarito para Windows $v" --notes "Instalador do Guarito para Windows. Baixe Guarito-Windows.exe e abra." --latest
+          } else {
+            gh release upload $tag saida/Guarito-Windows.exe --clobber
+          }

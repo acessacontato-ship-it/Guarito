@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ditar-iniciar"
+description = "Enables the ditar_iniciar command without any pre-configured scope."
+commands.allow = ["ditar_iniciar"]
+
+[[permission]]
+identifier = "deny-ditar-iniciar"
+description = "Denies the ditar_iniciar command without any pre-configured scope."
+commands.deny = ["ditar_iniciar"]

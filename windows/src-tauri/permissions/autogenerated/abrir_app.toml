@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-abrir-app"
+description = "Enables the abrir_app command without any pre-configured scope."
+commands.allow = ["abrir_app"]
+
+[[permission]]
+identifier = "deny-abrir-app"
+description = "Denies the abrir_app command without any pre-configured scope."
+commands.deny = ["abrir_app"]

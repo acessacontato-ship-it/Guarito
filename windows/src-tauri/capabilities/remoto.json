@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remoto",
+  "description": "O app publicado no GitHub Pages pode chamar só os comandos do Guarito",
+  "windows": ["principal", "bolinha"],
+  "remote": {
+    "urls": ["https://acessacontato-ship-it.github.io/*", "https://acessacontato-ship-it.github.io/*?*"]
+  },
+  "permissions": [
+    "allow-bolinha-abrir",
+    "allow-bolinha-arrastar",
+    "allow-bolinha-mostrar",
+    "allow-abrir-app",
+    "allow-ditar-iniciar",
+    "allow-ditar-parar",
+    "allow-ditado-windows",
+    "allow-config-ler",
+    "allow-config-definir"
+  ]
+}

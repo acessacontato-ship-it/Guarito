@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ditar-parar"
+description = "Enables the ditar_parar command without any pre-configured scope."
+commands.allow = ["ditar_parar"]
+
+[[permission]]
+identifier = "deny-ditar-parar"
+description = "Denies the ditar_parar command without any pre-configured scope."
+commands.deny = ["ditar_parar"]

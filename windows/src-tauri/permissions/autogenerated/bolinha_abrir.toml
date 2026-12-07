@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bolinha-abrir"
+description = "Enables the bolinha_abrir command without any pre-configured scope."
+commands.allow = ["bolinha_abrir"]
+
+[[permission]]
+identifier = "deny-bolinha-abrir"
+description = "Denies the bolinha_abrir command without any pre-configured scope."
+commands.deny = ["bolinha_abrir"]

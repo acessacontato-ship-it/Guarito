@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bolinha-mostrar"
+description = "Enables the bolinha_mostrar command without any pre-configured scope."
+commands.allow = ["bolinha_mostrar"]
+
+[[permission]]
+identifier = "deny-bolinha-mostrar"
+description = "Denies the bolinha_mostrar command without any pre-configured scope."
+commands.deny = ["bolinha_mostrar"]
