@@ -9,9 +9,9 @@ const palavra = (v, padrao) => (typeof v === "string" && /^[a-z]{1,12}$/.test(v)
 
 // Só passam os campos conhecidos, com tipo e tamanho conferidos.
 const FORMAS = {
-  tasks: t => ({ id: t.id, a: area(t.a), t: txt(t.t, 200), date: data(t.date), d: t.d ? 1 : 0, note: t.note ? 1 : 0, u: num(t.u) }),
+  tasks: t => ({ id: t.id, a: area(t.a), t: txt(t.t, 200), date: data(t.date), d: t.d ? 1 : 0, ...(t.d && data(t.f) ? { f: t.f } : {}), note: t.note ? 1 : 0, u: num(t.u) }),
   events: e => ({ id: e.id, a: area(e.a), date: data(e.date), t: /^\d{2}:\d{2}$/.test(e.t) ? e.t : "00:00", title: txt(e.title, 120), where: txt(e.where, 120), u: num(e.u) }),
-  bills: b => ({ id: b.id, kind: ["boleto", "fatura", "assinatura"].includes(b.kind) ? b.kind : "boleto", name: txt(b.name, 120), src: txt(b.src, 60), val: num(b.val), date: data(b.date), code: txt(b.code, 120), paid: b.paid ? 1 : 0, u: num(b.u) }),
+  bills: b => ({ id: b.id, kind: ["boleto", "fatura", "assinatura"].includes(b.kind) ? b.kind : "boleto", name: txt(b.name, 120), src: txt(b.src, 60), val: num(b.val), date: data(b.date), code: txt(b.code, 120), paid: b.paid ? 1 : 0, ...(b.paid && data(b.pg) ? { pg: b.pg } : {}), u: num(b.u) }),
   mem: m => ({ id: m.id, t: txt(m.t, 300), u: num(m.u) }),
   areas: a => ({ id: a.id, name: txt(a.name, 40).trim() || "Área", ic: palavra(a.ic, "estrela"), cor: palavra(a.cor, "pessoal"), o: num(a.o), u: num(a.u) }),
 };

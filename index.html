@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-21"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-22"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -834,6 +834,35 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media (prefers-reduced-transparency:reduce){.glass,.flipview{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--solid)}}
+/* fim do dia */
+.fdsec{display:flex;flex-direction:column;gap:8px;margin-top:18px;break-inside:avoid}
+.fdsec>.label{margin-bottom:0}.label.fdsub{margin:10px 4px 0}
+.fdtopo b{font-size:18px}.fdtopo small{display:block;line-height:1.45;margin-top:3px}
+.fdrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);animation:rise .45s var(--spring) both}
+.fdrow>i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--d)}
+.fdrow>div{flex:1;min-width:0}.fdrow b{display:block;font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.fdrow small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.fdrow em{flex:none;font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
+.fdrow.late small{color:var(--late)}
+.fdrow.ok b{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.fdok{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--d)}.fdok svg{width:13px;height:13px}
+.fdbt{display:flex;gap:6px;flex:none}
+.mini{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.mini:active{transform:scale(.96)}
+.empty .mini{margin-left:6px;vertical-align:middle}
+.btn.fdtudo{align-self:flex-start;margin-top:2px}
+.fdnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fdnums div{padding:12px 8px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);text-align:center}
+.fdnums b{display:block;font-family:var(--display);font-size:26px;font-weight:600;color:var(--email)}
+.fdnums small{color:var(--mut);font-size:12px}
+.fdnote{display:block;color:var(--mut);font-size:13px;margin:2px 4px 0;line-height:1.5}
+.lnk{padding:0;font-size:13px;font-weight:600;color:var(--resumo);text-decoration:underline;text-underline-offset:2px;background:none}
+.fdam{display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:600}.fdam span{flex:1}
+.fdhora{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:600;font-size:14.5px}
+.fdhora input{height:40px;padding:0 12px;border:0;border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.fdsub2{margin-top:10px}.empty.fdvazio{padding:10px;font-size:13px}
+#fimCard .chave,#avisosCard .chave{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.fdrow{animation:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <radialGradient id="gDark" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#4f4de6"/><stop offset=".42" stop-color="#27239f"/><stop offset="1" stop-color="#130f52"/></radialGradient>
@@ -1013,6 +1042,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
     <p class="fv-note" id="flipNote"></p>
   </div>
 </div>
+<script src="functions/resumo.js"></script>
 <script>
 const IC={
   guara:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></svg>',
@@ -1153,6 +1183,10 @@ let tasks, events, mails, bills, mem=[], logs=[], tomb={tasks:[],events:[],bills
 const SESSAO_KEY="guarito-sessao", MEMKEY="guarito5-mem";
 let eu=null; try{eu=JSON.parse(localStorage.getItem(SESSAO_KEY)||"null");if(!eu||!eu.token||!eu.usuario)eu=null}catch(e){eu=null}
 const MAILKEY="guarito5-mails-"+(eu?eu.usuario:""), GCKEY="guarito5-gcontas-"+(eu?eu.usuario:"");
+// Resumo do fim do dia e avisos: horário e preferências de cada pessoa (sincronizados junto com a aparência)
+const FIM_KEY="guarito-fim-"+(eu?eu.usuario:"");
+let FIM=GResumo.config(null); try{FIM=GResumo.config(JSON.parse(localStorage.getItem(FIM_KEY)||"null"))}catch(e){}
+let diaMail=null, diaMailEm=0, diaMailBusy=false, diaMailErro="", fimNovaVip="", fimNovaPal="";
 let gcontas=[];                                   // contas do Gmail que a pessoa conectou: [{id,email,area,erro}]
 const real=!!eu, REALKEY="guarito5-dados-"+(eu?eu.usuario:""), NOME=eu?String(eu.nome||eu.usuario).trim().split(/\s+/)[0]:"Tulio";
 const iso=d=>{const x=at(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
@@ -1160,20 +1194,27 @@ const dias=s=>{const [y,m,d]=String(s).split("-").map(Number);return Math.round(
 const cols=()=>[["tasks",tasks],["events",events],["bills",bills],["mem",mem],["areas",areas]];
 // no aparelho as datas são "daqui a N dias"; guardadas e sincronizadas, são datas de calendário
 function pack(){return{real:1,
-  tasks:[...tasks.map(t=>({id:t.id,a:t.a,t:t.t,date:t.due==null?null:iso(t.due),d:t.d?1:0,note:t.note?1:0,u:t.u||0})),...tomb.tasks],
+  tasks:[...tasks.map(t=>({id:t.id,a:t.a,t:t.t,date:t.due==null?null:iso(t.due),d:t.d?1:0,...(t.d&&t.f?{f:t.f}:{}),note:t.note?1:0,u:t.u||0})),...tomb.tasks],
   events:[...events.map(e=>({id:e.id,a:e.a,date:iso(e.d),t:e.t,title:e.title,where:e.where||"",u:e.u||0})),...tomb.events],
-  bills:[...bills.map(x=>({id:x.id,kind:x.kind,name:x.name,src:x.src||"",val:x.val,date:iso(x.due),code:x.code||"",paid:x.paid?1:0,u:x.u||0})),...tomb.bills],
+  bills:[...bills.map(x=>({id:x.id,kind:x.kind,name:x.name,src:x.src||"",val:x.val,date:iso(x.due),code:x.code||"",paid:x.paid?1:0,...(x.paid&&x.pg?{pg:x.pg}:{}),u:x.u||0})),...tomb.bills],
   mem:[...mem.map(m=>({id:m.id,t:m.t,u:m.u||0})),...tomb.mem],
   areas:[...areas.map(a=>({id:a.id,name:a.name,ic:a.ic,cor:a.cor,o:a.o||0,u:a.u||0})),...tomb.areas],log:logs}}
 function unpack(p){p=p||{};const vivo=a=>(a||[]).filter(x=>x&&!x.x), morto=a=>(a||[]).filter(x=>x&&x.x);
-  tasks=vivo(p.tasks).map(t=>({id:t.id,a:t.a,t:t.t,due:t.date?dias(t.date):null,d:t.d?1:0,note:t.note?1:0,u:t.u||0}));
+  tasks=vivo(p.tasks).map(t=>({id:t.id,a:t.a,t:t.t,due:t.date?dias(t.date):null,d:t.d?1:0,...(t.d&&t.f?{f:t.f}:{}),note:t.note?1:0,u:t.u||0}));
   events=vivo(p.events).filter(e=>e.date).map(e=>({id:e.id,a:e.a,d:dias(e.date),t:e.t,title:e.title,where:e.where||"",u:e.u||0}));
   bills=vivo(p.bills).filter(x=>x.date).map(x=>{let due=dias(x.date);
     if(x.kind==="assinatura"&&due<0){const [y,m,d]=x.date.split("-").map(Number);let k=0;do{k++;due=Math.round((new Date(y,m-1+k,d)-now)/DAY)}while(due<0&&k<240)}
-    return{id:x.id,kind:x.kind,name:x.name,src:x.src,val:x.val,due,code:x.code||"",paid:x.paid?1:0,u:x.u||0}});
+    return{id:x.id,kind:x.kind,name:x.name,src:x.src,val:x.val,due,code:x.code||"",paid:x.paid?1:0,...(x.paid&&x.pg?{pg:x.pg}:{}),u:x.u||0}});
   mem=vivo(p.mem).map(m=>({id:m.id,t:m.t,u:m.u||0})); logs=Array.isArray(p.log)?p.log:[];
   areas=vivo(p.areas).map(a=>({id:a.id,name:String(a.name||"Área"),ic:a.ic,cor:a.cor,o:a.o||0,u:a.u||0}));
-  tomb={tasks:morto(p.tasks),events:morto(p.events),bills:morto(p.bills),mem:morto(p.mem),areas:morto(p.areas)}}
+  tomb={tasks:morto(p.tasks),events:morto(p.events),bills:morto(p.bills),mem:morto(p.mem),areas:morto(p.areas)}; lembraFeitas()}
+// O resumo do dia conta o que foi concluído e pago hoje: a data é anotada quando a tarefa passa a feita (ou a conta a paga) neste aparelho.
+let feitasAntes=new Map(), pagasAntes=new Map();
+function lembraFeitas(){feitasAntes=new Map((tasks||[]).map(t=>[t.id,!!t.d]));pagasAntes=new Map((bills||[]).map(x=>[x.id,!!x.paid]))}
+function anotaFeitas(){const h=iso(0);
+  for(const t of tasks||[]){if(t.d&&!t.f&&!feitasAntes.get(t.id))t.f=h; if(!t.d&&t.f)delete t.f}
+  for(const x of bills||[]){if(x.paid&&!x.pg&&!pagasAntes.get(x.id))x.pg=h; if(!x.paid&&x.pg)delete x.pg}
+  lembraFeitas()}
 const shadow=new Map(), miolo=it=>{const {u,fresh,...c}=it;return JSON.stringify(c)};
 function reshadow(){shadow.clear();for(const [c,arr] of cols())for(const it of arr)shadow.set(c+":"+it.id,miolo(it))}
 // marca a hora de cada item alterado e anota os apagados, para a sincronização saber o que é mais novo
@@ -1194,8 +1235,10 @@ if(real){
   if(!bills)bills=seedBills();
   events.forEach(e=>{if(e.id==null)e.id=uid++});
   try{mem=JSON.parse(localStorage.getItem(MEMKEY)||"[]")||[]}catch(e){mem=[]}
+  lembraFeitas();
 }
 function save(){
+  anotaFeitas();
   if(!real){try{localStorage.setItem("guarito4-data",JSON.stringify({v:2,day:now.toDateString(),tasks,events,mails,bills}));localStorage.setItem(MEMKEY,JSON.stringify(mem))}catch(e){}return}
   stamp(); try{localStorage.setItem(REALKEY,JSON.stringify(pack()))}catch(e){} guardarMails(); syncSoon()}
 function registrar(t){logs.unshift({id:uid++,t:String(t).slice(0,200),ts:Date.now()});logs=logs.slice(0,100)}
@@ -1473,7 +1516,7 @@ function renderHello(){
 }
 
 /* ---------- barra ---------- */
-const MNAME={resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
+const MNAME={fimdia:"Fim do dia",resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
 let menuSig=null;
 function renderMenu(){
   const MENU=["resumo",...Object.keys(AREAS),"agenda","email","contas","decor","flip","ajustes"], sig=JSON.stringify(MENU.map(k=>[k,AREAS[k]&&[AREAS[k].name,AREAS[k].ic,AREAS[k].cor]]));
@@ -1525,6 +1568,7 @@ function openSheet(k){
   else if(k==="contas"){const v=billsDue().filter(x=>x.due<=7);say(v.length?`${v.length} conta${v.length!==1?"s":""} vencendo nos próximos 7 dias.`:"Nenhuma conta vencendo esta semana.")}
   else if(k==="email"){const u=mails.filter(m=>m.unread).length; if(real&&!gcontas.length)say("Conecte uma conta do Gmail para eu ler os seus e-mails.");else say(`${u} e-mail${u!==1?"s":""} sem ler.`); if(real)lerGmail(60000)}
   else if(k==="ajustes") hush();
+  else if(k==="fimdia"){const r=fimDados();setState("cheer",1100);say(r.pendentes.length?`${plural(r.feitas.length,"tarefa feita","tarefas feitas")} hoje. O que ficou, dá para passar para amanhã.`:r.feitas.length?"Tudo feito hoje. Que dia!":"Aqui está o seu dia.",8000);diaMailBusca(false)}
   else if(k==="inicio") say(iniPasso?"Escolha as suas. Eu cuido do resto.":"Deixa eu te mostrar como funciona.",9000);
   else if(k!=="chat"){const p=tasks.filter(t=>t.a===k&&!t.d).length; say(p?`${esc(AREAS[k].name)}: ${p} coisa${p!==1?"s":""} para fazer.`:`Nada pendente em ${esc(AREAS[k].name)}.`)}
   else hush();
@@ -1542,14 +1586,14 @@ let fresh=new Set();
 function renderSheet(){
   pintaFolha(); const k=openArea, box=$("#sheetIn");
   /* o conteúdo das folhas em lista fica dentro de .cols: é ele que vira duas colunas na tela larga, e a folha continua rolando para baixo */
-  if(k&&(k in AREAS||["agenda","contas","ajustes","email"].includes(k))&&!box.querySelector(":scope>.cols")){
+  if(k&&(k in AREAS||["agenda","contas","ajustes","email","fimdia"].includes(k))&&!box.querySelector(":scope>.cols")){
     const ae=document.activeElement, d=document.createElement("div"); d.className="cols"; d.append(...box.childNodes); box.append(d);
     if(ae&&ae!==document.activeElement&&box.contains(ae)) try{ae.focus({preventScroll:true})}catch(e){}}
 }
 function pintaFolha(){
   const k=openArea, box=$("#sheetIn");
   if(!k) return;
-  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","ajustes"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
+  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","ajustes","fimdia"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
   if(k==="agenda") return renderAgenda(box);
   if(k==="chat") return renderChat(box);
   if(k==="email") return renderMail(box);
@@ -1557,6 +1601,7 @@ function pintaFolha(){
   if(k==="contas") return renderContas(box);
   if(k==="resumo") return renderResumo(box);
   if(k==="ajustes") return renderAjustes(box);
+  if(k==="fimdia") return renderFimDia(box);
   if(k==="inicio") return renderInicio(box);
   if(!AREAS[k]){closeSheet();return}
   const list=tasks.filter(t=>t.a===k);
@@ -1663,7 +1708,7 @@ contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
-${vozCartao()}
+${fimCartao()}${avisosCartao()}${vozCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
     <form class="add" id="memForm"><input id="memInput" placeholder="Ex.: prefiro reuniões à tarde" aria-label="Novo lembrete para o Guarito" autocomplete="off" maxlength="200"><button>Guardar</button></form></div>
@@ -1716,6 +1761,9 @@ const plural=(n,s,p)=>`${n} ${n===1?s:(p||s+"s")}`;
 const joinE=a=>a.length>1?a.slice(0,-1).join(", ")+" e "+a.at(-1):a[0]||"";
 function cards(){
   const out=[], hh=new Date().toTimeString().slice(0,5);
+  if(real&&fimPronto()){const r=fimDados(); out.push({id:"fimdia",c:"resumo",ic:"resumo",title:r.titulo,text:r.frase,
+    rows:[{b:"Tarefas feitas hoje",em:String(r.feitas.length),d:"var(--acessa)"},{b:"Ficaram para depois",em:String(r.pendentes.length),late:r.pendentes.length>0,d:"var(--late)"},...(r.email?[{b:"E-mails novos hoje",em:String(r.email.novos),d:"var(--email)"}]:[])],
+    cta:"Ver o resumo completo",open:"fimdia"})}
   const evT=events.filter(e=>e.d===0).sort((a,b)=>a.t.localeCompare(b.t)), tT=tasks.filter(t=>!t.d&&t.due===0);
   if(evT.length||tT.length) out.push({id:"hoje",c:"agenda",ic:"agenda",title:"O seu dia",
     text:`${joinE([evT.length?plural(evT.length,"compromisso"):"",tT.length?plural(tT.length,"tarefa")+" para hoje":""].filter(Boolean))}.${evT[0]?` O primeiro é às ${evT[0].t}.`:""}`,
@@ -2007,10 +2055,151 @@ async function sampleRemoto(input,opts={}){
   }
   return {text:text||"Pronto!"};
 }
+/* ---------- fim do dia: o resumo do que foi feito, no horário de cada pessoa, e os avisos (notificações) ---------- */
+const FIM_VISTO="guarito-fim-visto-"+(eu?eu.usuario:"");
+const minutosDe=h=>{const [a,b]=h.split(":").map(Number);return a*60+b};
+// já passou do horário do resumo hoje (e hoje tem resumo)?
+function fimPronto(){if(!real||!GResumo.temResumo(FIM,iso(0)))return false; const d=new Date(); return d.toDateString()!==now.toDateString()||d.getHours()*60+d.getMinutes()>=minutosDe(FIM.hora)}
+function fimDados(){return GResumo.dia(pack(),iso(0),diaMail)}
+// números do dia no Gmail: o que chegou, o que foi respondido e o que é importante (só cabeçalhos, lidos no servidor)
+async function diaMailBusca(forcar){
+  if(!real||!gcontas.length||diaMailBusy) return; if(!forcar&&Date.now()-diaMailEm<120000) return;
+  diaMailBusy=true; if(openArea==="fimdia")fimPinta();
+  let j; try{j=await pedirGmail({op:"dia",desde:now.getTime(),cfg:FIM})}finally{diaMailBusy=false}
+  if(j.erro){diaMailErro=j.erro==="calma"?diaMailErro:j.erro; if(openArea==="fimdia")fimPinta(); return}
+  diaMail=j.mail||null; diaMailEm=Date.now(); diaMailErro="";
+  // o que foi respondido pelo Gmail hoje fica marcado como respondido aqui também
+  const conv=new Set(Object.values(j.contas||{}).flatMap(c=>c.conversas||[])); let mud=0;
+  for(const m of mails) if(m.tid&&conv.has(m.tid)&&!m.replied){m.replied=1;mud=1}
+  if(mud) guardarMails();
+  if(openArea==="fimdia") fimPinta()}
+function fimPinta(){const b=$("#sheetIn"),sc=b.scrollTop;renderSheet();b.scrollTop=sc}
+// vigia: quando chega o horário, o Guarito avisa (uma vez por dia)
+function fimVigia(){
+  if(!fimPronto()) return; let v=""; try{v=localStorage.getItem(FIM_VISTO)||""}catch(e){}
+  if(v===iso(0)) return; try{localStorage.setItem(FIM_VISTO,iso(0))}catch(e){}
+  const mostrar=()=>{const r=fimDados();
+    if(document.hidden) notificar(r.titulo,r.curta,"fimdia");
+    if(!openArea&&!flipOpen){setState("wave",1600);say(`${hello()}, ${esc(NOME)}! O resumo do seu dia está pronto. <button data-open="fimdia">Ver</button>`,20000)}
+    renderMenu(); if(openArea==="resumo")renderSheet()};
+  if(gcontas.length) diaMailBusca(true).then(mostrar,mostrar); else mostrar()}
+if(real){setTimeout(fimVigia,4000); setInterval(fimVigia,30000)}
+// e-mail importante chegou com o app aberto
+function avisoImportante(lista){
+  const {m,motivo}=lista[0];
+  if(document.hidden) notificar(lista.length===1?"E-mail importante de "+m.from:lista.length+" e-mails importantes",lista.length===1?m.subj+" · "+motivo:lista.map(x=>x.m.from).join(", "),"mail-"+m.gid);
+  if(!openArea&&!flipOpen){setState("think",1400);say(lista.length===1?`Importante: ${esc(m.from)} escreveu “${esc(m.subj)}”. <button data-gomail="${m.id}">Ver</button>`:`Chegaram ${lista.length} e-mails importantes. <button data-open="email">Ver</button>`,15000)}}
+// notificação do sistema: no app do celular quem mostra é o próprio Android; no navegador, enquanto o Guarito estiver aberto
+const NATIVO_AVISOS=()=>!!window.GuaritoNative&&(window.__gNativo||0)>=4&&typeof GuaritoNative.avisos==="function";
+function permissaoWeb(){return "Notification" in window?Notification.permission:"nao"}
+async function notificar(titulo,texto,tag){
+  if(tag==="fimdia"&&!FIM.notif) return; if(tag.startsWith("mail-")&&!FIM.imp) return;
+  if(NATIVO_AVISOS()){try{GuaritoNative.notificar(String(titulo),String(texto),String(tag))}catch(e){}return}
+  if(window.GuaritoNative||permissaoWeb()!=="granted") return;
+  const op={body:texto,tag,icon:"icones/icone-192.png",badge:"icones/icone-192.png",data:{abrir:tag==="fimdia"?"fimdia":tag.startsWith("mail-")?"email":""}};
+  try{const r=await navigator.serviceWorker?.getRegistration(); if(r){await r.showNotification(titulo,op);return}}catch(e){}
+  try{new Notification(titulo,op)}catch(e){}}
+// o app do celular (versão 0.7 em diante) agenda sozinho o resumo e confere os e-mails importantes, mesmo fechado
+function nativoAvisos(){if(!NATIVO_AVISOS())return;
+  try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp}))}catch(e){}}
+setTimeout(nativoAvisos,1500);
+// aberto pela notificação: vai direto para o resumo (ou para os e-mails)
+function abrirPeloAviso(a){if(!real)return; a=a||(location.hash.match(/^#abrir=(fimdia|email)$/)||[])[1]; if(!a)return;
+  try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){} setTimeout(()=>openSheet(a),600)}
+window.__gAbrir=abrirPeloAviso; abrirPeloAviso();
+navigator.serviceWorker?.addEventListener?.("message",e=>{if(e.data&&e.data.abrir)abrirPeloAviso(e.data.abrir)});
+
+function renderFimDia(box){
+  const r=fimDados(), tot=r.feitas.length+r.pendentes.length, pct=tot?r.feitas.length/tot:1, C=2*Math.PI*20;
+  const cor=k=>AREAS[k]?`var(--${k})`:"var(--resumo)", dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const sec=(t,html)=>`<div class="fdsec"><span class="label">${t}</span>${html}</div>`;
+  const row=(b,em,c,o={})=>`<div class="fdrow${o.ok?" ok":""}${o.late?" late":""}" style="--d:${c}">${o.ok?`<span class="fdok">${IC.check}</span>`:"<i></i>"}<div><b>${esc(b)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:""}</div>${em?`<em>${esc(em)}</em>`:""}${o.btn||""}</div>`;
+  const quando=t=>t.atraso?(t.atraso===1?"desde ontem":`há ${t.atraso} dias`):"era para hoje";
+  const feitas=r.feitas.map(t=>row(t.t,AREAS[t.a]?AREAS[t.a].name:"",cor(t.a),{ok:1})).join("")||`<div class="empty">Nada marcado como feito hoje.</div>`;
+  const pend=r.pendentes.length?r.pendentes.map(t=>row(t.t,"",cor(t.a),{sub:(AREAS[t.a]?AREAS[t.a].name+" · ":"")+quando(t),late:t.atraso>0,
+      btn:`<span class="fdbt"><button class="mini" data-fdfeita="${t.id}">Feita</button><button class="mini" data-fdadia="${t.id}">Amanhã</button></span>`})).join("")+
+      (r.pendentes.length>1?`<button class="btn fdtudo" data-fdtudo>Passar tudo para amanhã</button>`:""):`<div class="empty">Nada ficou para trás.</div>`;
+  let em;
+  if(!gcontas.length) em=`<div class="empty">Conecte o Gmail para eu contar os e-mails do dia. <button class="mini" data-open="email">Conectar</button></div>`;
+  else if(!r.email) em=`<div class="empty">${diaMailBusy?"Contando os e-mails de hoje…":diaMailErro?(ERRO_GMAIL[diaMailErro]||"Não consegui contar os e-mails agora.")+` <button class="mini" data-fdmail>Tentar de novo</button>`:"Contando os e-mails de hoje…"}</div>`;
+  else{const e=r.email, naoLidos=mails.filter(m=>m.unread).length;
+    em=`<div class="fdnums"><div><b>${e.novos}</b><small>chegaram hoje</small></div><div><b>${e.respondidos}</b><small>respondidos</small></div><div><b>${naoLidos}</b><small>sem ler</small></div></div>`+
+      (e.importantes.length?`<span class="label fdsub">Importantes sem ler</span>`+e.importantes.slice(0,6).map(i=>{const m=mails.find(x=>x.gid===i.gid);
+        return row(i.assunto,"","var(--email)",{sub:i.de+" · "+i.motivo,late:1,btn:m?`<button class="mini" data-gomail="${m.id}">Abrir</button>`:""})}).join(""):`<small class="fdnote">Nenhum e-mail importante esperando.</small>`)}
+  const c=r.contas, brlx=x=>brl(x.val);
+  const contas=[...c.atrasadas.map(x=>row(x.name,brlx(x),"var(--late)",{sub:"atrasada desde "+new Date(x.date+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".",""),late:1,btn:`<button class="mini" data-paybill="${x.id}">Paguei</button>`})),
+    ...c.hoje.map(x=>row(x.name,brlx(x),"var(--contas)",{sub:"vence hoje",late:1,btn:`<button class="mini" data-paybill="${x.id}">Paguei</button>`})),
+    ...c.pagas.map(x=>row(x.name,brlx(x),"var(--contas)",{sub:"paga hoje",ok:1})),
+    ...c.amanha.map(x=>row(x.name,brlx(x),"var(--contas)",{sub:"vence amanhã"}))].join("")||`<div class="empty">Nenhuma conta para hoje.</div>`;
+  const evs=r.eventos.length?sec("Compromissos de hoje",r.eventos.map(e=>row(e.title,e.t,cor(e.a))).join("")):"";
+  const am=r.amanha, amTxt=am.tarefas||am.eventos?`Amanhã: ${joinE([am.tarefas?plural(am.tarefas,"tarefa"):"",am.eventos?plural(am.eventos,"compromisso"):""].filter(Boolean))}.`:"Amanhã ainda está livre.";
+  box.innerHTML=head("resumo",esc(r.titulo),esc(dt.charAt(0).toUpperCase()+dt.slice(1)))+
+  `<div class="ringrow cardy fdtopo"><svg viewBox="0 0 50 50"><circle class="trk" cx="25" cy="25" r="20"/><circle class="val" cx="25" cy="25" r="20" stroke="var(--acessa)" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
+    <div><b>${tot?`${r.feitas.length} de ${tot} tarefas do dia`:"Dia sem prazos"}</b><small>${esc(r.frase)}</small></div></div>`+
+  sec("Feito hoje",feitas)+sec("Ficou para depois",pend)+sec("E-mails",em)+sec("Contas",contas)+evs+
+  `<div class="fdsec"><div class="fdam cardy"><span>${esc(amTxt)}</span><button class="mini" data-open="agenda">Ver a agenda</button></div>
+    <small class="fdnote">${FIM.on?`O resumo fica pronto todo ${FIM.uteis?"dia útil":"dia"} às ${FIM.hora}.`:"O resumo automático está desligado."} <button class="lnk" data-open="ajustes" data-fdaj>Mudar em Ajustes</button></small></div>`}
+
+function fimCartao(){
+  return `<div class="aj cardy" id="fimCard"><span class="label">Resumo do fim do dia</span>
+    <small>No horário que você escolher, eu junto o que foi feito, o que ficou para depois, os e-mails do dia e as contas.</small>
+    <label class="chave"><input type="checkbox" role="switch" data-fim="on" ${FIM.on?"checked":""}><i aria-hidden="true"></i><span>Preparar o resumo todo dia</span></label>
+    ${FIM.on?`<div class="fdhora"><span>Horário</span><input type="time" id="fimHora" value="${FIM.hora}" step="300" aria-label="Horário do resumo"></div>
+    <div class="seg" role="group" aria-label="Dias do resumo"><button data-fimdias="0" aria-pressed="${!FIM.uteis}">Todos os dias</button><button data-fimdias="1" aria-pressed="${!!FIM.uteis}">Só dias úteis</button></div>`:""}
+    <div class="btns"><button class="btn" data-open="fimdia">Ver o resumo de hoje</button></div></div>`}
+function avisosCartao(){
+  const nat=NATIVO_AVISOS(), velho=!!window.GuaritoNative&&!nat, perm=nat?(typeof GuaritoNative.podeAvisar==="function"&&!GuaritoNative.podeAvisar()?"default":"granted"):permissaoWeb();
+  const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
+  const st=velho?`<small>Para eu avisar com o app fechado, o celular precisa da versão nova do app (0.7). Instale por cima, pela página de download, aberta no navegador do celular.</small>
+      <div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir no Chrome</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`
+    :nat?(perm==="granted"?`<small>Os avisos chegam mesmo com o app fechado. Eu confiro os e-mails mais ou menos a cada meia hora, das 7h às 22h, e nunca aviso cada e-mail que chega: só os importantes.</small>`
+      :`<small>O Android ainda não deixou o Guarito mostrar notificações.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`)
+    :perm==="nao"?`<small>Este navegador não mostra notificações. No celular, use o app do Guarito.</small>`
+    :perm==="denied"?`<small>As notificações estão bloqueadas neste navegador. Para liberar, toque no cadeado ao lado do endereço e permita as notificações.</small>`
+    :perm==="granted"?`<small>Neste navegador os avisos aparecem enquanto o Guarito estiver aberto, mesmo em outra aba. Com o app do celular eles chegam também com tudo fechado.</small>`
+    :`<small>Deixe o navegador mostrar os avisos do Guarito.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`;
+  const ch=(k,t)=>`<label class="chave"><input type="checkbox" role="switch" data-fim="${k}" ${FIM[k]?"checked":""}><i aria-hidden="true"></i><span>${t}</span></label>`;
+  const lista=(k,vazio,ph,id,val)=>`${FIM[k].map((v,i)=>`<div class="mrow"><span>${esc(v)}</span><button data-fimdel="${k}:${i}" aria-label="Tirar ${esc(v)}">${IC.x}</button></div>`).join("")||`<div class="empty fdvazio">${vazio}</div>`}
+      <form class="add" data-fimadd="${k}"><input id="${id}" placeholder="${ph}" aria-label="${ph}" autocomplete="off" maxlength="60" value="${esc(val)}"><button>Adicionar</button></form>`;
+  return `<div class="aj cardy" id="avisosCard"><span class="label">Notificações</span>${st}
+    ${ch("notif","Avisar quando o resumo do dia ficar pronto")}
+    ${ch("imp","Avisar e-mails importantes")}
+    ${FIM.imp?`<small class="fdsub2">O que conta como importante (o resto não vira aviso):</small>
+      ${ch("alertas","Alertas de segurança e de pagamento recusado")}
+      ${ch("gmail","Escritos por uma pessoa e marcados como importantes pelo Gmail")}
+      <span class="label fdsub">Remetentes importantes</span>${lista("vip","Ninguém ainda. Ex.: o e-mail da sua chefia ou da gráfica.","Nome ou e-mail","fimVip",fimNovaVip)}
+      <span class="label fdsub">Palavras no assunto</span>${lista("palavras","Nenhuma palavra.","Ex.: contrato","fimPal",fimNovaPal)}`:""}
+    ${perm==="granted"&&(nat||!window.GuaritoNative)?`<div class="btns"><button class="btn" data-fimteste>Testar um aviso</button></div>`:""}</div>`}
+function mudaFim(f){f(FIM);FIM=GResumo.config(FIM);try{localStorage.setItem(FIM_KEY,JSON.stringify(FIM))}catch(e){} prefsMexeu(); nativoAvisos(); diaMailEm=0}
+function ajPinta(){const b=$("#sheetIn"),sc=b.scrollTop;renderSheet();b.scrollTop=sc}
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset&&t.dataset.fim){const k=t.dataset.fim;mudaFim(c=>{c[k]=t.checked?1:0});ajPinta();
+    if(k==="on")say(t.checked?`Combinado: às ${FIM.hora} eu preparo o resumo do dia.`:"Tudo bem, desliguei o resumo automático.");return}
+  if(t.id==="fimHora"&&/^\d{2}:\d{2}$/.test(t.value)){const antes=FIM.hora;mudaFim(c=>{c.hora=t.value});
+    if(FIM.hora!==antes){try{if(localStorage.getItem(FIM_VISTO)===iso(0)&&minutosDe(FIM.hora)>minutosDe(antes))localStorage.removeItem(FIM_VISTO)}catch(e){} say(`Resumo do dia às ${FIM.hora}.`)}}});
+document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest("[data-fimadd]"); if(!f)return; e.preventDefault();
+  const k=f.dataset.fimadd, inp=f.querySelector("input"), v=inp.value.trim().replace(/\s+/g," ").slice(0,60); if(!v)return;
+  if(!FIM[k].some(x=>x.toLowerCase()===v.toLowerCase())) mudaFim(c=>{c[k]=[...c[k],v]});
+  if(k==="vip")fimNovaVip="";else fimNovaPal=""; ajPinta(); const n=$(k==="vip"?"#fimVip":"#fimPal"); if(n)n.focus({preventScroll:true})},true);
+document.addEventListener("input",e=>{if(e.target.id==="fimVip")fimNovaVip=e.target.value;else if(e.target.id==="fimPal")fimNovaPal=e.target.value});
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-fimdias],[data-fimdel],[data-fimperm],[data-fimteste],[data-fdfeita],[data-fdadia],[data-fdtudo],[data-fdmail]"); if(!t)return;
+  const d=t.dataset;
+  if(d.fimdias!=null){mudaFim(c=>{c.uteis=+d.fimdias});ajPinta();return}
+  if(d.fimdel){const [k,i]=d.fimdel.split(":");mudaFim(c=>{c[k]=c[k].filter((_,j)=>j!==+i)});ajPinta();return}
+  if(d.fimperm!=null){
+    if(NATIVO_AVISOS()){try{GuaritoNative.pedirAvisos()}catch(e){} setTimeout(ajPinta,2500);return}
+    try{await Notification.requestPermission()}catch(e){} ajPinta(); if(permissaoWeb()==="granted")notificar("Pronto!","É assim que os avisos do Guarito vão aparecer.","teste");return}
+  if(d.fimteste!=null){notificar("Teste do Guarito",`Oi, ${NOME}! Os avisos estão funcionando.`,"teste");say("Mandei um aviso de teste. Olhe a barra de notificações.");return}
+  if(d.fdmail!=null){diaMailErro="";diaMailBusca(true);return}
+  const tk=tasks.find(x=>x.id===+(d.fdfeita||d.fdadia));
+  if(d.fdfeita&&tk){tk.d=1;registrar(`Marquei como feita: “${tk.t}”`);save();setState("cheer",900);fimPinta();renderDock();return}
+  if(d.fdadia&&tk){tk.due=1;registrar(`Passei para amanhã: “${tk.t}”`);save();say(`“${esc(tk.t)}” ficou para amanhã.`);fimPinta();renderDock();return}
+  if(d.fdtudo!=null){const ids=fimDados().pendentes.map(x=>x.id);let n=0;for(const x of tasks)if(ids.includes(x.id)){x.due=1;n++}
+    registrar(`Passei ${n} tarefas para amanhã`);save();setState("cheer",900);say(`Passei ${plural(n,"tarefa")} para amanhã. Descanse!`);fimPinta();renderDock();return}});
 /* ---------- aparência igual em todos os aparelhos da conta: personagem, cores, fundo, decoração e cor de destaque ---------- */
 const PREFS_KEY="guarito-prefs-"+(eu?eu.usuario:"");
 let PREFS=null;
-const prefsTexto=()=>JSON.stringify({v:1,av:avatar,ult:avUlt,cores:minhasCores,junto:fundoJunto?1:0,room:{atmo:room.atmo||null,floor:room.floor,items:room.items.map(it=>({k:it.k,x:it.x,y:it.y,s:it.s,f:it.f?1:0}))},dest:destaques,pres:presente?presEst:""});
+const prefsTexto=()=>JSON.stringify({v:1,av:avatar,ult:avUlt,cores:minhasCores,junto:fundoJunto?1:0,room:{atmo:room.atmo||null,floor:room.floor,items:room.items.map(it=>({k:it.k,x:it.x,y:it.y,s:it.s,f:it.f?1:0}))},dest:destaques,pres:presente?presEst:"",fim:FIM});
 function guardaPrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify(PREFS))}catch(e){}}
 function prefsIni(){if(!real||PREFS)return; try{const o=JSON.parse(localStorage.getItem(PREFS_KEY)||"null");if(o&&typeof o.j==="string"&&typeof o.u==="number")PREFS=o}catch(e){}
   // primeira vez nesta versão: quem já tinha escolhido algo aqui entra com peso mínimo; quem está no padrão recebe o que houver na conta
@@ -2025,6 +2214,7 @@ function aplicaPrefs(txt){let o;try{o=JSON.parse(txt)}catch(e){return false} if(
   if(o.room&&Array.isArray(o.room.items)&&FLOORS[o.room.floor]){room={atmo:ATMOS[o.room.atmo]?o.room.atmo:null,floor:o.room.floor,
       items:o.room.items.filter(it=>it&&ITEMS[it.k]&&[it.x,it.y,it.s].every(n=>typeof n==="number"&&isFinite(n))).slice(0,80).map((it,i)=>({k:it.k,x:it.x,y:it.y,s:it.s,f:it.f?1:0,id:i+1}))};undoStack=[];selId=null}
   if(o.dest&&typeof o.dest==="object"){destaques={};for(const k in ATMOS){const c=hex6(o.dest[k]);if(c)destaques[k]=c}}
+  if(o.fim&&typeof o.fim==="object"){FIM=GResumo.config(o.fim);try{localStorage.setItem(FIM_KEY,JSON.stringify(FIM))}catch(e){} setTimeout(nativoAvisos,0)}
   if(presente&&(o.pres==="1"||o.pres==="2")&&o.pres>presEst){presEst=o.pres;try{localStorage.setItem(PRES_KEY,presEst)}catch(e){}}
   corSlot=null;destMix=false;
   try{localStorage.setItem("guarito-avatar",avatar);localStorage.setItem("guarito-avatar-mod",JSON.stringify(avUlt));localStorage.setItem("guarito-avatar-cores",JSON.stringify(minhasCores));localStorage.setItem("guarito-avatar-fundo",fundoJunto?"1":"0");localStorage.setItem("guarito4-room",JSON.stringify(room));localStorage.setItem("guarito-destaque",JSON.stringify(destaques))}catch(e){}
@@ -2088,13 +2278,15 @@ async function lerGmail(minMs=120000){
     if(j.erro){gEstado=j.erro; if(j.erro!=="calma"&&j.erro!=="sem_google"&&openArea==="email")gMsg=ERRO_GMAIL[j.erro]||"Não consegui ler os e-mails agora. Tento de novo em instantes."; return}
     gLigado=true; gEstado="ok"; gMsg=""; gUltima=Date.now(); gcontas=j.contas||[];
     const cx=j.caixas||{}, novos=[];
-    for(const x of j.mensagens||[]) if(cx[x.conta]&&!mails.some(m=>m.gid===x.gid&&m.a===x.conta)){const m={id:mid++,gid:String(x.gid),tid:String(x.tid||""),a:x.conta,from:String(x.de||""),subj:limpaTexto(x.assunto),body:limpaTexto(x.corpo),l:2,ts:+x.ts||Date.now(),when:"",unread:x.naoLido?1:0,isNew:0,draft:"",replied:0};mails.push(m);if(m.unread)novos.push(m)}
+    for(const x of j.mensagens||[]) if(cx[x.conta]&&!mails.some(m=>m.gid===x.gid&&m.a===x.conta)){const m={id:mid++,gid:String(x.gid),tid:String(x.tid||""),a:x.conta,from:String(x.de||""),subj:limpaTexto(x.assunto),body:limpaTexto(x.corpo),l:2,ts:+x.ts||Date.now(),when:"",unread:x.naoLido?1:0,isNew:0,draft:"",replied:0,end:String(x.end||"").slice(0,120),lbl:Array.isArray(x.lbl)?x.lbl.slice(0,6):[],lista:x.lista?1:0};mails.push(m);if(m.unread)novos.push(m)}
     // some o que saiu da caixa de entrada (menos o que tem rascunho); o que foi lido no Gmail fica lido aqui
     mails=mails.filter(m=>!cx[m.a]||cx[m.a].ids.includes(m.gid)||(m.draft&&!m.replied));
     for(const m of mails) if(cx[m.a]&&m.unread&&!cx[m.a].naoLidas.includes(m.gid)) m.unread=0;
     mails.sort((a,b)=>(b.ts||0)-(a.ts||0)); montarContas(); guardarMails();
     const chegou=gcontas.filter(c=>!antes.has(c.id));
     if(chegou.length){gEsperando=false; say(`Conta ${esc(chegou[0].email)} conectada!`,7000); setState("cheer",1200)}
+    const imp=primeira?[]:novos.map(m=>({m,motivo:GResumo.importante({de:m.from,end:m.end,assunto:m.subj,corpo:m.body,lbl:m.lbl,lista:m.lista},FIM)})).filter(x=>x.motivo);
+    if(imp.length&&FIM.imp){avisoImportante(imp)}
     else if(novos.length&&!primeira&&!openArea&&!flipOpen) say(novos.length===1?`Chegou e-mail de ${esc(novos[0].from)}. <button data-gomail="${novos[0].id}">Ver</button>`:`Chegaram ${novos.length} e-mails novos. <button data-open="email">Ver</button>`,9000);
   }finally{gBusy=false; redesenhar(); gPinta()}}
 if(real){setTimeout(()=>lerGmail(0),2500); setInterval(()=>{if(!document.hidden)lerGmail(280000)},300000);
