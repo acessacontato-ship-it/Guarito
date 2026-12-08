@@ -22,6 +22,8 @@ jobs:
           GUARITO_CODIGO: ${{ secrets.GUARITO_CODIGO }}
           GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: |
           test -n "$ANTHROPIC_API_KEY" || { echo "Falta o segredo ANTHROPIC_API_KEY"; exit 1; }
           test -n "$GUARITO_CODIGO" || { echo "Falta o segredo GUARITO_CODIGO"; exit 1; }
@@ -32,6 +34,13 @@ jobs:
             echo "Leitura do Gmail: ligada"
           else
             echo "Leitura do Gmail: ainda sem os segredos GMAIL_CLIENT_ID e GMAIL_CLIENT_SECRET"
+          fi
+          # Spotify: só liga quando os dois segredos do app de desenvolvedor do Spotify existirem
+          if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
+            printf 'SPOTIFY_CLIENT_ID=%s\nSPOTIFY_CLIENT_SECRET=%s\n' "$SPOTIFY_CLIENT_ID" "$SPOTIFY_CLIENT_SECRET" >> .env
+            echo "Spotify: ligado"
+          else
+            echo "Spotify: ainda sem os segredos SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET"
           fi
       - name: Credencial do Firebase
         env:
@@ -67,7 +76,7 @@ jobs:
       - name: Conferir que sem sessão ninguém conversa nem sincroniza
         run: |
           BASE=https://us-central1-escala--velha-joana.cloudfunctions.net
-          for F in conversar sincronizar gmail; do
+          for F in conversar sincronizar gmail spotify; do
             S=000
             for i in 1 2 3 4 5 6; do
               S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/$F" -H 'content-type: application/json' -d '{}' || true)
@@ -105,4 +114,11 @@ jobs:
           S=$(curl -s -o /dev/null -w '%{http_code}' "https://us-central1-escala--velha-joana.cloudfunctions.net/retornogmail")
           echo "status $S"
           if [ "$S" = 503 ]; then echo "::warning::A leitura do Gmail está desligada: faltam os segredos GMAIL_CLIENT_ID e GMAIL_CLIENT_SECRET."; exit 0; fi
+          test "$S" = 400
+      - name: Conferir se o Spotify está ligado
+        run: |
+          # a volta do Spotify sem pedido nenhum responde 400 quando as chaves estão no servidor e 503 quando faltam
+          S=$(curl -s -o /dev/null -w '%{http_code}' "https://us-central1-escala--velha-joana.cloudfunctions.net/retornospotify")
+          echo "status $S"
+          if [ "$S" = 503 ]; then echo "::warning::O Spotify está desligado: faltam os segredos SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET."; exit 0; fi
           test "$S" = 400
