@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-33"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-34"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -950,6 +950,8 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .app.dobrando-flip #scene{will-change:transform;animation:dbEspia calc(var(--dd,1s)*1.15) cubic-bezier(.3,1.4,.45,1)}
 @keyframes dbEspia{0%,15%{transform:translateY(62%) scale(.7)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.dobra{display:none}.app.dobrando-flip #scene{animation:none!important}}
+.vvivo{position:absolute;z-index:3;pointer-events:none;opacity:var(--vo,0);transition:opacity .25s;left:0;right:0;top:calc(50% - 30px);height:60px;background:linear-gradient(180deg,transparent,rgba(30,20,70,.07) 40%,rgba(255,255,255,.55) 50%,rgba(30,20,70,.09) 60%,transparent)}
+.vvivo.v{left:calc(50% - 30px);right:auto;top:0;bottom:0;width:60px;height:auto;background:linear-gradient(90deg,transparent,rgba(30,20,70,.07) 40%,rgba(255,255,255,.55) 50%,rgba(30,20,70,.09) 60%,transparent)}
 /* tela externa do Flip */
 .flipview{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding:18px var(--gr) 24px var(--gl);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);animation:fade .35s}
 @keyframes fade{from{opacity:0}}
@@ -1071,6 +1073,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cena" id="cena" aria-hidden="true"></div>
   <div class="dobra" id="dobra" aria-hidden="true" hidden></div>
+  <div class="vvivo" id="vvivo" aria-hidden="true"></div>
 
   <div class="room" id="room">
     <div class="floor" id="floor" data-f="vidro"></div>
@@ -1526,6 +1529,7 @@ function layout(dur=.8){
   if(mini){feet=H-88;S=Math.max(120,Math.min((W-panel)*.8,(feet-(desk?64:86))/.5,400))}
   else if(openArea==="decor"&&!desk){S=Math.min(W*.78,H*.3,330);feet=H*.56-30}
   else S=Math.max(150,S);
+  if(window.dobraFlex==="h"&&!openArea&&!mini&&!desk){S=Math.min(S,H*.32);feet=H*.5+2}
   const cx=(W-panel)/2, cy=feet-S*.445;
   const sheetTop=mini?58:Math.max(192,H*.21);
   G={W,H,S,cx,cy,desk,panel,mini,sheetTop,amplo};
@@ -3121,7 +3125,8 @@ const bEl={body:E$("bBody"),t:[E$("bT1"),E$("bT2"),E$("bT3")],aL:E$("bAL"),aR:E$
 const DOBRA={fx:null,ant:null,quando:0,mod:"",tipo:"",on:true,ocupado:false};
 try{DOBRA.on=localStorage.getItem("guarito-dobra")!=="0";DOBRA.tipo=localStorage.getItem("guarito-dobra-tipo")||""}catch(e){}
 function dobraModelo(m){m=String(m||"");if(/SM-F9\d\d|Fold/i.test(m))return"fold";if(/SM-F7\d\d|Flip/i.test(m))return"flip";return""}
-(function(){const ua=navigator.userAgent||"",m=ua.match(/;\s*(SM-F\d{3}[A-Z0-9]*)/i);if(m){DOBRA.mod=m[1].toUpperCase();if(dobraModelo(DOBRA.mod))DOBRA.tipo=dobraModelo(DOBRA.mod)}
+(function(){try{if(window.GuaritoNative&&GuaritoNative.modelo){const mm=String(GuaritoNative.modelo()).replace(/^samsung\s+/i,"");DOBRA.mod=mm;const t=dobraModelo(mm);if(t)DOBRA.tipo=t}}catch(e){}
+  const ua=navigator.userAgent||"",m=ua.match(/;\s*(SM-F\d{3}[A-Z0-9]*)/i);if(m&&!DOBRA.mod){DOBRA.mod=m[1].toUpperCase();if(dobraModelo(DOBRA.mod))DOBRA.tipo=dobraModelo(DOBRA.mod)}
   try{navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues(["model"]).then(v=>{if(v&&v.model){DOBRA.mod=v.model;const t=dobraModelo(v.model);if(t)dobraGuardaTipo(t)}}).catch(()=>{})}catch(e){}})();
 function dobraGuardaTipo(t){if(!t||t===DOBRA.tipo)return;DOBRA.tipo=t;try{localStorage.setItem("guarito-dobra-tipo",t)}catch(e){}if(openArea==="ajustes")renderSheet()}
 // medidas da tela agora (lado curto e lado comprido, para girar o celular não contar como dobrar)
@@ -3160,7 +3165,7 @@ function dobraAnima(ev,teste){
   if(sozinho){const f=DOBRA_FALA[ev];setTimeout(()=>say(esc(f[Math.floor(Math.random()*f.length)]),2600),dd*900)}
   DOBRA.tm=setTimeout(()=>{box.hidden=true;box.innerHTML="";app.classList.remove("dobrando-fold","dobrando-flip");DOBRA.fx=null},dd*1000+500)}
 // formato do Guarito durante a transição (chamado a cada quadro pela física do corpo)
-function dobraForm(now){const f=DOBRA.fx;if(!f)return null;const e=(now-f.t0)/1000;
+function dobraForm(now){const f=DOBRA.fx;if(!f){const a=DOBRA.ang;if(a==null||dobraFlex||a>=172||a<=12)return null;const k=Math.min(1,(172-a)/110);return[1-.28*k,1+.22*k]}const e=(now-f.t0)/1000;
   if(f.k==="fold-abre")return e<.55?[.58,1.3]:e<.95?[1.34,.8]:null;
   if(f.k==="fold-fecha")return e<.3?[1.3,.82]:e<.75?[.6,1.28]:null;
   if(f.k==="flip-abre"){if(e>=.3&&!f.pulou&&!B.air){f.pulou=1;B.vhop=-(isPeek()?320:620);B.air=true}return e<.3?[1.28,.66]:null}
@@ -3173,9 +3178,19 @@ DOBRA.ant=dobraMede();
 addEventListener("resize",dobraVer); try{screen.orientation&&screen.orientation.addEventListener("change",()=>setTimeout(dobraVer,120))}catch(e){}
 // Flip sem o Good Lock: com o celular fechado o app fica parado; ao abrir de novo depois de um tempo, ele pula de dentro da tela
 let dobraSumiu=0;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){dobraSumiu=Date.now();return}
-  const f=dobraMede(); if(DOBRA.tipo==="flip"&&f.L>=560&&dobraSumiu&&Date.now()-dobraSumiu>20000&&Date.now()-DOBRA.quando>120000){DOBRA.quando=Date.now();setTimeout(()=>dobraAnima("flip-abre"),250)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){dobraSumiu=Date.now();DOBRA.angAntes=DOBRA.ang;DOBRA.espera=true;return}
+  const f=dobraMede(); if(!DOBRA.sensor&&DOBRA.tipo==="flip"&&f.L>=560&&dobraSumiu&&Date.now()-dobraSumiu>20000&&Date.now()-DOBRA.quando>120000){DOBRA.quando=Date.now();setTimeout(()=>dobraAnima("flip-abre"),250)}
   DOBRA.ant=f});
+// ângulo da dobradiça, mandado pelo app Android 0.8 (0 fechado, 180 aberto)
+var dobraFlex=null;
+function dobraVinco(){if(DOBRA.tipo==="flip")return innerWidth>innerHeight?"v":"h";const g=(screen.orientation&&screen.orientation.angle)||0;return g===90||g===270?"h":"v"}
+window.__gDobra=a=>{a=+a;if(!(a>=0))return;DOBRA.ang=a;DOBRA.sensor=true;
+  if(DOBRA.espera){DOBRA.espera=false;if(DOBRA.tipo==="flip"&&DOBRA.angAntes!=null&&DOBRA.angAntes<70&&a>140&&dobraMede().L>=560&&Date.now()-DOBRA.quando>3000){DOBRA.quando=Date.now();setTimeout(()=>dobraAnima("flip-abre"),120)}}
+  const fx=a>=55&&a<=145?dobraVinco():(a>155||a<40)?null:dobraFlex;
+  if(fx!==dobraFlex){dobraFlex=fx;app.classList.toggle("flexh",fx==="h");app.classList.toggle("flexv",fx==="v");layout(.9);
+    if(DOBRA.on&&!openArea&&!busy&&!listening){if(fx){B.kick(1.2);setState("cheer",1100);if(fx==="h")setTimeout(()=>say(esc(["Que mesinha boa!","Vou sentar aqui no meio.","Assim eu te vejo melhor."][Math.floor(Math.random()*3)]),2600),700)}else setState(restState())}}
+  const vv=$("#vvivo");if(vv){vv.classList.toggle("v",dobraVinco()==="v");vv.style.setProperty("--vo",DOBRA.on&&a>14&&a<176?Math.min(1,(176-a)/60).toFixed(2):0)}};
+try{if(window.GuaritoNative&&GuaritoNative.pedeDobra)GuaritoNative.pedeDobra()}catch(e){}
 function dobraCartao(){
   const t=DOBRA.tipo, mostra=t||TESTE||/SM-F\d/i.test(DOBRA.mod)||/Android/i.test(navigator.userAgent); if(!mostra)return""; const md=dobraMede();
   const quem=t?`Reconheci um ${dobraNome(t)}${DOBRA.mod?" ("+esc(DOBRA.mod)+")":""}.`:"Ainda não reconheci o modelo. Feche e abra o celular uma vez e eu descubro sozinho.";
@@ -3183,7 +3198,8 @@ function dobraCartao(){
     t==="flip"?"Ao abrir, a parte de cima levanta e o Guarito pula de dentro; ao fechar, ele espia na capinha. Para o app continuar na capinha, ligue o Guarito nela pelo Good Lock (MultiStar).":"";
   return `<div class="aj cardy"><span class="label">Celular dobrável</span><small>${quem} ${como}</small>
     <label class="chave"><input type="checkbox" role="switch" data-dobraon ${DOBRA.on?"checked":""}><i aria-hidden="true"></i><span>Animar ao abrir e fechar</span></label>
-    <small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}</small>
+    <small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}${DOBRA.sensor?" · dobradiça a "+Math.round(DOBRA.ang)+"°":""}</small>
+    ${DOBRA.sensor?`<small>Sensor da dobradiça ligado: eu acompanho a dobra ao vivo e, com o celular meio aberto em cima da mesa, sento no vinco.</small>`:window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (0.8) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
     <div class="btns">${(t!=="flip"?[["fold-abre","Ver: abrir o Fold"],["fold-fecha","Ver: fechar o Fold"]]:[]).concat(t!=="fold"?[["flip-abre","Ver: abrir o Flip"],["flip-fecha","Ver: fechar o Flip"]]:[]).map(([k,n])=>`<button class="btn" data-dobraver="${k}">${n}</button>`).join("")}</div></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
   const ev=b.dataset.dobraver; closeSheet(); setTimeout(()=>dobraAnima(ev,true),650)});
