@@ -37,7 +37,8 @@ jobs:
           fi
           # Spotify: só liga quando os dois segredos do app de desenvolvedor do Spotify existirem
           if [ -n "$SPOTIFY_CLIENT_ID" ] && [ -n "$SPOTIFY_CLIENT_SECRET" ]; then
-            printf 'SPOTIFY_CLIENT_ID=%s\nSPOTIFY_CLIENT_SECRET=%s\n' "$SPOTIFY_CLIENT_ID" "$SPOTIFY_CLIENT_SECRET" >> .env
+            # sem espaços nem quebras de linha que às vezes vêm junto ao colar a chave
+            printf 'SPOTIFY_CLIENT_ID=%s\nSPOTIFY_CLIENT_SECRET=%s\n' "$(printf %s "$SPOTIFY_CLIENT_ID" | tr -d '[:space:]')" "$(printf %s "$SPOTIFY_CLIENT_SECRET" | tr -d '[:space:]')" >> .env
             echo "Spotify: ligado"
           else
             echo "Spotify: ainda sem os segredos SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET"
@@ -115,6 +116,18 @@ jobs:
           echo "status $S"
           if [ "$S" = 503 ]; then echo "::warning::A leitura do Gmail está desligada: faltam os segredos GMAIL_CLIENT_ID e GMAIL_CLIENT_SECRET."; exit 0; fi
           test "$S" = 400
+      - name: Conferir as chaves do Spotify (sem mostrar nada)
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: |
+          if [ -z "$SPOTIFY_CLIENT_ID" ] || [ -z "$SPOTIFY_CLIENT_SECRET" ]; then echo "Sem as chaves do Spotify"; exit 0; fi
+          ID=$(printf %s "$SPOTIFY_CLIENT_ID" | tr -d '[:space:]'); SEG=$(printf %s "$SPOTIFY_CLIENT_SECRET" | tr -d '[:space:]')
+          echo "Tamanho do Client ID: ${#ID} (esperado 32); tamanho do Client Secret: ${#SEG} (esperado 32)"
+          S=$(curl -s -o "$RUNNER_TEMP/sp.json" -w '%{http_code}' -X POST https://accounts.spotify.com/api/token -u "$ID:$SEG" -d grant_type=client_credentials)
+          ERRO=$(node -e 'try{console.log(require(process.argv[1]).error||"")}catch(e){console.log("")}' "$RUNNER_TEMP/sp.json"); rm -f "$RUNNER_TEMP/sp.json"
+          echo "Spotify aceitou as chaves? status $S $ERRO"
+          if [ "$S" != 200 ]; then echo "::warning::O Spotify recusou as chaves ($S $ERRO). Confira SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET."; fi
       - name: Conferir se o Spotify está ligado
         run: |
           # a volta do Spotify sem pedido nenhum responde 400 quando as chaves estão no servidor e 503 quando faltam

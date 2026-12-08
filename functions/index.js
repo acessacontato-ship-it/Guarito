@@ -434,16 +434,21 @@ exports.retornogmail = onRequest(
 /* ---------- Spotify: cada pessoa conecta a própria conta; o Guarito lê o que toca e (com Premium) toca, pausa e pula ---------- */
 const S = require("./spotify");
 const RETORNO_SP = "https://us-central1-escala--velha-joana.cloudfunctions.net/retornospotify";
-const temSpotify = () => !!(process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET);
+// tira espaços e quebras de linha que vêm junto quando a chave é colada
+const SP_ID = () => String(process.env.SPOTIFY_CLIENT_ID || "").trim();
+const SP_SEGREDO = () => String(process.env.SPOTIFY_CLIENT_SECRET || "").trim();
+const temSpotify = () => !!(SP_ID() && SP_SEGREDO());
 const spDoc = uid => db().collection("guarito_spotify").doc(uid);
-const SP_SEGREDO = () => process.env.SPOTIFY_CLIENT_SECRET;
 
 async function spToken(campos) {
   const r = await fetch("https://accounts.spotify.com/api/token", { method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded", authorization: S.basic(process.env.SPOTIFY_CLIENT_ID, SP_SEGREDO()) },
+    headers: { "content-type": "application/x-www-form-urlencoded", authorization: S.basic(SP_ID(), SP_SEGREDO()) },
     body: new URLSearchParams(campos) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error("token spotify " + r.status); e.motivo = j.error === "invalid_grant" ? "reconectar" : "agora"; throw e; }
+  if (!r.ok) {
+    console.error("Spotify recusou o token", r.status, j.error, j.error_description);
+    const e = new Error("token spotify " + r.status); e.motivo = j.error === "invalid_grant" ? "reconectar" : "agora"; e.codigo = String(j.error || r.status).slice(0, 40); throw e;
+  }
   return j;
 }
 async function sp(at, metodo, caminho, corpo) {
@@ -514,7 +519,7 @@ exports.spotify = onRequest(
         await Promise.all(velhos.docs.filter(d => d.data().ate < Date.now()).map(d => d.ref.delete()));
         const estado = S.novoEstado();
         await estados.doc(S.idEstado(estado)).set({ uid: quem.uid, nome: quem.nome, fase: "inicio", ate: Date.now() + 10 * 60000 });
-        return res.json({ url: S.urlAutorizacao({ clientId: process.env.SPOTIFY_CLIENT_ID, retorno: RETORNO_SP, estado }) });
+        return res.json({ url: S.urlAutorizacao({ clientId: SP_ID(), retorno: RETORNO_SP, estado }) });
       }
       if (op === "remover") {
         const ref = spDoc(quem.uid), snap = await ref.get();
@@ -608,7 +613,12 @@ exports.retornospotify = onRequest(
         const ref = estados.doc(S.idEstado(estado)), snap = await ref.get(), e = snap.exists && snap.data();
         if (!e || e.fase !== "inicio" || e.ate < Date.now()) return falha(400, "Este pedido de conexão venceu ou já foi usado.");
         let tok;
-        try { tok = await spToken({ grant_type: "authorization_code", code, redirect_uri: RETORNO_SP }); } catch (err) { await ref.delete(); return falha(400, "O Spotify não confirmou a autorização."); }
+        try { tok = await spToken({ grant_type: "authorization_code", code, redirect_uri: RETORNO_SP }); }
+        catch (err) {
+          await ref.delete();
+          if (err.codigo === "invalid_client") return falha(400, "O Spotify não reconheceu as chaves do Guarito (código invalid_client). Confira se o SPOTIFY_CLIENT_SECRET no GitHub é o mesmo do painel do Spotify.");
+          return falha(400, `O Spotify não confirmou a autorização (código ${G.esc(err.codigo || "?")}).`);
+        }
         if (!tok.refresh_token) { await ref.delete(); return falha(400, "O Spotify não mandou a autorização completa."); }
         let eu;
         try { eu = await sp(tok.access_token, "GET", "me"); }
