@@ -67,7 +67,7 @@ jobs:
       - name: Conferir que sem sessão ninguém conversa nem sincroniza
         run: |
           BASE=https://us-central1-escala--velha-joana.cloudfunctions.net
-          for F in conversar sincronizar gmail; do
+          for F in conversar sincronizar gmail equipe; do
             S=000
             for i in 1 2 3 4 5 6; do
               S=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/$F" -H 'content-type: application/json' -d '{}' || true)

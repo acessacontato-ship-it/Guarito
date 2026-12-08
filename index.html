@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-35"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.08-1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -163,7 +163,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 
-.app{--ajustes:var(--chat);position:relative;height:100%;overflow:hidden;background:var(--base);color:var(--ink);isolation:isolate;--cx:50vw;--cy:50vh;--hz:60vh;--panel:0px}
+.app{--ajustes:var(--chat);--equipe:#ee5f92;position:relative;height:100%;overflow:hidden;background:var(--base);color:var(--ink);isolation:isolate;--cx:50vw;--cy:50vh;--hz:60vh;--panel:0px}
 .sky{position:absolute;inset:0;background:var(--sky);z-index:0}
 .glow{position:absolute;inset:-10%;z-index:0;filter:blur(70px);opacity:.75;pointer-events:none}
 .glow i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
@@ -1040,6 +1040,159 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .fdsub2{margin-top:10px}.empty.fdvazio{padding:10px;font-size:13px}
 #fimCard .chave,#avisosCard .chave{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.fdrow{animation:none}}
+/* ---------- equipe: faixa no topo, folha Equipe, cartinhas ---------- */
+.eqfaixa{flex:none;display:flex;align-items:center;height:46px;padding:0 6px 0 6px;border-radius:23px;color:var(--on);position:relative;transition:transform .25s var(--spring),opacity .4s}
+.eqfaixa:active{transform:scale(.94)}
+.eqfaixa .eqb{margin-left:-12px}.eqfaixa .eqb:first-child{margin-left:0}
+.eqfaixa .eqmais{margin-left:-8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--field);color:var(--ink);box-shadow:0 0 0 2px var(--edge)}
+.eqfaixa .eqcarta{position:absolute;right:-4px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;box-shadow:0 4px 12px -2px color-mix(in srgb,var(--acc) 70%,transparent);animation:eqbate 1.6s var(--spring) infinite}
+.eqfaixa .eqcarta svg{width:14px;height:14px}
+@keyframes eqbate{0%,60%,100%{transform:none}70%{transform:translateY(-4px) rotate(-12deg) scale(1.1)}82%{transform:translateY(0) rotate(8deg)}}
+.app.fora .eqfaixa,.app.amplo .eqfaixa{display:none}
+/* bolinha com o personagem de alguém */
+.eqb{--t:34px;flex:none;position:relative;width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,color-mix(in srgb,var(--bc,#ffd6e6) 55%,#fff));box-shadow:0 0 0 2px var(--edge),0 6px 14px -6px var(--shade)}
+.eqb .eqsv{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.eqb svg{position:absolute;left:50%;top:28%;width:150%;height:150%;transform:translate(-50%,-50%)}
+.eqb .on{position:absolute;right:-1px;bottom:-1px;width:30%;height:30%;min-width:9px;min-height:9px;border-radius:50%;background:#2fcf7f;box-shadow:0 0 0 2px var(--edge)}
+.eqb .nota{position:absolute;left:-3px;bottom:-3px;width:42%;height:42%;min-width:14px;min-height:14px;border-radius:50%;display:grid;place-items:center;background:#1db954;color:#fff;box-shadow:0 0 0 2px var(--edge)}
+.eqb .nota svg{position:static;width:62%;height:62%;transform:none}
+/* folha Equipe */
+.eqeu{display:flex;flex-direction:column;gap:12px;padding:16px}
+.eqeu .lin{display:flex;align-items:center;gap:14px}
+.eqeu .eqb{--t:64px}
+.eqeu b.nm{display:block;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.15}
+.eqeu small{color:var(--mut);font-size:13px}
+.eqfr{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border-radius:22px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.eqfr input{flex:1;min-width:0;height:38px;border:0;background:none;outline:none;font-size:15.5px}
+.eqfr input::placeholder{color:var(--mut)}
+.eqfr button{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.eqfr button svg{width:16px;height:16px}
+.eqchips{display:flex;flex-wrap:wrap;gap:6px}
+.eqchips button{height:32px;padding:0 12px;border-radius:16px;font-size:13.5px;font-weight:500;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2);transition:transform .25s var(--spring),background .2s}
+.eqchips button:active{transform:scale(.94)}
+.eqchips button[aria-pressed="true"]{background:var(--pri);color:var(--prion);box-shadow:none}
+.eqlista{display:flex;flex-direction:column;gap:10px}
+.eqcard{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i,0) * 70ms)}
+.eqcard .lin{display:flex;align-items:center;gap:14px}
+.eqcard .eqb{--t:58px}
+.eqcard.online .eqb .eqsv svg{animation:eqboia 3.2s ease-in-out infinite}
+@keyframes eqboia{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-53%) scale(1.02,.98)}}
+.eqcard .qm{flex:1;min-width:0}
+.eqcard b{display:block;font-weight:600;font-size:17px}
+.eqcard .eqst{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.eqcard .eqst i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.eqcard.online .eqst i{background:#2fcf7f;box-shadow:0 0 0 3px color-mix(in srgb,#2fcf7f 22%,transparent)}
+.eqcard .fr{margin-top:3px;font-size:14.5px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.eqmandar{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 12px;border-radius:20px;font-weight:600;font-size:14px;background:var(--pri);color:var(--prion);transition:transform .25s var(--spring)}
+.eqmandar:active{transform:scale(.94)}
+.eqmandar svg{width:18px;height:18px}
+.eqouve{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:16px;background:color-mix(in srgb,#1db954 10%,var(--field));box-shadow:inset 0 0 0 1px color-mix(in srgb,#1db954 22%,transparent);text-decoration:none;color:inherit}
+.eqouve .capa{flex:none;width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#1db954,#127a37) center/cover;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.eqouve .capa svg{width:20px;height:20px}
+.eqouve .mu{flex:1;min-width:0}
+.eqouve .mu small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,#1db954 70%,var(--ink))}
+.eqouve .mu b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqouve .mu span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqeq{flex:none;display:flex;align-items:flex-end;gap:2px;height:16px}
+.eqeq i{width:3px;border-radius:2px;background:#1db954;animation:eqeq 1s ease-in-out infinite}
+.eqeq i:nth-child(1){height:40%;animation-delay:-.2s}.eqeq i:nth-child(2){height:90%;animation-delay:-.6s}.eqeq i:nth-child(3){height:60%;animation-delay:-.4s}.eqeq i:nth-child(4){height:75%;animation-delay:-.8s}
+@keyframes eqeq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.eqeq i{transform-origin:bottom}
+.eqvazio{padding:22px 18px;text-align:center;color:var(--mut);font-size:14.5px;line-height:1.4}
+/* cartinhas guardadas */
+.eqcartas{display:flex;flex-direction:column;gap:8px}
+.eqcl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);transition:transform .25s var(--spring)}
+.eqcl:active{transform:scale(.98)}
+.eqcl .mini-env{flex:none;width:46px;height:32px;border-radius:6px;position:relative;background:var(--p);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.eqcl .mini-env::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);background:color-mix(in srgb,var(--p) 80%,#000 8%);border-radius:6px 6px 0 0}
+.eqcl .tx{flex:1;min-width:0}
+.eqcl .tx b{display:block;font-size:14.5px;font-weight:600}
+.eqcl .tx span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqcl .vis{flex:none;font-size:12px;color:var(--mut)}
+.eqcl .vis.ok{color:color-mix(in srgb,#2fcf7f 70%,var(--ink));font-weight:600}
+/* escrever cartinha */
+.eqesc{display:flex;flex-direction:column;gap:14px}
+.eqvolta{display:flex;align-items:center;gap:10px}
+.eqvolta .hbtn{background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.eqvolta b{font-family:var(--display);font-weight:600;font-size:22px}
+.eqpapel{position:relative;padding:22px 20px 18px;border-radius:20px;background:var(--p);color:#2b2540;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),repeating-linear-gradient(180deg,transparent 0 29px,rgba(60,40,90,.09) 29px 30px);
+  box-shadow:0 18px 40px -22px rgba(60,30,90,.55),inset 0 0 0 1px rgba(255,255,255,.6);transform-origin:50% 60%}
+.eqpapel .para{display:flex;align-items:center;gap:10px;font-size:14px;color:#6a6080;margin-bottom:8px;padding-right:64px}
+.eqpapel .para .eqb{--t:30px;box-shadow:0 0 0 2px #fff}
+.eqpapel .para b{color:#2b2540;font-size:16px}
+.eqpapel textarea{display:block;width:100%;min-height:150px;resize:none;border:0;background:none;outline:none;font:inherit;font-size:18px;line-height:30px;color:#2b2540;padding:0}
+.eqpapel textarea::placeholder{color:rgba(43,37,64,.42)}
+.eqpapel .cont{position:absolute;right:16px;bottom:10px;font-size:11.5px;color:rgba(43,37,64,.45)}
+.eqpapel .selo{position:absolute;right:14px;top:14px}
+.eqopc{display:flex;flex-direction:column;gap:8px}
+.eqopc .fila{display:flex;flex-wrap:wrap;gap:8px}
+.eqpap{width:38px;height:38px;border-radius:50%;background:var(--p);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .25s var(--spring)}
+.eqpap[aria-pressed="true"]{box-shadow:0 0 0 3px var(--edge),0 0 0 5px var(--ink)}
+.eqsel{width:44px;height:50px;display:grid;place-items:center;border-radius:12px;transition:transform .25s var(--spring),background .2s}
+.eqsel[aria-pressed="true"]{background:var(--field);box-shadow:inset 0 0 0 2px var(--ink)}
+.eqsel:active,.eqpap:active{transform:scale(.9)}
+.eqenvia{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.eqenvia small{flex:1;color:var(--mut);font-size:13px}
+/* selo de correio, com bordinha picotada */
+.selo{--s:44px;width:var(--s);height:calc(var(--s) * 1.2);flex:none;display:block;transform:rotate(6deg);filter:drop-shadow(0 2px 3px rgba(60,30,90,.28))}
+.selo svg{display:block;width:100%;height:100%;overflow:visible}
+.eqsel .selo{--s:30px;transform:none}
+
+/* ---------- camada da cartinha chegando ---------- */
+.cc{position:absolute;inset:0;z-index:60;overflow:hidden;pointer-events:auto;font-family:var(--ui)}
+.cc-fundo{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,rgba(255,240,248,.35),rgba(40,20,70,.45));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);opacity:0;transition:opacity .5s}
+.cc.vis .cc-fundo{opacity:1}
+.cc-quem{position:absolute;left:50%;top:var(--qy,72%);width:var(--qt,150px);height:var(--qt,150px);margin:calc(var(--qt,150px) / -2) 0 0 calc(var(--qt,150px) / -2);will-change:transform}
+.cc-pula,.cc-corpo{position:absolute;inset:0;will-change:transform;transform-origin:50% 92%}
+.cc-corpo svg{width:100%;height:100%;overflow:visible}
+.cc-sombra{position:absolute;left:18%;right:18%;bottom:2%;height:12%;border-radius:50%;background:rgba(30,10,60,.28);filter:blur(5px)}
+.cc-mao{position:absolute;left:50%;top:84%;width:58%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2}
+.cc-fala{position:absolute;left:50%;top:calc(var(--qy,72%) - var(--qt,150px) * .62);transform:translate(-50%,-100%) scale(.6);opacity:0;padding:10px 16px;border-radius:18px;background:#fff;color:#2b2540;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(40,20,70,.5);transition:transform .45s var(--spring),opacity .25s}
+.cc-fala::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.cc-fala.vis{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.cc-dica{position:absolute;left:0;right:0;top:calc(var(--ey,40%) + var(--ew,300px) * .42);text-align:center;color:#fff;font-weight:600;font-size:14px;letter-spacing:.02em;text-shadow:0 2px 10px rgba(40,20,70,.5);opacity:0;transition:opacity .4s}
+.cc-dica.vis{opacity:1;animation:ccdica 1.8s ease-in-out infinite}
+@keyframes ccdica{50%{opacity:.55}}
+/* envelope */
+.env{--p:#ffd6e6;position:relative;width:100%;aspect-ratio:1.5;perspective:900px;filter:drop-shadow(0 18px 26px rgba(50,20,80,.32))}
+.env>*{position:absolute;border-radius:10px}
+.env .tras{z-index:0;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--p) 88%,#000),color-mix(in srgb,var(--p) 80%,#000))}
+.env .folha{z-index:1;left:7%;right:7%;top:7%;height:86%;border-radius:6px;background:#fffdf9;background-image:repeating-linear-gradient(180deg,transparent 0 13%,rgba(60,40,90,.08) 13% 14%);will-change:transform}
+.env .frente{z-index:2;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--p) 70%,#fff),var(--p) 70%);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -6px 14px -8px rgba(0,0,0,.12)}
+.env .frente::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%)}
+.env .aba{z-index:4;left:0;right:0;top:0;height:60%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1),z-index 0s linear .36s}
+.env .aba::before,.env .aba::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;border-radius:10px 10px 0 0}
+.env .aba::before{background:linear-gradient(180deg,color-mix(in srgb,var(--p) 82%,#fff),color-mix(in srgb,var(--p) 92%,#000))}
+.env .aba::after{background:linear-gradient(0deg,color-mix(in srgb,var(--p) 84%,#000),color-mix(in srgb,var(--p) 90%,#000));clip-path:polygon(0 100%,100% 100%,50% 0);transform:rotateX(180deg)}
+.env.aberto .aba{transform:rotateX(180deg);z-index:0}
+.env .lacre{z-index:5;left:50%;top:60%;width:22%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),transparent 45%),radial-gradient(circle,var(--s1,#ff6f91) 55%,color-mix(in srgb,var(--s1,#ff6f91) 75%,#000));
+  box-shadow:0 3px 8px -2px rgba(60,10,40,.45),inset 0 0 0 3px color-mix(in srgb,var(--s1,#ff6f91) 80%,#fff);transition:transform .35s var(--spring),opacity .3s}
+.env .lacre svg{width:48%;height:48%}
+.env.aberto .lacre{transform:translate(-50%,-50%) scale(1.6);opacity:0}
+.cc-env{outline:none;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:var(--ey,40%);width:var(--ew,300px);transform:translate(-50%,-50%);will-change:transform;cursor:pointer;opacity:0}
+/* a carta aberta */
+.cc-carta{position:absolute;left:50%;top:46%;width:min(88%,380px);max-height:78%;transform:translate(-50%,-50%);opacity:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:var(--p);color:#2b2540;box-shadow:0 30px 60px -24px rgba(40,10,70,.6),inset 0 0 0 1px rgba(255,255,255,.7)}
+.cc-carta .pap{position:relative;flex:1;min-height:0;overflow:auto;padding:22px 22px 16px;background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 35%),repeating-linear-gradient(180deg,transparent 0 29px,rgba(60,40,90,.09) 29px 30px);background-attachment:local}
+.cc-carta .de{display:flex;align-items:center;gap:10px;padding-right:58px;margin-bottom:10px}
+.cc-carta .de .eqb{--t:40px;box-shadow:0 0 0 2px #fff}
+.cc-carta .de b{display:block;font-size:17px}
+.cc-carta .de small{display:block;font-size:12.5px;color:#6a6080}
+.cc-carta .txt{font-size:18.5px;line-height:30px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cc-carta .selo{position:absolute;right:16px;top:16px;--s:48px}
+.cc-carta .acoes{display:flex;gap:8px;padding:12px 14px 14px;background:rgba(255,255,255,.4)}
+.cc-carta .acoes button{flex:1;height:46px;border-radius:23px;font-weight:600;font-size:15px;background:rgba(255,255,255,.8);color:#2b2540;transition:transform .25s var(--spring)}
+.cc-carta .acoes button:focus{outline:none}.cc-carta .acoes button:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #2b2540}
+.cc-carta .acoes button.pri{background:#2b2540;color:#fff}
+.cc-carta .acoes button:active{transform:scale(.95)}
+.cc-x{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px));width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);color:#2b2540;opacity:0;transition:opacity .4s}
+.cc.vis .cc-x{opacity:1}.cc-x svg{width:18px;height:18px}
+.cc-confete{position:absolute;width:9px;height:9px;border-radius:2px;pointer-events:none}
+/* cartinha indo embora (envio) */
+.eqvoa{position:absolute;z-index:61;pointer-events:none;will-change:transform}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eqb{background:radial-gradient(circle at 50% 30%,#3a3560,color-mix(in srgb,var(--bc,#ffd6e6) 30%,#221d40))}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <radialGradient id="gDark" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#4f4de6"/><stop offset=".42" stop-color="#27239f"/><stop offset="1" stop-color="#130f52"/></radialGradient>
@@ -1215,6 +1368,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <header class="top">
     <button class="calbtn glass" data-open="agenda" aria-label="Abrir a agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg></button>
     <b id="today"></b>
+    <button class="eqfaixa glass" id="eqFaixa" data-open="equipe" hidden aria-label="Equipe"></button>
   </header>
   <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <button class="upd glass" id="upd" hidden><i></i><span>Atualização disponível</span><b>Atualizar</b></button>
@@ -1248,6 +1402,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 <script src="functions/resumo.js"></script>
 <script>
 const IC={
+  equipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.3 19.5a5.8 5.8 0 0 1 11.4 0"/><path d="M15.6 5.4a3.2 3.2 0 0 1 0 6.2M17.4 14.3a5.6 5.6 0 0 1 3.3 5.2"/></svg>',
   guara:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></svg>',
   acessa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 8l7 1.5L19 8M12 9.5V15l-3 6M12 15l3 6"/></svg>',
   ufj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>',
@@ -1734,10 +1889,10 @@ function renderHello(){
 /* ---------- barra ---------- */
 // ambiente de teste (?teste=1 liga, ?teste=0 desliga): mostra demonstrações que a equipe não vê, como a tela do Flip
 const TESTE=(()=>{try{const q=new URLSearchParams(location.search).get("teste");if(q==="1")localStorage.setItem("guarito-teste","1");if(q==="0")localStorage.removeItem("guarito-teste");return localStorage.getItem("guarito-teste")==="1"}catch(e){return false}})();
-const MNAME={fimdia:"Fim do dia",resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
+const MNAME={equipe:"Equipe",fimdia:"Fim do dia",resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
 let menuSig=null;
 function renderMenu(){
-  const MENU=["resumo",...Object.keys(AREAS),"agenda","email","contas","decor",...(TESTE?["flip"]:[]),"ajustes"], sig=JSON.stringify(MENU.map(k=>[k,AREAS[k]&&[AREAS[k].name,AREAS[k].ic,AREAS[k].cor]]));
+  const MENU=["resumo",...Object.keys(AREAS),"agenda","email","equipe","contas","decor",...(TESTE?["flip"]:[]),"ajustes"], sig=JSON.stringify(MENU.map(k=>[k,AREAS[k]&&[AREAS[k].name,AREAS[k].ic,AREAS[k].cor]]));
   if(sig!==menuSig){menuSig=sig;
     $("#menu").innerHTML=MENU.map((k,i)=>`<button class="mi glass" role="menuitem" style="--c:var(--${k==="flip"?"chat":k});--i:${MENU.length-1-i}" ${k==="flip"?"data-flipopen":`data-open="${k}"`} aria-current="false"><span class="mic">${IC[k]}</span>${MNAME[k]||esc(AREAS[k].name)}<small></small></button>`).join("")}
   menuCabe()}
@@ -1745,14 +1900,14 @@ function renderMenu(){
 function menuCabe(){const n=$("#menu").children.length, H=app.clientHeight; app.classList.toggle("muito",!!H&&n*(app.classList.contains("narrow")?52:58)+96>H);
   app.style.setProperty("--mih",Math.max(28,Math.min(38,Math.floor((H-78)/Math.ceil(n/2))-5))+"px")}
 renderMenu();
-function badgeN(k){return k==="resumo"?0:k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
+function badgeN(k){return k==="resumo"?0:k==="equipe"?(window.__eqN||0):k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
 function renderDock(){
   let any=0;
   document.querySelectorAll(".mi").forEach(b=>{const k=b.dataset.open; if(!k)return; b.setAttribute("aria-current",String(openArea===k));
     const n=badgeN(k); any+=n; const ic=b.querySelector(".mic"); let bd=ic.querySelector(".badge");
     if(n&&!bd){bd=document.createElement("i");bd.className="badge";ic.appendChild(bd)} else if(!n&&bd) bd.remove();
     if(k==="resumo"){const u=cards().filter(x=>!x.end&&!seenCards.has(x.id)).length;b.querySelector("small").textContent=u?`${u} novo${u!==1?"s":""}`:"";return}
-    b.querySelector("small").textContent=k==="contas"&&n?`${n} vencendo`:k==="email"&&n?`${n} novo${n!==1?"s":""}`:AREAS[k]&&n?`${n} prazo${n!==1?"s":""}`:""});
+    b.querySelector("small").textContent=k==="equipe"?(n?plural(n,"cartinha","cartinhas"):window.__eqAqui?`${window.__eqAqui} por aqui`:""):k==="contas"&&n?`${n} vencendo`:k==="email"&&n?`${n} novo${n!==1?"s":""}`:AREAS[k]&&n?`${n} prazo${n!==1?"s":""}`:""});
   $("#menuBtn .badge").hidden=!any;
   renderHello();
 }
@@ -1788,6 +1943,7 @@ function openSheet(k){
   else if(k==="email"){const u=mails.filter(m=>m.unread).length; if(real&&!gcontas.length)say("Conecte uma conta do Gmail para eu ler os seus e-mails.");else say(`${u} e-mail${u!==1?"s":""} sem ler.`); if(real)lerGmail(60000)}
   else if(k==="ajustes") hush();
   else if(k==="fimdia"){const r=fimDados();setState("cheer",1100);say(r.pendentes.length?`${plural(r.feitas.length,"tarefa feita","tarefas feitas")} hoje. O que ficou, dá para passar para amanhã.`:r.feitas.length?"Tudo feito hoje. Que dia!":"Aqui está o seu dia.",8000);diaMailBusca(false)}
+  else if(k==="equipe"){const o=eqOutros(),n=o.filter(x=>x.online).length;say(!o.length?"Aqui aparece a sua equipe.":n?`${plural(n,"colega por aqui","colegas por aqui")} agora.`:"Ninguém mais por aqui agora. Que tal deixar uma cartinha?");if(eqPara)setState("think");eqCartas()}
   else if(k==="inicio") say(iniPasso?"Escolha as suas. Eu cuido do resto.":"Deixa eu te mostrar como funciona.",9000);
   else if(k!=="chat"){const p=tasks.filter(t=>t.a===k&&!t.d).length; say(p?`${esc(AREAS[k].name)}: ${p} coisa${p!==1?"s":""} para fazer.`:`Nada pendente em ${esc(AREAS[k].name)}.`)}
   else hush();
@@ -1822,6 +1978,7 @@ function pintaFolha(){
   if(k==="ajustes") return renderAjustes(box);
   if(k==="fimdia") return renderFimDia(box);
   if(k==="inicio") return renderInicio(box);
+  if(k==="equipe") return renderEquipe(box);
   if(!AREAS[k]){closeSheet();return}
   const list=tasks.filter(t=>t.a===k);
   const open=list.filter(t=>!t.d).sort((a,b)=>(a.due??99)-(b.due??99)), done=list.filter(t=>t.d);
@@ -2316,7 +2473,7 @@ async function notificar(titulo,texto,tag){
   if(tag==="fimdia"&&!FIM.notif) return; if(tag.startsWith("mail-")&&!FIM.imp) return;
   if(NATIVO_AVISOS()){try{GuaritoNative.notificar(String(titulo),String(texto),String(tag))}catch(e){}return}
   if(window.GuaritoNative||permissaoWeb()!=="granted") return;
-  const op={body:texto,tag,icon:"icones/icone-192.png",badge:"icones/icone-192.png",data:{abrir:tag==="fimdia"?"fimdia":tag.startsWith("mail-")?"email":""}};
+  const op={body:texto,tag,icon:"icones/icone-192.png",badge:"icones/icone-192.png",data:{abrir:tag==="fimdia"?"fimdia":tag.startsWith("mail-")?"email":tag==="recado"?"equipe":""}};
   try{const r=await navigator.serviceWorker?.getRegistration(); if(r){await r.showNotification(titulo,op);return}}catch(e){}
   try{new Notification(titulo,op)}catch(e){}}
 // o app do celular (versão 0.7 em diante) agenda sozinho o resumo e confere os e-mails importantes, mesmo fechado
@@ -2329,7 +2486,7 @@ setTimeout(()=>{if(!real||!NATIVO_AVISOS()||typeof GuaritoNative.podeAvisar!=="f
   try{if(localStorage.getItem("guarito-convite-avisos"))return;localStorage.setItem("guarito-convite-avisos","1")}catch(e){return}
   setState("wave",1600);say(`Posso te mandar avisos? Só o resumo do dia às ${FIM.hora} e e-mails importantes. <button data-fimperm>Permitir</button>`,20000)},9000);
 // aberto pela notificação: vai direto para o resumo (ou para os e-mails)
-function abrirPeloAviso(a){if(!real)return; a=a||(location.hash.match(/^#abrir=(fimdia|email)$/)||[])[1]; if(!a)return;
+function abrirPeloAviso(a){if(!real)return; a=a||(location.hash.match(/^#abrir=(fimdia|email|equipe)$/)||[])[1]; if(!a)return;
   try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){} setTimeout(()=>openSheet(a),600)}
 window.__gAbrir=abrirPeloAviso; abrirPeloAviso();
 navigator.serviceWorker?.addEventListener?.("message",e=>{if(e.data&&e.data.abrir)abrirPeloAviso(e.data.abrir)});
@@ -3517,5 +3674,281 @@ if(window.__gWin&&window.__gInv){
     layoutBola(0);
   }
 }
+/* ---------- Equipe: quem está por aqui (personagem, frase, música) e cartinhas entre colegas ---------- */
+const EQ_URL="https://us-central1-escala--velha-joana.cloudfunctions.net/equipe", EQ_KEY="guarito-eq-"+(eu?eu.usuario:"");
+const PAPEIS={rosa:"#ffd6e6",lilas:"#e4dbff",menta:"#cdf3e1",creme:"#ffeec6",ceu:"#d3e9ff"};
+const PAPEL_NOME={rosa:"Rosa",lilas:"Lilás",menta:"Menta",creme:"Creme",ceu:"Céu"};
+const SELOS={
+  coracao:{n:"Coração",c:["#ff6f91","#ff9a76"],d:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7C19.5 15.9 12 20.5 12 20.5z" fill="currentColor"/>'},
+  estrela:{n:"Estrela",c:["#ffb020","#ff7a45"],d:'<path d="M12 3.2l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 17l-5.4 2.8 1.1-6-4.4-4.2 6-.9z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>'},
+  cafe:{n:"Café",c:["#c07a43","#7d4b2a"],d:'<path d="M4.8 9.2h11.4v4.6a5.2 5.2 0 0 1-5.2 5.2h-1a5.2 5.2 0 0 1-5.2-5.2z" fill="currentColor"/><path d="M16.2 10.6h1.4a2.5 2.5 0 0 1 0 5h-1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.6 3.4c-.9 1.1.9 2-.2 3.3M12.2 3.4c-.9 1.1.9 2-.2 3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'},
+  flor:{n:"Flor",c:["#ff7ac8","#a45cff"],d:'<g fill="currentColor"><circle cx="12" cy="6.7" r="3.3"/><circle cx="17" cy="10.3" r="3.3"/><circle cx="15.1" cy="16.2" r="3.3"/><circle cx="8.9" cy="16.2" r="3.3"/><circle cx="7" cy="10.3" r="3.3"/></g><circle cx="12" cy="11.9" r="2.5" fill="#ffd84d"/>'},
+  raio:{n:"Raio",c:["#5b8cff","#8e5bff"],d:'<path d="M13.6 2.4L5 13.6h6.1l-1.1 8 8.7-11.2h-6.2z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/>'},
+  sol:{n:"Sol",c:["#ffc24a","#ff8f3d"],d:'<circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}};
+const FRASES=["Disponível","Focado","Em reunião","No café","Saí rapidinho","Até amanhã"];
+IC.carta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3.8 7l8.2 6 8.2-6"/></svg>';
+IC.nota='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.8 2.8 0 1 1-1.8-2.6V5.6l10-2.1v11.4a2.8 2.8 0 1 1-1.8-2.6V7.2L9 8.6z"/></svg>';
+let EQ={lista:[],fila:[],adiadas:[],cartas:null,ok:false,carregando:false}, eqTimer=0, eqEntregando=false, eqPara=null, eqRasc={txt:"",papel:"rosa",selo:"coracao"}, eqOuvindo=null, eqFrasePend=null, eqVisto=new Set(), eqNotif=new Set();
+try{const s=JSON.parse(localStorage.getItem(EQ_KEY)||"{}");(s.visto||[]).forEach(x=>eqVisto.add(String(x)));if(s.rasc&&typeof s.rasc==="object"){eqRasc.papel=PAPEIS[s.rasc.papel]?s.rasc.papel:"rosa";eqRasc.selo=SELOS[s.rasc.selo]?s.rasc.selo:"coracao"}}catch(e){}
+function guardaEq(){try{localStorage.setItem(EQ_KEY,JSON.stringify({visto:[...eqVisto].slice(-120),rasc:{papel:eqRasc.papel,selo:eqRasc.selo}}))}catch(e){}}
+const primeiroNome=n=>String(n||"").trim().split(/\s+/)[0]||"Alguém";
+const coresOk=c=>Array.isArray(c)&&c.length===4&&c.every(x=>typeof x==="string"&&/^#[0-9a-f]{6}$/i.test(x));
+const coresDe=(k,c)=>coresOk(c)?c:(BICHOS[k]||BICHOS.guarito).cor;
+async function eqApi(corpo){
+  if(!real||!eu) return {erro:"sem_conta"};
+  let r; try{r=await fetch(EQ_URL,{method:"POST",headers:{"content-type":"application/json","x-guarito-sessao":eu.token},body:JSON.stringify(corpo)})}catch(_){return {erro:"rede"}}
+  let j={}; try{j=await r.json()}catch(_){} if(!r.ok) return {erro:j.erro||("http"+r.status),status:r.status}; return j}
+
+// Personagem de outra pessoa, parado, com as cores dela. As cores do degradê ficam dentro do próprio desenho (não usam as minhas).
+const eqMiniCache=new Map(); let eqUso=0;
+function miniDe(k,cores){
+  if(!BICHOS[k]) k="guarito"; const c=coresDe(k,cores), chave=k+"|"+c.join(",");
+  let h=eqMiniCache.get(chave);
+  if(!h){const salvo=minhasCores[k]; minhasCores[k]=c;
+    try{h=miniBlob(k,1)}finally{if(salvo===undefined)delete minhasCores[k];else minhasCores[k]=salvo}
+    const g="mb0eq", defs=[1,2,3].map(i=>`<radialGradient id="${g}g${i}"><stop offset="0" stop-color="${c[i]}"/><stop offset="${i===3?.5:.55}" stop-color="${c[i]}" stop-opacity="${i===3?.8:.75}"/><stop offset="1" stop-color="${c[i]}" stop-opacity="0"/></radialGradient>`).join("");
+    h=h.replace(/url\(#bg([123])(-[a-z]+)?\)/g,(_,i)=>`url(#${g}g${i})`).replace("<defs>","<defs>"+defs);
+    if(eqMiniCache.size>40) eqMiniCache.clear(); eqMiniCache.set(chave,h)}
+  const n=++eqUso; return h.replace(/\bmb(\d+)/g,(_,x)=>"mb"+x+"q"+n)}   // ids únicos a cada uso: o mesmo desenho pode aparecer em vários lugares
+function bolha(p,extra=""){const c=coresDe(p.av,p.cores);
+  return `<span class="eqb" style="--bc:${c[3]}"><span class="eqsv">${miniDe(p.av,p.cores)}</span>${p.online&&!extra.includes("sem-on")?'<i class="on"></i>':""}${p.ouvindo&&!extra.includes("sem-nota")?`<i class="nota">${IC.nota}</i>`:""}</span>`}
+// selo de correio: borda picotada (meias-luas ao longo da borda), miolo em degradê e o desenho em branco
+const SELO_D=(()=>{const W=40,H=48,r=1.9,n=6,m=7;let d=`M0 0`;const lado=(x0,y0,x1,y1,q)=>{let t="";for(let i=0;i<q;i++){const a=(i+.5)/q,cx=x0+(x1-x0)*a,cy=y0+(y1-y0)*a,ux=(x1-x0)/Math.hypot(x1-x0,y1-y0),uy=(y1-y0)/Math.hypot(x1-x0,y1-y0);
+  t+=`L${(cx-ux*r).toFixed(2)} ${(cy-uy*r).toFixed(2)}A${r} ${r} 0 0 0 ${(cx+ux*r).toFixed(2)} ${(cy+uy*r).toFixed(2)}`}return t+`L${x1} ${y1}`};
+  return d+lado(0,0,W,0,n)+lado(W,0,W,H,m)+lado(W,H,0,H,n)+lado(0,H,0,0,m)+"Z"})();
+function seloHTML(k,s=""){const S=SELOS[k]||SELOS.coracao,g="sg"+(++eqUso);
+  return `<span class="selo"${s?` style="--s:${s}"`:""} aria-hidden="true"><svg viewBox="-1 -1 42 50"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S.c[0]}"/><stop offset="1" stop-color="${S.c[1]}"/></linearGradient></defs><path d="${SELO_D}" fill="#fffdf8"/><rect x="4.5" y="4.5" width="31" height="39" rx="2.5" fill="url(#${g})"/><rect x="4.5" y="4.5" width="31" height="39" rx="2.5" fill="none" stroke="#fff" stroke-opacity=".35"/><svg x="9" y="13" width="22" height="22" viewBox="0 0 24 24" color="#fff">${S.d}</svg><text x="31.5" y="40.5" font-size="5" font-weight="700" fill="#fff" fill-opacity=".85" text-anchor="end" font-family="Outfit,sans-serif">G</text></svg></span>`}
+function envHTML(r){const S=SELOS[r.selo]||SELOS.coracao;
+  return `<div class="env" style="--p:${PAPEIS[r.papel]||PAPEIS.rosa};--s1:${S.c[0]}"><div class="tras"></div><div class="aba"></div><div class="folha"></div><div class="frente"></div><div class="lacre"><svg viewBox="0 0 24 24" style="color:#fff">${S.d}</svg></div></div>`}
+function quando(ts){if(!ts)return "";const d=new Date(ts),h=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),dias=Math.round((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5);
+  return dias===0?"hoje às "+h:dias===1?"ontem às "+h:d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")+" às "+h}
+function vistoTxt(p){if(p.online)return "Por aqui agora";if(!p.visto)return "Ainda não abriu esta versão";const m=Math.round((Date.now()-p.visto)/60000);
+  return m<2?"Saiu agorinha":m<60?`Visto há ${m} min`:"Visto "+quando(p.visto)}
+function ouvindoHTML(o,meu){if(!o||!o.titulo)return "";
+  const capa=o.capa&&/^https:\/\/i\.scdn\.co\/image\/[A-Za-z0-9]+$/.test(o.capa)?` style="background-image:url('${o.capa}')"`:"", link=o.link&&/^https:\/\/open\.spotify\.com\//.test(o.link)?o.link:"";
+  const tag=link?`a href="${esc(link)}" target="_blank" rel="noopener"`:"div";
+  return `<${tag} class="eqouve"><span class="capa"${capa}>${capa?"":IC.nota}</span><span class="mu"><small>${meu?"Você está ouvindo":"Ouvindo agora"}</small><b>${esc(o.titulo)}</b>${o.artista?`<span>${esc(o.artista)}</span>`:""}</span><span class="eqeq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></${link?"a":"div"}>`}
+const eqEu=()=>EQ.lista.find(x=>x.eu)||{usuario:eu&&eu.usuario,nome:eu&&eu.nome,eu:true,av:avatar,cores:minhasCores[avatar]||null,frase:"",online:true};
+const eqOutros=()=>EQ.lista.filter(x=>!x.eu);
+const eqPendentes=()=>EQ.fila.length+EQ.adiadas.length;
+
+/* faixa no topo da tela inicial: quem está por aqui */
+function renderFaixa(){const f=$("#eqFaixa"); if(!f)return; const o=eqOutros();
+  const nN=eqPendentes(), nA=o.filter(x=>x.online).length; if(nN!==(window.__eqN||0)||nA!==(window.__eqAqui||0)){window.__eqN=nN;window.__eqAqui=nA;renderDock()}
+  if(!real||!o.length){f.hidden=true;return} f.hidden=false;
+  const mostra=o.slice().sort((a,b)=>(b.online-a.online)||((b.visto||0)-(a.visto||0))).slice(0,3), aqui=o.filter(x=>x.online).length, n=eqPendentes();
+  const sig=JSON.stringify([mostra.map(p=>[p.usuario,p.av,p.cores,p.online,!!p.ouvindo]),o.length,n]); if(f.dataset.sig===sig)return; f.dataset.sig=sig;
+  f.innerHTML=mostra.map(p=>bolha(p)).join("")+(o.length>3?`<span class="eqmais">+${o.length-3}</span>`:"")+(n?`<span class="eqcarta">${IC.carta}</span>`:"");
+  f.setAttribute("aria-label",(n?`${plural(n,"cartinha nova","cartinhas novas")}. `:"")+`Equipe: ${aqui?plural(aqui,"pessoa por aqui","pessoas por aqui"):"ninguém por aqui agora"}`)}
+
+/* pulso: conta ao servidor como estou e recebe a equipe e as cartinhas novas */
+function eqAgenda(ms){clearTimeout(eqTimer); if(real&&!window.__gBolinha) eqTimer=setTimeout(eqPulso,ms)}
+async function eqPulso(){
+  if(!real||window.__gBolinha) return;
+  const vis=!document.hidden, frase=eqFrasePend;
+  const r=await eqApi({op:"pulso",ativo:vis,eu:{av:avatar,cores:coresOk(minhasCores[avatar])?minhasCores[avatar]:null,...(frase!=null?{frase}:{})}});
+  if(r&&!r.erro&&Array.isArray(r.equipe)){
+    EQ.lista=r.equipe; EQ.ok=true;
+    if(frase!=null&&eqFrasePend===frase) eqFrasePend=null;
+    const me=EQ.lista.find(x=>x.eu); if(me&&eqOuvindo&&!me.ouvindo) me.ouvindo=eqOuvindo;
+    chegaram(r.novas||[]); renderFaixa(); if(openArea==="equipe") eqRedesenha();
+  }
+  eqAgenda(document.hidden?180000:openArea==="equipe"?20000:45000)}
+function chegaram(novas){
+  const jaLidas=[];
+  for(const r of novas){
+    if(!r||!r.id) continue;
+    if(eqVisto.has(r.id)){jaLidas.push(r.id);continue}                // já abri, mas o servidor não soube: avisa de novo
+    if(EQ.fila.some(x=>x.id===r.id)||EQ.adiadas.some(x=>x.id===r.id)) continue;
+    EQ.fila.push(r);
+    if(document.hidden&&!eqNotif.has(r.id)){eqNotif.add(r.id);notificar(`Cartinha de ${primeiroNome(r.deNome)}`,r.txt.length>110?r.txt.slice(0,107)+"…":r.txt,"recado")}
+  }
+  if(jaLidas.length) eqApi({op:"lido",ids:jaLidas});
+  if(!document.hidden) setTimeout(tentarEntregar,400)}
+// A cartinha só entra em cena com a tela livre (sem folha aberta, sem conversa nem escuta); senão espera e a faixa mostra o envelope.
+function tentarEntregar(){
+  renderFaixa(); if(eqEntregando||!EQ.fila.length||document.hidden) return;
+  if((openArea&&openArea!=="equipe")||listening||busy||app.classList.contains("menu-open")||app.classList.contains("dobrando")) return;
+  const ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.value) return;
+  entregar(EQ.fila.shift())}
+
+/* ---------- a cartinha chegando: o personagem de quem mandou entra pulando e entrega ---------- */
+const eqCalmo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function anima(el,k,o){try{return el.animate(k,{fill:"forwards",...o}).finished.catch(()=>{})}catch(e){return Promise.resolve()}}
+async function entregar(r,direto){
+  eqEntregando=true; hush(); renderFaixa();
+  const W=app.clientWidth,H=app.clientHeight, qt=Math.round(Math.min(176,Math.max(124,Math.min(W,H)*.36))), ew=Math.round(Math.min(330,W*.74)), nome=primeiroNome(r.deNome);
+  const cc=document.createElement("div"); cc.className="cc"; cc.setAttribute("role","dialog"); cc.setAttribute("aria-modal","true"); cc.setAttribute("aria-label",`Cartinha de ${nome}`);
+  cc.style.cssText=`--qt:${qt}px;--ew:${ew}px;--qy:${Math.round(H*.74)}px;--ey:${Math.round(H*.4)}px`;
+  cc.innerHTML=`<div class="cc-fundo"></div>
+    <div class="cc-quem"><div class="cc-sombra"></div><div class="cc-pula"><div class="cc-corpo">${miniDe(r.av,r.cores)}</div><div class="cc-mao" style="width:${Math.round(qt*.5)}px">${envHTML(r)}</div></div></div>
+    <div class="cc-fala">${esc(nome)} trouxe uma cartinha!</div>
+    <div class="cc-env" role="button" tabindex="0" aria-label="Abrir a cartinha de ${esc(nome)}">${envHTML(r)}</div>
+    <div class="cc-dica">Toque para abrir</div>
+    <button class="cc-x" aria-label="Ver depois">${IC.x}</button>`;
+  app.appendChild(cc);
+  const quem=cc.querySelector(".cc-quem"), pula=cc.querySelector(".cc-pula"), corpo=cc.querySelector(".cc-corpo"), mao=cc.querySelector(".cc-mao"), sombra=cc.querySelector(".cc-sombra"),
+    fala=cc.querySelector(".cc-fala"), envBox=cc.querySelector(".cc-env"), env=envBox.querySelector(".env"), dica=cc.querySelector(".cc-dica");
+  let fechado=false;
+  const fechar=async(depois)=>{ if(fechado)return; fechado=true;
+    const carta=cc.querySelector(".cc-carta");
+    if(carta) anima(carta,[{opacity:1,transform:"translate(-50%,-50%)"},{opacity:0,transform:"translate(-50%,-46%) scale(.92)"}],{duration:320,easing:"ease-in"});
+    anima(envBox,[{opacity:getComputedStyle(envBox).opacity},{opacity:0}],{duration:250});
+    fala.classList.remove("vis");
+    if(!direto&&!eqCalmo()){ // tchauzinho e sai pulando para a direita
+      await anima(corpo,[{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(8deg)"},{transform:"rotate(-6deg)"},{transform:"rotate(0)"}],{duration:620,easing:"ease-in-out"});
+      const fora=W/2+qt; anima(quem,[{transform:"translateX(0)"},{transform:`translateX(${fora}px)`}],{duration:900,easing:"cubic-bezier(.5,0,.7,.4)"});
+      anima(pula,[0,1,2].flatMap(i=>[{transform:"translateY(0)",offset:i/3},{transform:`translateY(${-qt*.28}px)`,offset:i/3+1/6}]).concat([{transform:"translateY(0)",offset:1}]),{duration:900,easing:"ease-in-out"});
+      await espera(560)}
+    cc.classList.remove("vis"); await espera(450); cc.remove(); eqEntregando=false;
+    if(depois) depois(); else {setState("cheer",1100); say(`Que fofo! Cartinha ${r.de===eu.usuario?"enviada":"de "+esc(nome)}.`,4500)}
+    setTimeout(tentarEntregar,900)};
+  cc.querySelector(".cc-x").addEventListener("click",()=>{ if(!cc.classList.contains("lida")){EQ.adiadas.push(r)} fechar(()=>{renderFaixa();say(`Guardei a cartinha de ${esc(nome)}. Toque no envelope lá em cima quando quiser abrir.`,6000)})});
+  requestAnimationFrame(()=>cc.classList.add("vis"));
+  const abrir=async()=>{
+    if(cc.classList.contains("abrindo"))return; cc.classList.add("abrindo","lida"); dica.classList.remove("vis");
+    eqVisto.add(r.id); guardaEq(); if(r.para===eu.usuario&&!r.lido){r.lido=Date.now();eqApi({op:"lido",ids:[r.id]})}
+    EQ.adiadas=EQ.adiadas.filter(x=>x.id!==r.id); renderFaixa(); if(EQ.cartas&&!EQ.cartas.some(x=>x.id===r.id))EQ.cartas.unshift(r);
+    if(!eqCalmo()){
+      env.classList.add("aberto"); await espera(720);
+      const folha=env.querySelector(".folha"); await anima(folha,[{transform:"translateY(0)"},{transform:"translateY(-58%)"}],{duration:520,easing:"cubic-bezier(.3,1.3,.5,1)"})}
+    mostrarCarta()};
+  const mostrarCarta=()=>{
+    const pap=PAPEIS[r.papel]||PAPEIS.rosa, de=r.de===eu.usuario, alvo=de?(EQ.lista.find(x=>x.usuario===r.para)||{nome:r.para}).nome:r.deNome;
+    const c=document.createElement("div"); c.className="cc-carta"; c.style.setProperty("--p",pap);
+    c.innerHTML=`<div class="pap">${seloHTML(r.selo)}<div class="de">${bolha({av:r.av,cores:r.cores},"sem-on sem-nota")}<div><b>${de?"Para "+esc(primeiroNome(alvo)):"De "+esc(r.deNome)}</b><small>${quando(r.em)}${de?` · ${r.lido?"lida":"ainda não aberta"}`:""}</small></div></div><div class="txt"></div></div>
+      <div class="acoes">${de?"":`<button class="pri" data-ccr>Responder</button>`}<button data-ccf>${de?"Fechar":"Guardar"}</button></div>`;
+    c.querySelector(".txt").textContent=r.txt; cc.appendChild(c);
+    const fb=env.querySelector(".folha").getBoundingClientRect(), cb=c.getBoundingClientRect();
+    if(!eqCalmo()&&fb.width){
+      const dx=(fb.left+fb.width/2)-(cb.left+cb.width/2), dy=(fb.top+fb.height/2)-(cb.top+cb.height/2), s=fb.width/cb.width;
+      anima(c,[{opacity:.2,transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s})`},{opacity:1,offset:.25},{opacity:1,transform:"translate(-50%,-50%) scale(1)"}],{duration:620,easing:"cubic-bezier(.2,1.25,.4,1)"});
+      anima(envBox,[{opacity:1,transform:"translate(-50%,-50%)"},{opacity:0,transform:"translate(-50%,-20%) scale(.9)"}],{duration:420,easing:"ease-in"});
+      confete(c,r); if(!direto) anima(pula,[{transform:"translateY(0)"},{transform:`translateY(${-qt*.3}px)`},{transform:"translateY(0)"}],{duration:520,easing:"ease-in-out"})}
+    else {c.style.opacity=1;envBox.style.opacity=0}
+    c.querySelector("[data-ccf]").addEventListener("click",()=>fechar());
+    const rb=c.querySelector("[data-ccr]"); if(rb) rb.addEventListener("click",()=>fechar(()=>{eqPara=r.de;eqRasc.txt="";openSheet("equipe");setTimeout(()=>{const t=$("#eqTxt");if(t)t.focus()},500)}));
+    fala.classList.remove("vis")};
+  envBox.addEventListener("click",abrir); envBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abrir()}});
+  if(direto){quem.remove();fala.remove();envBox.style.opacity=1;envBox.style.transform="translate(-50%,-50%)";env.classList.add("aberto");cc.classList.add("abrindo","lida");setTimeout(mostrarCarta,60);return}
+  if(eqCalmo()){mao.remove();quem.style.opacity=1;envBox.style.opacity=1;fala.classList.add("vis");dica.classList.add("vis");return}
+  // 1) entra pulando pela esquerda, com o envelope nas mãos
+  const ini=-(W/2+qt); quem.style.transform=`translateX(${ini}px)`;
+  const hops=3, dur=1500;
+  anima(quem,[{transform:`translateX(${ini}px)`},{transform:"translateX(0)"}],{duration:dur,easing:"cubic-bezier(.25,.7,.35,1)"});
+  const ky=[], kc=[]; for(let i=0;i<hops;i++){const a=i/hops,m=a+.5/hops,h=qt*(.34-i*.08);
+    ky.push({transform:"translateY(0)",offset:a,easing:"cubic-bezier(.2,.6,.4,1)"},{transform:`translateY(${-h}px)`,offset:m,easing:"cubic-bezier(.6,0,.8,.4)"});
+    kc.push({transform:"scale(1.1,.88)",offset:a},{transform:"scale(.94,1.07)",offset:a+.18/hops},{transform:"scale(1,1)",offset:m})}
+  ky.push({transform:"translateY(0)",offset:1}); kc.push({transform:"scale(1.14,.86)",offset:.96},{transform:"scale(1,1)",offset:1});
+  anima(sombra,[0,1,2].flatMap(i=>[{transform:"scale(1)",opacity:1,offset:i/3},{transform:"scale(.7)",opacity:.5,offset:i/3+1/6}]).concat([{transform:"scale(1)",opacity:1,offset:1}]),{duration:dur});
+  anima(pula,ky,{duration:dur}); await anima(corpo,kc,{duration:dur}); if(fechado)return;
+  // 2) para, olha e anuncia
+  anima(corpo,[{transform:"scale(1.1,.9)"},{transform:"scale(.96,1.05)"},{transform:"scale(1)"}],{duration:420,easing:"ease-out"});
+  fala.classList.add("vis"); await espera(650); if(fechado)return;
+  // 3) o envelope sai das mãos e vem para o meio da tela
+  const mb=mao.getBoundingClientRect(); envBox.style.opacity=1; const eb=envBox.getBoundingClientRect(); mao.style.visibility="hidden";
+  const dx=(mb.left+mb.width/2)-(eb.left+eb.width/2), dy=(mb.top+mb.height/2)-(eb.top+eb.height/2), s=mb.width/eb.width;
+  anima(corpo,[{transform:"translateY(0)"},{transform:`translateY(${-qt*.08}px) scale(.96,1.05)`},{transform:"translateY(0)"}],{duration:460,easing:"ease-out"});
+  await anima(envBox,[{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s}) rotate(-6deg)`},{transform:`translate(calc(-50% + ${dx*.4}px),calc(-50% + ${dy*.55-40}px)) scale(${(s+1)/2}) rotate(4deg)`,offset:.55},{transform:"translate(-50%,-50%) scale(1) rotate(0)"}],{duration:760,easing:"cubic-bezier(.3,.9,.4,1)"});
+  if(fechado)return;
+  anima(envBox,[{transform:"translate(-50%,-50%) rotate(0)"},{transform:"translate(-50%,-50%) rotate(-2.5deg)"},{transform:"translate(-50%,-50%) rotate(2deg)"},{transform:"translate(-50%,-50%) rotate(0)"}],{duration:700,delay:200,easing:"ease-in-out"});
+  dica.classList.add("vis")}
+function confete(perto,r){const b=perto.getBoundingClientRect(),a=app.getBoundingClientRect(),cs=coresDe(r.av,r.cores).concat((SELOS[r.selo]||SELOS.coracao).c);
+  for(let i=0;i<18;i++){const p=document.createElement("i");p.className="cc-confete";p.style.background=cs[i%cs.length];p.style.left=(b.left-a.left+b.width/2)+"px";p.style.top=(b.top-a.top+18)+"px";if(i%3===0)p.style.borderRadius="50%";
+    perto.parentNode.appendChild(p); const ang=-Math.PI/2+(Math.random()-.5)*2.4, v=90+Math.random()*120;
+    anima(p,[{transform:"translate(-50%,-50%) scale(.4) rotate(0)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(ang)*v}px),calc(-50% + ${Math.sin(ang)*v}px)) scale(1) rotate(${Math.random()*360}deg)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${Math.cos(ang)*v*1.3}px),calc(-50% + ${Math.sin(ang)*v+110}px)) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:"cubic-bezier(.2,.7,.4,1)"}).then(()=>p.remove())}}
+
+/* ---------- folha Equipe ---------- */
+function renderEquipe(box){
+  if(eqPara) return renderEscrever(box);
+  const me=eqEu(), o=eqOutros(), aqui=o.filter(x=>x.online).length, frase=eqFrasePend!=null?eqFrasePend:(me.frase||"");
+  const sub=!EQ.ok?"Procurando a turma…":o.length?`${plural(o.length+1,"pessoa")} · ${aqui?plural(aqui,"por aqui agora","por aqui agora"):"ninguém mais por aqui agora"}`:"Só você por enquanto";
+  const meuOuvindo=eqOuvindo||me.ouvindo;
+  const cartas=EQ.cartas||[];
+  box.innerHTML=head("equipe","Equipe",sub)+
+  `<div class="eqeu cardy"><div class="lin">${bolha({...me,av:avatar,cores:minhasCores[avatar]||null,online:true,ouvindo:null})}<div><b class="nm">${esc(eu.nome||NOME)}</b><small>É assim que a equipe te vê</small></div></div>
+    <div class="eqfr"><input id="eqFrase" maxlength="60" placeholder="Como você está agora?" value="${esc(frase)}" enterkeyhint="done" aria-label="Sua frase para a equipe"><button data-eqlimpa aria-label="Apagar a frase"${frase?"":" hidden"}>${IC.x}</button></div>
+    <div class="eqchips" role="group" aria-label="Frases rápidas">${FRASES.map(f=>`<button data-eqfr="${esc(f)}" aria-pressed="${f===frase}">${esc(f)}</button>`).join("")}</div>
+    ${ouvindoHTML(meuOuvindo,true)}</div>
+  <span class="label">Colegas</span>
+  <div class="eqlista">${o.length?o.map((p,i)=>`<div class="eqcard cardy${p.online?" online":""}" style="--i:${i}"><div class="lin">${bolha(p,"sem-nota")}<div class="qm"><b>${esc(p.nome)}</b><span class="eqst"><i></i>${vistoTxt(p)}</span>${p.frase?`<div class="fr">“${esc(p.frase)}”</div>`:""}</div>
+      <button class="eqmandar" data-eqpara="${esc(p.usuario)}" aria-label="Mandar uma cartinha para ${esc(p.nome)}">${IC.carta}<span>Cartinha</span></button></div>${ouvindoHTML(p.ouvindo)}</div>`).join("")
+    :`<div class="eqvazio cardy">${EQ.ok?"Quando os colegas entrarem no Guarito, eles aparecem aqui com o personagem de cada um.":"Carregando a equipe…"}</div>`}</div>
+  ${cartas.length?`<span class="label">Cartinhas</span><div class="eqcartas">${cartas.slice(0,15).map(c=>{const de=c.de!==eu.usuario, com=de?c.deNome:(EQ.lista.find(x=>x.usuario===c.para)||{nome:c.para}).nome;
+      return `<button class="eqcl" data-eqver="${esc(c.id)}" style="--p:${PAPEIS[c.papel]||PAPEIS.rosa}"><span class="mini-env"></span><span class="tx"><b>${de?"De ":"Para "}${esc(primeiroNome(com))}</b><span>${esc(c.txt.replace(/\s+/g," "))}</span></span><span class="vis${!de&&c.lido?" ok":""}">${de?quando(c.em).replace(" às "," "):c.lido?"Lida":"Entregue"}</span></button>`}).join("")}</div>`:""}`;
+  if(!EQ.cartas&&!EQ.carregando) eqCartas()}
+function eqRedesenha(){const ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&$("#sheetIn").contains(ae))return; renderSheet()}
+async function eqCartas(){EQ.carregando=true; const r=await eqApi({op:"cartas"}); EQ.carregando=false; if(r&&Array.isArray(r.cartas)){EQ.cartas=r.cartas; if(openArea==="equipe"&&!eqPara) eqRedesenha()}}
+function mudaFrase(t){t=String(t||"").replace(/\s+/g," ").trim().slice(0,60); const me=eqEu(); if(t===(eqFrasePend!=null?eqFrasePend:me.frase||""))return;
+  eqFrasePend=t; const m=EQ.lista.find(x=>x.eu); if(m)m.frase=t; eqAgenda(300); if(t)say(`Pronto! A equipe vê: “${esc(t)}”.`,4000)}
+
+function renderEscrever(box){
+  const p=EQ.lista.find(x=>x.usuario===eqPara)||{usuario:eqPara,nome:eqPara,av:"guarito"};
+  box.innerHTML=`<div class="eqesc"><div class="eqvolta"><button class="hbtn" data-eqvolta aria-label="Voltar para a equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Cartinha para ${esc(primeiroNome(p.nome))}</b></div>
+    <div class="eqpapel" id="eqPapel" style="--p:${PAPEIS[eqRasc.papel]}">${seloHTML(eqRasc.selo)}<div class="para">${bolha(p,"sem-on sem-nota")}<span>Para <b>${esc(p.nome)}</b></span></div>
+      <textarea id="eqTxt" maxlength="500" placeholder="Escreva um recadinho…" aria-label="Texto da cartinha">${esc(eqRasc.txt)}</textarea><span class="cont" id="eqCont">${eqRasc.txt.length}/500</span></div>
+    <div class="eqenvia"><small>Chega com o seu personagem entregando.</small><button class="btn primary" data-eqenvia>Enviar cartinha</button></div>
+    <div class="eqopc"><span class="label">Papel</span><div class="fila" role="group" aria-label="Cor do papel">${Object.keys(PAPEIS).map(k=>`<button class="eqpap" data-eqpap="${k}" style="--p:${PAPEIS[k]}" aria-pressed="${k===eqRasc.papel}" aria-label="Papel ${PAPEL_NOME[k]}"></button>`).join("")}</div></div>
+    <div class="eqopc"><span class="label">Selo</span><div class="fila" role="group" aria-label="Selo">${Object.keys(SELOS).map(k=>`<button class="eqsel" data-eqsel="${k}" aria-pressed="${k===eqRasc.selo}" aria-label="Selo ${SELOS[k].n}">${seloHTML(k)}</button>`).join("")}</div></div>
+</div>`}
+async function enviarCarta(){
+  const t=$("#eqTxt"), txt=(t?t.value:eqRasc.txt).trim(), p=EQ.lista.find(x=>x.usuario===eqPara);
+  if(!txt){say("Escreva alguma coisinha antes de enviar.",3500);if(t)t.focus();return}
+  if(!p){say("Não achei essa pessoa na equipe.",3500);return}
+  const b=$("[data-eqenvia]"); if(b){b.disabled=true;b.textContent="Enviando…"}
+  const r=await eqApi({op:"enviar",para:p.usuario,txt,papel:eqRasc.papel,selo:eqRasc.selo,av:avatar,cores:coresOk(minhasCores[avatar])?minhasCores[avatar]:null});
+  if(!r||r.erro||!r.recado){if(b){b.disabled=false;b.textContent="Enviar cartinha"}
+    say(r&&r.erro==="rede"?"Estou sem internet agora. A cartinha ficou aqui, tente de novo daqui a pouco.":r&&r.erro==="limite"?"Muitas cartinhas seguidas. Espere um pouquinho.":"Não consegui enviar agora. Tente de novo.",6000);return}
+  // a folha vira envelope e sai voando
+  const papel=$("#eqPapel"), pb=papel&&papel.getBoundingClientRect(), ab=app.getBoundingClientRect();
+  if(papel&&!eqCalmo()){
+    const v=document.createElement("div"); v.className="eqvoa"; const w=Math.min(220,pb.width*.6);
+    v.style.cssText=`left:${pb.left-ab.left+pb.width/2-w/2}px;top:${pb.top-ab.top+pb.height/2-w/3}px;width:${w}px`; v.innerHTML=envHTML(r.recado); app.appendChild(v);
+    anima(papel,[{transform:"none",opacity:1},{transform:"scale(.55,.2)",opacity:0}],{duration:380,easing:"cubic-bezier(.5,0,.75,0)"});
+    await anima(v,[{transform:"scale(.4)",opacity:0},{transform:"scale(1.06)",opacity:1,offset:.6},{transform:"scale(1)",opacity:1}],{duration:420,delay:200,easing:"ease-out"});
+    await espera(180);
+    const fx=ab.width-(pb.left-ab.left+pb.width/2)+80, fy=-(pb.top-ab.top+pb.height/2)-120;
+    await anima(v,[{transform:"translate(0,0) rotate(0) scale(1)"},{transform:`translate(${fx*.35}px,${-30}px) rotate(-8deg) scale(.9)`,offset:.35},{transform:`translate(${fx}px,${fy}px) rotate(18deg) scale(.45)`,opacity:.9}],{duration:900,easing:"cubic-bezier(.5,0,.6,1)"});
+    v.remove()}
+  eqRasc.txt=""; guardaEq(); if(EQ.cartas)EQ.cartas.unshift(r.recado);
+  const nome=primeiroNome(p.nome); eqPara=null; renderSheet(); setState("cheer",1300); say(`Cartinha a caminho de ${esc(nome)}!`,4500)}
+
+document.addEventListener("input",e=>{
+  if(e.target.id==="eqTxt"){eqRasc.txt=e.target.value;const c=$("#eqCont");if(c)c.textContent=e.target.value.length+"/500"}
+  if(e.target.id==="eqFrase"){const x=$("[data-eqlimpa]");if(x)x.hidden=!e.target.value}});
+document.addEventListener("change",e=>{if(e.target.id==="eqFrase")mudaFrase(e.target.value)});
+document.addEventListener("keydown",e=>{if(e.target.id==="eqFrase"&&e.key==="Enter"){e.preventDefault();e.target.blur()}});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-eqpara],[data-eqvolta],[data-eqpap],[data-eqsel],[data-eqenvia],[data-eqfr],[data-eqlimpa],[data-eqver]"); if(!t)return;
+  if(t.dataset.eqpara){eqPara=t.dataset.eqpara;eqRasc.txt="";renderSheet();$("#sheetIn").scrollTop=0;setTimeout(()=>{const x=$("#eqTxt");if(x)x.focus({preventScroll:true})},350);return}
+  if(t.hasAttribute("data-eqvolta")){eqPara=null;renderSheet();return}
+  if(t.dataset.eqpap){eqRasc.papel=t.dataset.eqpap;guardaEq();$("#eqPapel").style.setProperty("--p",PAPEIS[eqRasc.papel]);document.querySelectorAll("[data-eqpap]").forEach(b=>b.setAttribute("aria-pressed",String(b===t)));return}
+  if(t.dataset.eqsel){eqRasc.selo=t.dataset.eqsel;guardaEq();const s=$("#eqPapel .selo");if(s){s.outerHTML=seloHTML(eqRasc.selo);const n=$("#eqPapel .selo");anima(n,[{transform:"rotate(6deg) scale(1.5)",opacity:0},{transform:"rotate(6deg) scale(1)",opacity:1}],{duration:380,easing:"cubic-bezier(.3,1.5,.5,1)"})}
+    document.querySelectorAll("[data-eqsel]").forEach(b=>b.setAttribute("aria-pressed",String(b===t)));return}
+  if(t.hasAttribute("data-eqenvia")){enviarCarta();return}
+  if(t.dataset.eqfr!=null){const f=$("#eqFrase"),v=t.getAttribute("aria-pressed")==="true"?"":t.dataset.eqfr;if(f)f.value=v;mudaFrase(v);renderSheet();return}
+  if(t.hasAttribute("data-eqlimpa")){mudaFrase("");renderSheet();return}
+  if(t.dataset.eqver){const c=(EQ.cartas||[]).find(x=>x.id===t.dataset.eqver);if(c&&!eqEntregando)entregar(c,true)}});
+// tocar na faixa com cartinha esperando entrega a cartinha; sem cartinha, abre a Equipe
+document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("#eqFaixa"); if(!f||!eqPendentes()||eqEntregando)return;
+  e.preventDefault(); e.stopImmediatePropagation(); if(EQ.adiadas.length){EQ.fila.unshift(...EQ.adiadas);EQ.adiadas=[]} if(openArea)closeSheet(); toggleMenu(false); setTimeout(()=>entregar(EQ.fila.shift()),openArea?500:60)},true);
+// a outra frente (Spotify) avisa na hora o que está tocando aqui
+addEventListener("guarito-ouvindo",e=>{const d=e.detail; eqOuvindo=d&&d.tocando&&d.titulo?{titulo:String(d.titulo).slice(0,120),artista:String(d.artista||"").slice(0,120),capa:String(d.capa||""),link:String(d.link||"")}:null;
+  const me=EQ.lista.find(x=>x.eu); if(me)me.ouvindo=eqOuvindo; if(openArea==="equipe")eqRedesenha()});
+document.addEventListener("visibilitychange",()=>{eqAgenda(document.hidden?400:600)});
+{const pm=prefsMexeu; prefsMexeu=function(){pm.apply(this,arguments); eqAgenda(2500)}}       // trocou de personagem: a equipe vê logo
+{const cs=closeSheet; closeSheet=function(){const r=cs.apply(this,arguments); if(eqPara&&openArea!=="equipe")eqPara=null; setTimeout(tentarEntregar,800); return r}}
+if(real){eqAgenda(2200)}
+
+// O Guarito sabe quem é a equipe e pode deixar uma cartinha pronta (quem envia é a pessoa, tocando em Enviar).
+function acharColega(q){const n=semAcento(q); if(!n)return null; const o=eqOutros();
+  return o.find(x=>x.usuario===n)||o.find(x=>semAcento(x.nome)===n)||o.find(x=>semAcento(primeiroNome(x.nome))===n)||o.find(x=>semAcento(x.nome).includes(n))||null}
+TOOLS.push({name:"preparar_cartinha",description:"Prepara uma cartinha (recadinho rápido) para um colega da equipe e abre na tela para a pessoa conferir e tocar em Enviar. Não envia sozinha.",
+  inputSchema:{type:"object",properties:{para:{type:"string",description:"Nome ou usuário do colega"},texto:{type:"string",description:"Texto da cartinha, em nome da pessoa"}},required:["para","texto"]},
+  execute:({para,texto})=>{const c=acharColega(para); if(!c)throw new Error("Não achei esse colega. Equipe: "+(eqOutros().map(x=>x.nome).join(", ")||"ninguém ainda"));
+    eqPara=c.usuario; eqRasc.txt=String(texto||"").trim().slice(0,500); setTimeout(()=>openSheet("equipe"),900); return {ok:true,para:c.nome,falta:"a pessoa conferir e tocar em Enviar"}}});
+{const ct=contextText; contextText=function(){const o=eqOutros();
+  return ct.apply(this,arguments)+`\nEQUIPE, colegas de ${NOME} no Guarito (nome | por aqui agora? | frase | ouvindo):\n`+(o.map(p=>`${p.nome} | ${p.online?"sim":vistoTxt(p).toLowerCase()} | ${p.frase||"-"} | ${p.ouvindo?p.ouvindo.titulo+(p.ouvindo.artista?" — "+p.ouvindo.artista:""):"-"}`).join("\n")||"ninguém ainda")+
+  `\nPara mandar um recadinho ou cartinha a um colega, use preparar_cartinha: a cartinha abre pronta e ${NOME} toca em Enviar. Nunca diga que enviou.`}}
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>

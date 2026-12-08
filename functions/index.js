@@ -430,3 +430,6 @@ exports.retornogmail = onRequest(
     }
   }
 );
+
+/* ---------- Equipe: presença, "ouvindo agora" e recadinhos entre colegas (functions/equipe.js) ---------- */
+exports.equipe = require("./equipe").funcao({ onRequest, ORIGENS, db, quemE, semBanco });
