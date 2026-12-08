@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-34"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-35"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -918,7 +918,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 
 /* dobráveis: transição ao abrir e fechar o Z Fold e o Z Flip */
 .dobra{position:absolute;inset:0;z-index:4000;pointer-events:none;perspective:1500px;overflow:hidden;contain:strict}
-.dobra *,.dobra *::after{animation-delay:var(--dl,.14s);animation-fill-mode:both!important}
+.dobra *:not(.gt),.dobra *::after{animation-delay:var(--dl,.14s)!important;animation-fill-mode:both!important}
 .dobra i{position:absolute;display:block}
 .dobra .face{background:var(--sky);-webkit-backface-visibility:visible;backface-visibility:visible;will-change:transform,opacity;transform:translateZ(0)}
 .dobra .face::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sd,90deg),rgba(20,16,50,.2),rgba(20,16,50,0) 70%);opacity:0;animation:dbSombra var(--dd,1s) ease-in-out forwards}
@@ -952,6 +952,28 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 @media (prefers-reduced-motion:reduce){.dobra{display:none}.app.dobrando-flip #scene{animation:none!important}}
 .vvivo{position:absolute;z-index:3;pointer-events:none;opacity:var(--vo,0);transition:opacity .25s;left:0;right:0;top:calc(50% - 30px);height:60px;background:linear-gradient(180deg,transparent,rgba(30,20,70,.07) 40%,rgba(255,255,255,.55) 50%,rgba(30,20,70,.09) 60%,transparent)}
 .vvivo.v{left:calc(50% - 30px);right:auto;top:0;bottom:0;width:60px;height:auto;background:linear-gradient(90deg,transparent,rgba(30,20,70,.07) 40%,rgba(255,255,255,.55) 50%,rgba(30,20,70,.09) 60%,transparent)}
+/* estilos extras da dobra: cortina, luz no vinco, gotas */
+.dobra .ct{background:repeating-linear-gradient(var(--pd,90deg),rgba(255,255,255,.16) 0 16px,rgba(40,20,60,.07) 16px 40px),var(--sky);will-change:transform,opacity;box-shadow:0 0 40px rgba(30,15,60,.25)}
+.dobra.ax-v .ct{top:0;bottom:0;width:51%}.dobra.ax-v .ct.a{left:0;--fim:translateX(-104%)}.dobra.ax-v .ct.b{right:0;--fim:translateX(104%)}
+.dobra.ax-h .ct{left:0;right:0;height:51%;--pd:0deg}.dobra.ax-h .ct.a{top:0;--fim:translateY(-104%)}.dobra.ax-h .ct.b{bottom:0;--fim:translateY(104%)}
+.dobra.st-cortina.abre .ct{animation:ctAbre var(--dd) cubic-bezier(.65,0,.25,1)}
+.dobra.st-cortina.fecha .ct{animation:ctFecha var(--dd) cubic-bezier(.5,0,.3,1)}
+@keyframes ctAbre{0%,12%{transform:none}100%{transform:var(--fim)}}
+@keyframes ctFecha{0%{transform:var(--fim)}55%{transform:none;opacity:1}72%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.dobra .lz{will-change:transform,opacity;background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,250,235,.85) 35%,rgba(255,240,220,0))}
+.dobra.ax-v .lz{top:-10%;bottom:-10%;left:calc(50% - 60px);width:120px}.dobra.ax-h .lz{left:-10%;right:-10%;top:calc(50% - 60px);height:120px}
+.dobra.st-luz.abre .lz{animation:lzAbre var(--dd) cubic-bezier(.3,0,.2,1)}.dobra.st-luz.fecha .lz{animation:lzFecha var(--dd) cubic-bezier(.4,0,.2,1)}
+.dobra.ax-v{--esc:scaleX}.dobra.ax-h{--esc:scaleY}
+@keyframes lzAbre{0%{transform:var(--esc)(.15);opacity:1}45%{opacity:1}100%{transform:var(--esc)(14);opacity:0}}
+@keyframes lzFecha{0%{transform:var(--esc)(10);opacity:0}45%{transform:var(--esc)(.6);opacity:1}100%{transform:var(--esc)(.1);opacity:0}}
+.dobra .veu2{inset:0;background:var(--sky);will-change:opacity}
+.dobra.st-luz .veu2{animation:dbVeu2 var(--dd) linear}.dobra.st-gotas .veu2{animation:dbVeu2 calc(var(--dd)*.9) linear}
+@keyframes dbVeu2{0%,30%{opacity:1}75%,100%{opacity:0}}
+.app.luzando>.cena,.app.luzando>.sky{animation:lzCena calc(var(--dd,1s)*1.1) cubic-bezier(.2,.8,.3,1)}
+@keyframes lzCena{0%{transform:scale(1.08)}100%{transform:none}}
+.dobra .gt{animation-fill-mode:both;width:var(--s);height:var(--s);left:var(--x);top:var(--y);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),var(--c) 45%,var(--c2));will-change:transform,opacity;animation:gtPop var(--dd) cubic-bezier(.25,1.3,.4,1) calc(var(--d,0s) + .14s) both}
+@keyframes gtPop{0%{transform:scale(0);opacity:1}45%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.app.luzando>*{animation:none!important}}
 /* tela externa do Flip */
 .flipview{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding:18px var(--gr) 24px var(--gl);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);animation:fade .35s}
 @keyframes fade{from{opacity:0}}
@@ -3123,7 +3145,7 @@ const bEl={body:E$("bBody"),t:[E$("bT1"),E$("bT2"),E$("bT3")],aL:E$("bAL"),aR:E$
    Flip: aberto = tela comprida (21:9); fechado = capinha quase quadrada e pequena (precisa do Good Lock para o app rodar nela).
    A forma da tela vem de screen (não muda com o teclado aberto). O modelo vem do navegador quando ele conta (SM-F9.. Fold, SM-F7.. Flip). */
 const DOBRA={fx:null,ant:null,quando:0,mod:"",tipo:"",on:true,ocupado:false};
-try{DOBRA.on=localStorage.getItem("guarito-dobra")!=="0";DOBRA.tipo=localStorage.getItem("guarito-dobra-tipo")||""}catch(e){}
+DOBRA.est="livro";try{DOBRA.est=localStorage.getItem("guarito-dobra-estilo")||"livro";DOBRA.on=localStorage.getItem("guarito-dobra")!=="0";DOBRA.tipo=localStorage.getItem("guarito-dobra-tipo")||""}catch(e){}
 function dobraModelo(m){m=String(m||"");if(/SM-F9\d\d|Fold/i.test(m))return"fold";if(/SM-F7\d\d|Flip/i.test(m))return"flip";return""}
 (function(){try{if(window.GuaritoNative&&GuaritoNative.modelo){const mm=String(GuaritoNative.modelo()).replace(/^samsung\s+/i,"");DOBRA.mod=mm;const t=dobraModelo(mm);if(t)DOBRA.tipo=t}}catch(e){}
   const ua=navigator.userAgent||"",m=ua.match(/;\s*(SM-F\d{3}[A-Z0-9]*)/i);if(m&&!DOBRA.mod){DOBRA.mod=m[1].toUpperCase();if(dobraModelo(DOBRA.mod))DOBRA.tipo=dobraModelo(DOBRA.mod)}
@@ -3147,8 +3169,16 @@ function dobraAnima(ev,teste){
   const box=$("#dobra"); if(!box)return;
   const dd=ev==="fold-abre"?1.15:ev==="fold-fecha"?.85:ev==="flip-abre"?1:.9;
   clearTimeout(DOBRA.tm); box.className="dobra "+ev; box.style.setProperty("--dd",dd+"s"); app.style.setProperty("--dd",dd+"s");
-  app.classList.remove("dobrando-fold","dobrando-flip");
-  if(ev==="fold-abre"||ev==="flip-abre") box.innerHTML='<i class="veu"></i><i class="face"></i><i class="vinco"></i>';
+  app.classList.remove("dobrando-fold","dobrando-flip","luzando");
+  const est=DOBRA.est, abre=ev.endsWith("abre"), ax=ev.startsWith("fold")?"v":"h";
+  if(est!=="livro"){box.className=`dobra st-${est} ${abre?"abre":"fecha"} ax-${ax}`;
+    if(est==="cortina")box.innerHTML='<i class="ct a"></i><i class="ct b"></i>';
+    else if(est==="luz"){box.innerHTML=(abre?'<i class="veu2"></i>':'')+'<i class="lz"></i>';void app.offsetWidth;app.classList.add("luzando")}
+    else{const c=corDe(avatar),W=app.clientWidth,H=app.clientHeight,D=Math.hypot(W,H);let h="";
+      for(let i=0;i<6;i++){const t=(i+.5)/6,x=ax==="v"?W/2+(i%2?1:-1)*W*.04:W*t,y=ax==="v"?H*t:H/2+(i%2?1:-1)*H*.04;
+        h+=`<i class="gt" style="--x:${x}px;--y:${y}px;--s:${Math.round(D*(.55+.25*((i*7)%3)/2))}px;--c:${c[1+i%3]};--c2:${c[(i+1)%3+1]};--d:${(Math.abs(t-.5)*.18).toFixed(2)}s"></i>`}
+      box.innerHTML='<i class="veu2"></i>'+h}}
+  else if(ev==="fold-abre"||ev==="flip-abre") box.innerHTML='<i class="veu"></i><i class="face"></i><i class="vinco"></i>';
   else if(ev==="fold-fecha")box.innerHTML='<i class="face e"></i><i class="face d"></i><i class="vinco"></i>';
   else{const r=mascot.getBoundingClientRect(),a=app.getBoundingClientRect(),z=Z||1;
     box.style.setProperty("--ix",((r.left+r.width/2-a.left)/z)+"px");box.style.setProperty("--iy",((r.top+r.height*.62-a.top)/z)+"px");box.style.setProperty("--ir",Math.ceil(2.2*Math.hypot(a.width,a.height)/z)+"px");
@@ -3163,7 +3193,7 @@ function dobraAnima(ev,teste){
   else if(ev==="flip-abre"){setState("idle");setTimeout(()=>{setState("cheer",1300)},dd*450)}
   else{setState("wave",2200)}
   if(sozinho){const f=DOBRA_FALA[ev];setTimeout(()=>say(esc(f[Math.floor(Math.random()*f.length)]),2600),dd*900)}
-  DOBRA.tm=setTimeout(()=>{box.hidden=true;box.innerHTML="";app.classList.remove("dobrando-fold","dobrando-flip");DOBRA.fx=null},dd*1000+500)}
+  DOBRA.tm=setTimeout(()=>{box.hidden=true;box.innerHTML="";app.classList.remove("dobrando-fold","dobrando-flip","luzando");DOBRA.fx=null},dd*1000+500)}
 // formato do Guarito durante a transição (chamado a cada quadro pela física do corpo)
 function dobraForm(now){const f=DOBRA.fx;if(!f){const a=DOBRA.ang;if(a==null||dobraFlex||a>=172||a<=12)return null;const k=Math.min(1,(172-a)/110);return[1-.28*k,1+.22*k]}const e=(now-f.t0)/1000;
   if(f.k==="fold-abre")return e<.55?[.58,1.3]:e<.95?[1.34,.8]:null;
@@ -3198,10 +3228,12 @@ function dobraCartao(){
     t==="flip"?"Ao abrir, a parte de cima levanta e o Guarito pula de dentro; ao fechar, ele espia na capinha. Para o app continuar na capinha, ligue o Guarito nela pelo Good Lock (MultiStar).":"";
   return `<div class="aj cardy"><span class="label">Celular dobrável</span><small>${quem} ${como}</small>
     <label class="chave"><input type="checkbox" role="switch" data-dobraon ${DOBRA.on?"checked":""}><i aria-hidden="true"></i><span>Animar ao abrir e fechar</span></label>
+    <div class="btns">${[["livro","Livro"],["cortina","Cortina"],["luz","Luz no vinco"],["gotas","Gotas"]].map(([k,n])=>`<button class="btn${DOBRA.est===k?" primary":""}" data-dobraest="${k}" aria-pressed="${DOBRA.est===k}">${n}</button>`).join("")}</div>
     <small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}${DOBRA.sensor?" · dobradiça a "+Math.round(DOBRA.ang)+"°":""}</small>
     ${DOBRA.sensor?`<small>Sensor da dobradiça ligado: eu acompanho a dobra ao vivo e, com o celular meio aberto em cima da mesa, sento no vinco.</small>`:window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (0.8) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
     <div class="btns">${(t!=="flip"?[["fold-abre","Ver: abrir o Fold"],["fold-fecha","Ver: fechar o Fold"]]:[]).concat(t!=="fold"?[["flip-abre","Ver: abrir o Flip"],["flip-fecha","Ver: fechar o Flip"]]:[]).map(([k,n])=>`<button class="btn" data-dobraver="${k}">${n}</button>`).join("")}</div></div>`}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
+document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-dobraest]");if(q){DOBRA.est=q.dataset.dobraest;try{localStorage.setItem("guarito-dobra-estilo",DOBRA.est)}catch(x){}renderSheet();return}
+  const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
   const ev=b.dataset.dobraver; closeSheet(); setTimeout(()=>dobraAnima(ev,true),650)});
 document.addEventListener("change",e=>{if(!e.target.matches||!e.target.matches("[data-dobraon]"))return;DOBRA.on=e.target.checked;try{localStorage.setItem("guarito-dobra",DOBRA.on?"1":"0")}catch(x){}});
 const bReduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
