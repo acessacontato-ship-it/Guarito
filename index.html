@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.08-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.08-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1070,6 +1070,11 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 @keyframes sp-gira{to{transform:rotate(360deg)}}@keyframes sp-onda{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.spdisco,.spdisco i{animation:none}}
 .spbtn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:24px;text-decoration:none;background:var(--musica)!important;color:#fff!important}
+.sppasso{width:100%;box-sizing:border-box;text-align:left;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--musica) 10%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--musica) 30%,transparent);display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45}
+.sppasso>b{font-size:15px}.sppasso>span{color:var(--mut)}
+.sppasso ol{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.sppasso a{color:var(--musica);font-weight:600}
+.spcopia{display:inline-flex;align-items:center;gap:5px;margin-top:3px;height:30px;padding:0 12px;border-radius:15px;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}.spcopia svg{width:13px;height:13px}
+.spbtn[disabled]{opacity:.45;cursor:default}
 .spnota{color:var(--mut);font-size:12.5px;line-height:1.45}
 .spagora{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:16px}
 .spcapa{width:92px;height:92px;border-radius:18px;overflow:hidden;background:var(--field);box-shadow:0 12px 26px -14px #000a;transition:transform .5s var(--spring)}
@@ -3001,10 +3006,16 @@ function renderMusica(box){
       <div class="spdisco" aria-hidden="true"><i></i><b>${IC.musica}</b></div>
       <b>Música com o Guarito</b>
       <small>Conecte o seu Spotify e peça pelo Guarito: “toca Djavan”, “pausa”, “pula essa”. O que você estiver ouvindo aparece no seu status para a equipe.</small>
-      ${!ligado?`<small class="spaviso">A música ainda não foi ligada no servidor. Assim que ligar, o botão de conectar aparece aqui.</small>`:
+      ${!ligado?`<button class="btn primary spbtn" disabled aria-disabled="true">Conectar o Spotify</button>
+        <div class="sppasso"><b>Falta ligar o Spotify no Guarito</b>
+          <span>O botão acima ainda não funciona porque o Spotify precisa ser ligado uma vez, por quem cuida do app. Depois disso cada pessoa só toca em “Conectar o Spotify”.</span>
+          <ol><li>Quem tem Spotify <b>Premium</b> cria um app no <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">painel do Spotify</a>, nome Guarito, marcando <b>Web API</b>.</li>
+            <li>Em <b>Redirect URI</b>, cola este endereço: <button class="spcopia" data-copiar="https://us-central1-escala--velha-joana.cloudfunctions.net/retornospotify">${IC.copy}Copiar endereço</button></li>
+            <li>Em <b>User Management</b>, cadastra o nome e o e-mail do Spotify de cada pessoa da equipe.</li>
+            <li>Cola o <b>Client ID</b> e o <b>Client Secret</b> nos segredos do GitHub, como SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET, e avisa o Claude.</li></ol></div>`:
         spUrl?`<a class="btn primary spbtn" href="${esc(spUrl)}" target="_blank" rel="noopener" data-spabrir>Abrir o Spotify para autorizar</a>`:
         `<div class="btns"><button class="btn primary spbtn" data-spconectar ${spPedindo?"disabled":""}>${spPedindo?"Um instante…":"Conectar o Spotify"}</button>${spEsperando?`<button class="btn" data-spjafoi>Já autorizei</button>`:""}</div>`}
-      <small class="spnota">${spMsg?esc(spMsg):spUrl?"A tela do Spotify abre no navegador. Entre, toque em Concordo e depois volte para cá.":e&&e.erro==="reconectar"?"O Spotify pediu para autorizar de novo.":"Você autoriza na tela oficial do Spotify. Nenhuma senha passa pelo Guarito. Para tocar e pausar pelo Guarito, a conta precisa ser Premium; ver o que está tocando funciona em qualquer conta."}</small></div>`;
+      <small class="spnota">${spMsg?esc(spMsg):spUrl?"A tela do Spotify abre no navegador. Entre, toque em Concordo e depois volte para cá.":e&&e.erro==="reconectar"?"O Spotify pediu para autorizar de novo.":!ligado?"Ver o que está tocando funciona em qualquer conta; tocar e pausar pelo Guarito precisam de Premium.":"Toque em Conectar, entre no Spotify, toque em Concordo e volte para cá. Nenhuma senha passa pelo Guarito. Para tocar e pausar pelo Guarito, a conta precisa ser Premium; ver o que está tocando funciona em qualquer conta."}</small></div>`;
     return}
   const p=spPos();
   box.innerHTML=head("musica","Música",sub)+
