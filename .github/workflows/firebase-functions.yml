@@ -124,6 +124,9 @@ jobs:
           if [ -z "$SPOTIFY_CLIENT_ID" ] || [ -z "$SPOTIFY_CLIENT_SECRET" ]; then echo "Sem as chaves do Spotify"; exit 0; fi
           ID=$(printf %s "$SPOTIFY_CLIENT_ID" | tr -d '[:space:]'); SEG=$(printf %s "$SPOTIFY_CLIENT_SECRET" | tr -d '[:space:]')
           echo "Tamanho do Client ID: ${#ID} (esperado 32); tamanho do Client Secret: ${#SEG} (esperado 32)"
+          [ "$ID" = "9122a380a9554bfa982622a52a3a02eb" ] && echo "Client ID: é o do app Guarito" || echo "Client ID: NÃO é o do app Guarito (9122a380...)"
+          [ "$ID" = "$SEG" ] && echo "ATENÇÃO: o Client Secret é igual ao Client ID"
+          printf %s "$SEG" | grep -Eq '^[0-9a-f]{32}$' && echo "Client Secret: formato certo (32 letras e números)" || echo "Client Secret: formato diferente do esperado"
           S=$(curl -s -o "$RUNNER_TEMP/sp.json" -w '%{http_code}' -X POST https://accounts.spotify.com/api/token -u "$ID:$SEG" -d grant_type=client_credentials)
           ERRO=$(node -e 'try{console.log(require(process.argv[1]).error||"")}catch(e){console.log("")}' "$RUNNER_TEMP/sp.json"); rm -f "$RUNNER_TEMP/sp.json"
           echo "Spotify aceitou as chaves? status $S $ERRO"
