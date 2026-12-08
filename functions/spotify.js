@@ -1,7 +1,7 @@
 // Spotify: cada pessoa conecta a própria conta. Aqui ficam as partes sem rede nem banco (testáveis à parte);
 // os pedidos em si estão em index.js (funções `spotify` e `retornospotify`).
 // Ler o que está tocando funciona em qualquer conta; tocar, pausar e pular exigem Spotify Premium de quem pede.
-// Chaves do app de desenvolvedor: segredos SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET no GitHub (app "Guarito" criado em 08/12/2026; chave secreta trocada às 18h32).
+// Chaves do app de desenvolvedor: segredos SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET no GitHub (app "Guarito" criado em 08/12/2026; chaves coladas de novo às 19h12).
 const crypto = require("crypto");
 
 const ESCOPOS = ["user-read-currently-playing", "user-read-playback-state", "user-modify-playback-state", "playlist-read-private"];
