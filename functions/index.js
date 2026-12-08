@@ -431,5 +431,222 @@ exports.retornogmail = onRequest(
   }
 );
 
+/* ---------- Spotify: cada pessoa conecta a própria conta; o Guarito lê o que toca e (com Premium) toca, pausa e pula ---------- */
+const S = require("./spotify");
+const RETORNO_SP = "https://us-central1-escala--velha-joana.cloudfunctions.net/retornospotify";
+const temSpotify = () => !!(process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET);
+const spDoc = uid => db().collection("guarito_spotify").doc(uid);
+const SP_SEGREDO = () => process.env.SPOTIFY_CLIENT_SECRET;
+
+async function spToken(campos) {
+  const r = await fetch("https://accounts.spotify.com/api/token", { method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", authorization: S.basic(process.env.SPOTIFY_CLIENT_ID, SP_SEGREDO()) },
+    body: new URLSearchParams(campos) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error("token spotify " + r.status); e.motivo = j.error === "invalid_grant" ? "reconectar" : "agora"; throw e; }
+  return j;
+}
+async function sp(at, metodo, caminho, corpo) {
+  const r = await fetch(S.API + caminho, { method: metodo, headers: { authorization: "Bearer " + at, ...(corpo ? { "content-type": "application/json" } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
+  if (r.status === 204) return null;
+  const texto = await r.text().catch(() => ""); let j = null; try { j = texto ? JSON.parse(texto) : null; } catch (e) { j = null; }
+  if (!r.ok) { const e = new Error("spotify " + r.status); e.motivo = S.motivo(r.status, j); throw e; }
+  return j;
+}
+// o token de acesso dura 1 hora: fica na memória da instância; o de renovação fica cifrado no banco
+const spAcessos = new Map();
+async function spAcesso(uid, renovar) {
+  const c = spAcessos.get(uid);
+  if (!renovar && c && c.ate > Date.now() + 30000) return c.at;
+  const ref = spDoc(uid), snap = await ref.get();
+  if (!snap.exists) { const e = new Error("sem spotify"); e.motivo = "desconectado"; throw e; }
+  let j;
+  try { j = await spToken({ grant_type: "refresh_token", refresh_token: G.decifrar(snap.data().rt, SP_SEGREDO()) }); }
+  catch (e) { if (e.motivo === "reconectar") await ref.update({ erro: "reconectar" }).catch(() => {}); throw e; }
+  const muda = {}; if (j.refresh_token) muda.rt = G.cifrar(j.refresh_token, SP_SEGREDO()); if (snap.data().erro) muda.erro = "";
+  if (Object.keys(muda).length) await ref.update(muda);
+  if (spAcessos.size > 200) spAcessos.clear();
+  spAcessos.set(uid, { at: j.access_token, ate: Date.now() + (+j.expires_in || 3600) * 1000 });
+  return j.access_token;
+}
+// faz o pedido; se o token guardado venceu antes da hora, renova uma vez e tenta de novo
+async function comSpotify(uid, fn) {
+  try { return await fn(await spAcesso(uid)); }
+  catch (e) { if (e.motivo !== "reconectar" || !spAcessos.has(uid)) throw e; spAcessos.delete(uid); return fn(await spAcesso(uid, true)); }
+}
+// o que a pessoa está ouvindo vai para a faixa da equipe (documento da thread da equipe, sempre com merge);
+// só grava quando muda ou a cada 5 minutos, para caber folgado na cota grátis
+const spOuvindo = new Map();
+async function contarOuvindo(uid, t, mostrar) {
+  const novo = mostrar === false ? null : S.paraEquipe(t), velho = spOuvindo.get(uid);
+  const igual = velho && ((!velho.o && !novo) || (velho.o && novo && !S.mudou(velho.o, novo)));
+  if (igual && Date.now() - velho.em < 5 * 60000) return;
+  if (spOuvindo.size > 200) spOuvindo.clear();
+  spOuvindo.set(uid, { o: novo, em: Date.now() });
+  try { await db().collection("guarito_presenca").doc(uid).set({ ouvindo: novo }, { merge: true }); } catch (e) { console.error("Erro ao gravar ouvindo", e.message); }
+}
+async function tocarResultado(at, r) {
+  try { await sp(at, "PUT", "me/player/play", S.corpoTocar(r)); }
+  catch (e) {
+    if (e.motivo !== "sem_aparelho") throw e;
+    // nenhum aparelho ativo: usa o primeiro Spotify aberto que a conta tiver (celular, computador, caixinha)
+    const d = await sp(at, "GET", "me/player/devices"), lista = ((d && d.devices) || []).filter(x => x && x.id && !x.is_restricted);
+    const ap = lista.find(x => x.is_active) || lista.find(x => x.type === "Smartphone") || lista[0];
+    if (!ap) throw e;
+    await sp(at, "PUT", "me/player/play?device_id=" + encodeURIComponent(ap.id), S.corpoTocar(r));
+  }
+}
+const spUltimo = new Map(); // freio: um pedido a cada 2 s por pessoa (por instância)
+exports.spotify = onRequest(
+  { region: "us-central1", cors: ORIGENS, timeoutSeconds: 30, memory: "256MiB", maxInstances: 2, concurrency: 20 },
+  async (req, res) => {
+    if (req.method !== "POST") return res.status(405).json({ erro: "metodo" });
+    const quem = await quemE(req, res); if (!quem) return;
+    const b = req.body || {}, op = b.op;
+    try {
+      if (op === "estado") {
+        const snap = temSpotify() ? await spDoc(quem.uid).get() : null, d = snap && snap.exists ? snap.data() : null;
+        return res.json({ ligado: temSpotify(), conectado: !!d, nome: d ? d.nome || "" : "", erro: d ? d.erro || "" : "", mostrar: d ? d.mostrar !== false : true });
+      }
+      if (!temSpotify()) return res.status(503).json({ erro: "sem_spotify" });
+      if (op === "iniciar") {
+        const estados = db().collection("guarito_spotify_estados"), velhos = await estados.where("uid", "==", quem.uid).get();
+        await Promise.all(velhos.docs.filter(d => d.data().ate < Date.now()).map(d => d.ref.delete()));
+        const estado = S.novoEstado();
+        await estados.doc(S.idEstado(estado)).set({ uid: quem.uid, nome: quem.nome, fase: "inicio", ate: Date.now() + 10 * 60000 });
+        return res.json({ url: S.urlAutorizacao({ clientId: process.env.SPOTIFY_CLIENT_ID, retorno: RETORNO_SP, estado }) });
+      }
+      if (op === "remover") {
+        const ref = spDoc(quem.uid), snap = await ref.get();
+        if (snap.exists) await ref.delete();
+        spAcessos.delete(quem.uid); spOuvindo.delete(quem.uid);
+        await db().collection("guarito_presenca").doc(quem.uid).set({ ouvindo: null }, { merge: true }).catch(() => {});
+        return res.json({ ok: true });
+      }
+      if (op === "mostrar") {
+        const ref = spDoc(quem.uid), snap = await ref.get();
+        if (!snap.exists) return res.status(409).json({ erro: "desconectado" });
+        const mostrar = b.mostrar !== false;
+        await ref.update({ mostrar }); spOuvindo.delete(quem.uid);
+        if (!mostrar) await contarOuvindo(quem.uid, null, false);
+        return res.json({ ok: true, mostrar });
+      }
+      const agora = Date.now();
+      if (agora - (spUltimo.get(quem.uid) || 0) < (op === "agora" ? 2000 : 700)) return res.status(429).json({ erro: "calma" });
+      if (spUltimo.size > 500) spUltimo.clear();
+      spUltimo.set(quem.uid, agora);
+      const snap = await spDoc(quem.uid).get();
+      if (!snap.exists) return res.status(409).json({ erro: "desconectado" });
+      const mostrar = snap.data().mostrar !== false;
+      if (op === "agora") {
+        const t = S.tocandoDe(await comSpotify(quem.uid, at => sp(at, "GET", "me/player?additional_types=episode")));
+        await contarOuvindo(quem.uid, t, mostrar);
+        return res.json({ agora: t });
+      }
+      if (op === "buscar") {
+        const q = String(b.q || "").trim().slice(0, 120), tipo = b.tipo in S.TIPOS ? b.tipo : "musica";
+        if (!q) return res.status(400).json({ erro: "q" });
+        const j = await comSpotify(quem.uid, at => sp(at, "GET", "search?type=" + S.TIPOS[tipo] + "&limit=8&q=" + encodeURIComponent(q)));
+        return res.json({ resultados: S.resultados(j, tipo) });
+      }
+      if (op === "comando") {
+        const acao = S.ACOES.includes(b.acao) ? b.acao : null;
+        if (!acao) return res.status(400).json({ erro: "acao" });
+        let alvo = null;
+        if (acao === "tocar" && (b.uri || b.q)) {
+          if (b.uri) {
+            if (!/^spotify:(track|artist|album|playlist):[A-Za-z0-9]{10,40}$/.test(String(b.uri))) return res.status(400).json({ erro: "uri" });
+            const tipo = String(b.uri).split(":")[1];
+            alvo = { uri: String(b.uri), tipo: tipo === "track" ? "musica" : tipo === "artist" ? "artista" : tipo, titulo: String(b.titulo || "").slice(0, 140), artista: String(b.artista || "").slice(0, 140), link: "https://open.spotify.com/" + tipo + "/" + String(b.uri).split(":")[2] };
+          } else {
+            const q = String(b.q).trim().slice(0, 120), tipo = b.tipo in S.TIPOS ? b.tipo : "musica";
+            if (tipo === "playlist") alvo = S.playlistMinha(await comSpotify(quem.uid, at => sp(at, "GET", "me/playlists?limit=50")).catch(() => null), q);
+            if (!alvo) alvo = S.resultados(await comSpotify(quem.uid, at => sp(at, "GET", "search?type=" + S.TIPOS[tipo] + "&limit=5&q=" + encodeURIComponent(q))), tipo)[0] || null;
+            if (!alvo) return res.status(404).json({ erro: "nao_achei" });
+          }
+        }
+        try {
+          await comSpotify(quem.uid, async at => {
+            if (acao === "tocar") return alvo ? tocarResultado(at, alvo) : sp(at, "PUT", "me/player/play");
+            if (acao === "continuar") return sp(at, "PUT", "me/player/play");
+            if (acao === "pausar") return sp(at, "PUT", "me/player/pause");
+            if (acao === "pular") return sp(at, "POST", "me/player/next");
+            return sp(at, "POST", "me/player/previous");
+          });
+        } catch (e) {
+          // sem Premium ou sem Spotify aberto: o app oferece abrir a música no Spotify
+          if (e.motivo) return res.status(409).json({ erro: e.motivo, alvo });
+          throw e;
+        }
+        return res.json({ ok: true, alvo });
+      }
+      return res.status(400).json({ erro: "op" });
+    } catch (e) {
+      if (e && e.motivo) return res.status(409).json({ erro: e.motivo });
+      if (semBanco(e)) return res.status(503).json({ erro: "banco" });
+      console.error("Erro em spotify", e && e.code, e && e.message);
+      res.status(500).json({ erro: "interno" });
+    }
+  }
+);
+
+// Volta do Spotify depois que a pessoa autoriza. Mostra a conta e a quem ela vai ser ligada; só grava depois do "Conectar".
+exports.retornospotify = onRequest(
+  { region: "us-central1", timeoutSeconds: 30, memory: "256MiB", maxInstances: 2, concurrency: 10 },
+  async (req, res) => {
+    res.set({ "cache-control": "no-store", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "x-content-type-options": "nosniff",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" });
+    const pagina = (status, titulo, texto, extra) => res.status(status).type("html").send(G.pagina(titulo, texto, extra));
+    const falha = (status, texto) => pagina(status, "Não deu certo", `<p>${texto}</p><p>Volte ao Guarito e toque de novo em conectar.</p>`);
+    try {
+      if (!temSpotify()) return falha(503, "A conexão com o Spotify ainda não foi ligada no servidor.");
+      const estados = db().collection("guarito_spotify_estados");
+      if (req.method === "GET") {
+        if (req.query.error) return pagina(200, "Conexão cancelada", "<p>Nada foi conectado. Pode fechar esta página.</p>");
+        const estado = String(req.query.state || ""), code = String(req.query.code || "");
+        if (estado.length < 20 || !code) return falha(400, "O pedido chegou incompleto.");
+        const ref = estados.doc(S.idEstado(estado)), snap = await ref.get(), e = snap.exists && snap.data();
+        if (!e || e.fase !== "inicio" || e.ate < Date.now()) return falha(400, "Este pedido de conexão venceu ou já foi usado.");
+        let tok;
+        try { tok = await spToken({ grant_type: "authorization_code", code, redirect_uri: RETORNO_SP }); } catch (err) { await ref.delete(); return falha(400, "O Spotify não confirmou a autorização."); }
+        if (!tok.refresh_token) { await ref.delete(); return falha(400, "O Spotify não mandou a autorização completa."); }
+        let eu;
+        try { eu = await sp(tok.access_token, "GET", "me"); }
+        catch (err) {
+          await ref.delete();
+          if (err.motivo === "nao_cadastrado" || err.motivo === "recusado")
+            return falha(403, "Esta conta do Spotify ainda não foi liberada no Guarito. Peça para quem cuida do app incluir o seu e-mail do Spotify na lista de usuários (User Management) do painel de desenvolvedor.");
+          return falha(400, "Não consegui identificar a conta do Spotify.");
+        }
+        const nome = String((eu && (eu.display_name || eu.id)) || "").slice(0, 80);
+        await ref.update({ fase: "confirmar", nomeSp: nome, sid: String((eu && eu.id) || "").slice(0, 80), rt: G.cifrar(tok.refresh_token, SP_SEGREDO()), ate: Date.now() + 10 * 60000 });
+        return pagina(200, "Conectar este Spotify?", `<p>O Guarito de <b>${G.esc(e.nome)}</b> (usuário ${G.esc(e.uid)}) vai se ligar à conta <b>${G.esc(nome)}</b> do Spotify.</p><p>Ele vê o que está tocando e, quando você pedir, toca, pausa e pula. Não muda suas playlists.</p>`,
+          `<form method="post" action="${RETORNO_SP}"><input type="hidden" name="estado" value="${G.esc(estado)}"><button>Conectar</button></form><small>Se não foi você que pediu isso no seu Guarito, é só fechar esta página.</small>`);
+      }
+      if (req.method === "POST") {
+        const estado = String((req.body && req.body.estado) || "");
+        if (estado.length < 20) return falha(400, "O pedido chegou incompleto.");
+        const ref = estados.doc(S.idEstado(estado));
+        const r = await db().runTransaction(async tx => {
+          const snap = await tx.get(ref), e = snap.exists && snap.data();
+          if (!e || e.fase !== "confirmar" || e.ate < Date.now()) return null;
+          const conta = spDoc(e.uid), atual = await tx.get(conta);
+          tx.delete(ref);
+          tx.set(conta, { uid: e.uid, nome: e.nomeSp, sid: e.sid, rt: e.rt, erro: "", mostrar: atual.exists ? atual.data().mostrar !== false : true,
+            criado: atual.exists ? atual.data().criado || Date.now() : Date.now() });
+          return e.uid;
+        });
+        if (!r) return falha(400, "Este pedido de conexão venceu ou já foi usado.");
+        spAcessos.delete(r); spOuvindo.delete(r);
+        return pagina(200, "Spotify conectado!", "<p>Pode fechar esta página e voltar para o Guarito. Toque em “Já autorizei” e é só pedir uma música.</p>");
+      }
+      return falha(405, "Pedido inválido.");
+    } catch (e) {
+      console.error("Erro em retornospotify", e && e.code, e && e.message);
+      return falha(semBanco(e) ? 503 : 500, "Tive um problema do meu lado.");
+    }
+  }
+);
+
 /* ---------- Equipe: presença, "ouvindo agora" e recadinhos entre colegas (functions/equipe.js) ---------- */
 exports.equipe = require("./equipe").funcao({ onRequest, ORIGENS, db, quemE, semBanco });
