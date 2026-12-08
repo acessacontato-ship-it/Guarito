@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-27"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-28"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -55,8 +55,8 @@ html.bolinha .app.bola-aberta #bolaPainel{display:block;position:absolute;z-inde
 html.bolinha .app.bola-aberta #bolaPainel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sky);opacity:.14;pointer-events:none}
 html.bolinha .app.bola-aberta.bv-baixo #bolaPainel{bottom:86px}
 html.vidro .app.bola-aberta #bolaPainel,html.vidro .app.bola-aberta.bv-baixo #bolaPainel,html.vidro .app.bola-aberta.bv-cima #bolaPainel{inset:0;border-radius:0;
-  background:linear-gradient(165deg,color-mix(in srgb,var(--solid) 64%,transparent) 0%,color-mix(in srgb,var(--solid) 52%,transparent) 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 55%,transparent)}
-html.vidro .app.bola-aberta #bolaPainel::before{opacity:.12}
+  background:color-mix(in srgb,var(--solid) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 45%,transparent)}
+html.vidro .app.bola-aberta #bolaPainel::before{opacity:0}
 html.vidro .app.bola-aberta .ask{background:color-mix(in srgb,var(--solid) 74%,transparent);box-shadow:0 4px 14px -6px rgba(20,12,60,.25),inset 0 0 0 1px color-mix(in srgb,#fff 70%,transparent)}
 html.vidro #bolaBar button{background:color-mix(in srgb,#fff 60%,transparent)}
 html.vidro #bolaBar button[aria-pressed="true"]{background:var(--pri)}
@@ -664,6 +664,7 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 /* e-mails */
 .mcontas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px 4px;-webkit-overflow-scrolling:touch}
 .mcontas::-webkit-scrollbar{display:none}
+@media (pointer:fine){.mcontas{flex-wrap:wrap;overflow:visible}}   /* com mouse não dá para arrastar para o lado: as contas descem de linha */
 .mconta{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:20px;font-weight:600;font-size:14px;color:var(--mut);background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);white-space:nowrap;transition:transform .25s var(--spring),background .25s,color .2s}
 .mconta:active{transform:scale(.95)}
 .mconta i{width:9px;height:9px;border-radius:50%;background:var(--c)}

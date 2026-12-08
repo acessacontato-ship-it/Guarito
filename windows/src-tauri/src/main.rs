@@ -242,15 +242,16 @@ fn esconder_bolinha(app: &AppHandle) {
     atualizar_menu(app);
 }
 
-/// Vidro do Windows (acrílico: desfoca o que está atrás) e cantos arredondados do Windows 11
+/// Vidro do Windows (desfoca o que está atrás) e cantos arredondados do Windows 11
 /// enquanto o painel está aberto; fechada, a janela volta a ser só o mascote, sem nada em volta.
 fn vidro(w: &WebviewWindow, ligar: bool) {
     if ligar {
         let _ = w.set_effects(
             EffectsBuilder::new()
-                .effect(Effect::Acrylic)
+                // desfoque simples, sem a camada escura do acrílico: o vidro mais transparente que o Windows faz
+                .effect(Effect::Blur)
                 .state(EffectState::Active)
-                .color(Color(255, 255, 255, 24))
+                .color(Color(255, 255, 255, 8))
                 .build(),
         );
         let _ = w.set_shadow(true);
