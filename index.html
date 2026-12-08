@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-30"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-31"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -916,6 +916,41 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .app.amplo .mday .mevs{grid-column:1/-1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:2px 8px;min-width:0;min-height:0;overflow:hidden}
 .app.amplo .sheet-in:not(.c2)>*,.app.amplo .sheet-in:not(.c2)>.cols>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 
+/* dobráveis: transição ao abrir e fechar o Z Fold e o Z Flip */
+.dobra{position:absolute;inset:0;z-index:4000;pointer-events:none;perspective:1500px;overflow:hidden}
+.dobra i{position:absolute;display:block}
+.dobra .face{background:var(--sky);-webkit-backface-visibility:visible;backface-visibility:visible;will-change:transform}
+.dobra .face::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sd,90deg),rgba(20,16,50,.2),rgba(20,16,50,0) 70%);opacity:0;animation:dbSombra var(--dd,1s) ease-in-out forwards}
+.dobra .veu{background:var(--sky)}
+.dobra .vinco{opacity:0;background:linear-gradient(var(--vd,90deg),transparent,rgba(255,255,255,.9) 45%,rgba(255,255,255,.9) 55%,transparent);filter:blur(1px);animation:dbVinco var(--dd,1s) ease-out forwards}
+/* Fold abrindo: a metade direita vem de trás da esquerda, girando no vinco do meio, como um livro abrindo */
+.dobra.fold-abre .face{left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;--sd:90deg;animation:dbLivro var(--dd) cubic-bezier(.3,.05,.2,1) forwards}
+.dobra.fold-abre .veu{left:50%;top:0;width:50%;height:100%;animation:dbVeu var(--dd) linear forwards}
+.dobra.fold-abre .vinco{left:calc(50% - 7px);top:0;width:14px;height:100%}
+@keyframes dbLivro{0%{transform:rotateY(-178deg)}78%{transform:rotateY(4deg)}88%{transform:rotateY(-1.5deg);opacity:1}100%{transform:rotateY(0);opacity:0}}
+/* Flip abrindo: a metade de cima levanta, girando no vinco do meio na horizontal */
+.dobra.flip-abre .face{left:0;top:0;width:100%;height:50%;transform-origin:50% 100%;--sd:180deg;animation:dbConcha var(--dd) cubic-bezier(.3,.05,.2,1) forwards}
+.dobra.flip-abre .veu{left:0;top:0;width:100%;height:50%;animation:dbVeu var(--dd) linear forwards}
+.dobra.flip-abre .vinco{left:0;top:calc(50% - 7px);width:100%;height:14px;--vd:180deg}
+@keyframes dbConcha{0%{transform:rotateX(-178deg)}78%{transform:rotateX(4deg)}88%{transform:rotateX(-1.5deg);opacity:1}100%{transform:rotateX(0);opacity:0}}
+@keyframes dbVeu{0%,52%{opacity:1}74%,100%{opacity:0}}
+@keyframes dbSombra{0%{opacity:.2}40%{opacity:1}100%{opacity:0}}
+@keyframes dbVinco{0%{opacity:.95}70%{opacity:.5}100%{opacity:0}}
+/* Fold fechando (tela de fora, comprida): as duas metades se juntam no meio e a tela se acomoda */
+.dobra.fold-fecha .face{top:0;width:50%;height:100%;animation:dbPorta var(--dd) cubic-bezier(.5,0,.2,1) forwards}
+.dobra.fold-fecha .face.e{left:0;transform-origin:0 50%;--sd:270deg}
+.dobra.fold-fecha .face.d{right:0;transform-origin:100% 50%;--sd:90deg;animation-name:dbPortaD}
+.dobra.fold-fecha .vinco{left:calc(50% - 7px);top:0;width:14px;height:100%;animation-delay:calc(var(--dd)*.3)}
+@keyframes dbPorta{0%{transform:rotateY(0)}30%{transform:rotateY(0)}100%{transform:rotateY(-94deg)}}
+@keyframes dbPortaD{0%{transform:rotateY(0)}30%{transform:rotateY(0)}100%{transform:rotateY(94deg)}}
+.app.dobrando-fold>.room,.app.dobrando-fold>.sky,.app.dobrando-fold>.cena{animation:dbAperta calc(var(--dd,1s)*1.1) cubic-bezier(.3,1.35,.45,1)}
+@keyframes dbAperta{0%,25%{transform:scaleX(1.5)}100%{transform:none}}
+/* Flip fechando (capinha): o Guarito aparece num círculo que se abre a partir dele */
+.dobra.flip-fecha .iris{left:var(--ix,50%);top:var(--iy,55%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 250vmax var(--solid);animation:dbIris var(--dd) cubic-bezier(.5,0,.25,1) forwards}
+@keyframes dbIris{0%{transform:scale(0)}18%{transform:scale(0)}100%{transform:scale(90)}}
+.app.dobrando-flip #scene{animation:dbEspia calc(var(--dd,1s)*1.15) cubic-bezier(.3,1.4,.45,1)}
+@keyframes dbEspia{0%,15%{transform:translateY(62%) scale(.7)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.dobra{display:none}.app.dobrando-fold>*,.app.dobrando-flip #scene{animation:none!important}}
 /* tela externa do Flip */
 .flipview{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding:18px var(--gr) 24px var(--gl);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);animation:fade .35s}
 @keyframes fade{from{opacity:0}}
@@ -966,7 +1001,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .fdrow.ok b{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
 .fdok{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--d)}.fdok svg{width:13px;height:13px}
 .fdbt{display:flex;gap:6px;flex:none}
-.mini{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
+.mini:not(.app){flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
 .mini:active{transform:scale(.96)}
 .empty .mini{margin-left:6px;vertical-align:middle}
 .btn.fdtudo{align-self:flex-start;margin-top:2px}
@@ -1036,6 +1071,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <div class="sky"></div>
   <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cena" id="cena" aria-hidden="true"></div>
+  <div class="dobra" id="dobra" aria-hidden="true" hidden></div>
 
   <div class="room" id="room">
     <div class="floor" id="floor" data-f="vidro"></div>
@@ -1867,7 +1903,7 @@ contaCartao())+(real&&areas.length?`
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
 ${fimCartao()}${avisosCartao()}${vozCartao()}
-${winCartao()}
+${winCartao()}${dobraCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
     <form class="add" id="memForm"><input id="memInput" placeholder="Ex.: prefiro reuniões à tarde" aria-label="Novo lembrete para o Guarito" autocomplete="off" maxlength="200"><button>Guardar</button></form></div>
@@ -3079,6 +3115,75 @@ life();
 const E$=id=>document.getElementById(id);
 const bEl={body:E$("bBody"),t:[E$("bT1"),E$("bT2"),E$("bT3")],aL:E$("bAL"),aR:E$("bAR"),hL:E$("bHL"),hR:E$("bHR"),face:E$("bFace"),top:E$("bTop"),sh:E$("bShadow"),pen:E$("bPen"),fh:[E$("fh1"),E$("fh2")],fs:[E$("fs1"),E$("fs2")],
   color:E$("bColor"),e:[E$("bEL"),E$("bER")],ei:[E$("bIL"),E$("bIR")],tail:E$("bTail"),tip:E$("bTip"),w:[E$("bWL"),E$("bWR")],wv:E$("bWV"),wings:E$("bWings"),over:E$("bOver"),sock:null,eb:[E$("bBL"),E$("bBR")],ebi:[E$("bBLi"),E$("bBRi")],pts:E$("bPts"),pe:[E$("bPL"),E$("bPR")],pt:E$("bPT")};
+/* ---------- dobráveis: o app reconhece o Z Fold e o Z Flip e anima a troca de tela ----------
+   Fold: fechado = tela de fora comprida (21:9); aberto = tela de dentro quase quadrada e grande.
+   Flip: aberto = tela comprida (21:9); fechado = capinha quase quadrada e pequena (precisa do Good Lock para o app rodar nela).
+   A forma da tela vem de screen (não muda com o teclado aberto). O modelo vem do navegador quando ele conta (SM-F9.. Fold, SM-F7.. Flip). */
+const DOBRA={fx:null,ant:null,quando:0,mod:"",tipo:"",on:true,ocupado:false};
+try{DOBRA.on=localStorage.getItem("guarito-dobra")!=="0";DOBRA.tipo=localStorage.getItem("guarito-dobra-tipo")||""}catch(e){}
+function dobraModelo(m){m=String(m||"");if(/SM-F9\d\d|Fold/i.test(m))return"fold";if(/SM-F7\d\d|Flip/i.test(m))return"flip";return""}
+(function(){const ua=navigator.userAgent||"",m=ua.match(/;\s*(SM-F\d{3}[A-Z0-9]*)/i);if(m){DOBRA.mod=m[1].toUpperCase();if(dobraModelo(DOBRA.mod))DOBRA.tipo=dobraModelo(DOBRA.mod)}
+  try{navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues(["model"]).then(v=>{if(v&&v.model){DOBRA.mod=v.model;const t=dobraModelo(v.model);if(t)dobraGuardaTipo(t)}}).catch(()=>{})}catch(e){}})();
+function dobraGuardaTipo(t){if(!t||t===DOBRA.tipo)return;DOBRA.tipo=t;try{localStorage.setItem("guarito-dobra-tipo",t)}catch(e){}if(openArea==="ajustes")renderSheet()}
+function dobraForma(){const w=screen.width||innerWidth,h=screen.height||innerHeight,L=Math.max(w,h),l=Math.min(w,h),r=L/l;
+  if(r>=1.7)return"alta"; if(r<1.5&&l>=540)return"larga"; if(r<1.5&&l<500)return"capinha"; return""}
+function dobraNome(t){return t==="fold"?"Galaxy Z Fold":t==="flip"?"Galaxy Z Flip":""}
+// o que aconteceu: de uma forma para a outra
+function dobraEvento(de,para){
+  if(de==="alta"&&para==="larga")return"fold-abre"; if(de==="larga"&&para==="alta")return"fold-fecha";
+  if(de==="capinha"&&para==="alta")return"flip-abre"; if(de==="alta"&&para==="capinha")return"flip-fecha"; return""}
+const DOBRA_FALA={"fold-abre":["Ahh, que espaço!","Agora dá para esticar!","Tela grande, Guarito grande!"],"fold-fecha":["Aqui fora também estou.","Fechou? Continuo aqui.","Apertadinho, mas cabe!"],
+  "flip-abre":["Oi! Abriu!","Surpresa!","Bom te ver de novo!"],"flip-fecha":["Psiu, estou na capinha!","Fico aqui fora com você.","Daqui eu te espio."]};
+function dobraAnima(ev,teste){
+  if(!ev||(!DOBRA.on&&!teste)||window.__gBolinha)return;
+  const box=$("#dobra"); if(!box)return;
+  const dd=ev.startsWith("fold")?(ev==="fold-abre"?1.05:.8):(ev==="flip-abre"?.95:.95);
+  clearTimeout(DOBRA.tm); box.className="dobra "+ev; box.style.setProperty("--dd",dd+"s"); app.style.setProperty("--dd",dd+"s");
+  app.classList.remove("dobrando-fold","dobrando-flip");
+  if(ev==="fold-abre"||ev==="flip-abre") box.innerHTML='<i class="veu"></i><i class="face"></i><i class="vinco"></i>';
+  else if(ev==="fold-fecha"){box.innerHTML='<i class="face e"></i><i class="face d"></i><i class="vinco"></i>';void app.offsetWidth;app.classList.add("dobrando-fold")}
+  else{const r=mascot.getBoundingClientRect(),a=app.getBoundingClientRect(),z=Z||1;
+    box.style.setProperty("--ix",((r.left+r.width/2-a.left)/z)+"px");box.style.setProperty("--iy",((r.top+r.height*.62-a.top)/z)+"px");
+    box.innerHTML='<i class="iris"></i>';void app.offsetWidth;app.classList.add("dobrando-flip")}
+  box.hidden=false;
+  if(ev.startsWith("fold"))dobraGuardaTipo("fold");else dobraGuardaTipo("flip");
+  // o Guarito também reage: sai espremido e se espalha (Fold), ou pula de dentro da capinha (Flip)
+  DOBRA.fx={k:ev,t0:performance.now()}; B.E=1;
+  const sozinho=!openArea&&!busy&&!listening;
+  if(ev==="fold-abre"){setState("stretch");setTimeout(()=>{B.kick(1.8);setState("cheer",1400)},dd*700)}
+  else if(ev==="fold-fecha"){setState("listen");setTimeout(()=>{B.kick(1.4);setState("wave",1800)},dd*800)}
+  else if(ev==="flip-abre"){setState("idle");setTimeout(()=>{setState("cheer",1300)},dd*450)}
+  else{setState("wave",2200)}
+  if(sozinho){const f=DOBRA_FALA[ev];setTimeout(()=>say(esc(f[Math.floor(Math.random()*f.length)]),2600),dd*900)}
+  DOBRA.tm=setTimeout(()=>{box.hidden=true;box.innerHTML="";app.classList.remove("dobrando-fold","dobrando-flip");DOBRA.fx=null},dd*1000+500)}
+// formato do Guarito durante a transição (chamado a cada quadro pela física do corpo)
+function dobraForm(now){const f=DOBRA.fx;if(!f)return null;const e=(now-f.t0)/1000;
+  if(f.k==="fold-abre")return e<.55?[.58,1.3]:e<.95?[1.34,.8]:null;
+  if(f.k==="fold-fecha")return e<.3?[1.3,.82]:e<.75?[.6,1.28]:null;
+  if(f.k==="flip-abre"){if(e>=.3&&!f.pulou&&!B.air){f.pulou=1;B.vhop=-(isPeek()?320:620);B.air=true}return e<.3?[1.28,.66]:null}
+  if(f.k==="flip-fecha")return e<.35?[.7,1.2]:null;
+  return null}
+function dobraVer(){const f=dobraForma(); if(!f)return;
+  if(DOBRA.ant&&f!==DOBRA.ant){const ev=dobraEvento(DOBRA.ant,f); if(ev&&Date.now()-DOBRA.quando>900){DOBRA.quando=Date.now();setTimeout(()=>dobraAnima(ev),60)}}
+  DOBRA.ant=f}
+DOBRA.ant=dobraForma();
+addEventListener("resize",dobraVer); try{screen.orientation&&screen.orientation.addEventListener("change",()=>setTimeout(dobraVer,120))}catch(e){}
+// Flip sem o Good Lock: com o celular fechado o app fica parado; ao abrir de novo depois de um tempo, ele pula de dentro da tela
+let dobraSumiu=0;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){dobraSumiu=Date.now();return}
+  const f=dobraForma(); if(DOBRA.tipo==="flip"&&f==="alta"&&dobraSumiu&&Date.now()-dobraSumiu>20000&&Date.now()-DOBRA.quando>120000){DOBRA.quando=Date.now();setTimeout(()=>dobraAnima("flip-abre"),250)}
+  DOBRA.ant=f||DOBRA.ant});
+function dobraCartao(){
+  const t=DOBRA.tipo, mostra=t||TESTE||/SM-F\d/i.test(DOBRA.mod); if(!mostra)return"";
+  const quem=t?`Reconheci um ${dobraNome(t)}${DOBRA.mod?" ("+esc(DOBRA.mod)+")":""}.`:"Ainda não reconheci o modelo. Feche e abra o celular uma vez e eu descubro sozinho.";
+  const como=t==="fold"?"Ao abrir, a tela abre como um livro e o Guarito se espreguiça; ao fechar, as metades se juntam e ele se aperta na tela de fora.":
+    t==="flip"?"Ao abrir, a parte de cima levanta e o Guarito pula de dentro; ao fechar, ele espia na capinha. Para o app continuar na capinha, ligue o Guarito nela pelo Good Lock (MultiStar).":"";
+  return `<div class="aj cardy"><span class="label">Celular dobrável</span><small>${quem} ${como}</small>
+    <label class="chave"><input type="checkbox" role="switch" data-dobraon ${DOBRA.on?"checked":""}><i aria-hidden="true"></i><span>Animar ao abrir e fechar</span></label>
+    <div class="btns">${(t!=="flip"?[["fold-abre","Ver: abrir o Fold"],["fold-fecha","Ver: fechar o Fold"]]:[]).concat(t!=="fold"?[["flip-abre","Ver: abrir o Flip"],["flip-fecha","Ver: fechar o Flip"]]:[]).map(([k,n])=>`<button class="btn" data-dobraver="${k}">${n}</button>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
+  const ev=b.dataset.dobraver; closeSheet(); setTimeout(()=>dobraAnima(ev,true),650)});
+document.addEventListener("change",e=>{if(!e.target.matches||!e.target.matches("[data-dobraon]"))return;DOBRA.on=e.target.checked;try{localStorage.setItem("guarito-dobra",DOBRA.on?"1":"0")}catch(x){}});
 const bReduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const GROUND=288,RX=94,RY=86,NP=28;
 const B={sx:1,sy:1,lean:0,fx:0,hop:0,vhop:0,air:false,E:0,t:0,px:null,py:null,vx:0,vy:0,spin:0,last:"",
@@ -3179,6 +3284,7 @@ function blobFrame(now){
   else if(st==="yawn"){tx*=.94;ty*=1.13}
   else if(st==="think"){tx*=.97;ty*=1.04}
   else if(st==="work"||st==="read"){tx*=1.04;ty*=.95}
+  const df=dobraForm(now); if(df){tx*=df[0];ty*=df[1]}
   if(B.spin>0){B.spin-=dt;tx*=.2+.8*Math.abs(Math.cos((1-B.spin/1.1)*Math.PI*2))}
   const voa=flags.has("voando"); if(voa){tx*=.97;ty*=1.05}
   if(B.air){tx*=.9;ty*=1.14}
