@@ -12,7 +12,6 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::window::{Color, Effect, EffectState, EffectsBuilder};
 use tauri::{
     AppHandle, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, WindowEvent,
@@ -74,7 +73,7 @@ fn gravar_config(app: &AppHandle) {
 
 fn script_inicial(janela: &str) -> String {
     format!(
-        "window.__gWin={{casca:{},janela:{},vidro:true}};",
+        "window.__gWin={{casca:{},janela:{}}};",
         serde_json::to_string(CASCA).unwrap(),
         serde_json::to_string(janela).unwrap()
     )
@@ -242,25 +241,6 @@ fn esconder_bolinha(app: &AppHandle) {
     atualizar_menu(app);
 }
 
-/// Vidro do Windows (desfoca o que está atrás) e cantos arredondados do Windows 11
-/// enquanto o painel está aberto; fechada, a janela volta a ser só o mascote, sem nada em volta.
-fn vidro(w: &WebviewWindow, ligar: bool) {
-    if ligar {
-        let _ = w.set_effects(
-            EffectsBuilder::new()
-                // desfoque simples, sem a camada escura do acrílico: o vidro mais transparente que o Windows faz
-                .effect(Effect::Blur)
-                .state(EffectState::Active)
-                .color(Color(255, 255, 255, 8))
-                .build(),
-        );
-        let _ = w.set_shadow(true);
-    } else {
-        let _ = w.set_effects(None);
-        let _ = w.set_shadow(false);
-    }
-}
-
 /// Abre o painel (a janela cresce para o lado em que há espaço) ou volta a ser só a bolinha.
 /// Devolve o canto onde a bolinha fica dentro do painel: "baixo-dir", "cima-esq" etc.
 fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String> {
@@ -273,7 +253,6 @@ fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String>
             return Ok("fechada".into());
         }
         let volta = est.volta.lock().unwrap().take();
-        vidro(&w, false);
         let _ = w.set_size(LogicalSize::new(BOLA, BOLA));
         if let Some(p) = volta {
             let _ = w.set_position(p);
@@ -305,7 +284,6 @@ fn redimensionar_bolinha(app: &AppHandle, abrir: bool) -> Result<String, String>
     est.aberta.store(true, Ordering::SeqCst);
     let _ = w.set_size(PhysicalSize::new(pw as u32, ph as u32));
     let _ = w.set_position(PhysicalPosition::new(x, y));
-    vidro(&w, true);
     let _ = w.set_focus();
     // posição da bolinha dentro do painel (px lógicos), para o desenho ficar no mesmo lugar da tela
     let bx = ((bola.x - x) as f64 / sf).round();

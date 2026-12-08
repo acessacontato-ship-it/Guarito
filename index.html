@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-28"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.07-29"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -21,7 +21,7 @@ var last="";setInterval(function(){try{var a=document.getElementById("app");if(!
 /* App do Windows (casca Tauri): ditado do próprio Windows e a bolinha flutuante. Tudo isto só vale dentro do app instalado. */
 (function(){var T=window.__TAURI_INTERNALS__;if(!T||!window.__gWin||window.GuaritoNative)return;
 var inv=function(c,a){return T.invoke(c,a||{})};window.__gInv=inv;
-window.__gBolinha=window.__gWin.janela==="bolinha";if(window.__gBolinha)document.documentElement.classList.add("bolinha");if(window.__gBolinha&&window.__gWin.vidro)document.documentElement.classList.add("vidro");
+window.__gBolinha=window.__gWin.janela==="bolinha";try{var gv=localStorage.getItem("guarito-win-vidro");if(gv)document.documentElement.style.setProperty("--vidro",(+gv)+"%")}catch(e){}if(window.__gBolinha)document.documentElement.classList.add("bolinha");if(window.__gBolinha&&window.__gWin.vidro)document.documentElement.classList.add("vidro");
 var L={partial:[],final:[],state:[]},sil=3000,semNativo=false;try{sil=+localStorage.getItem("guarito-win-sil")||3000}catch(e){}
 window.__gDict={emit:function(k,d){(L[k]||[]).forEach(function(f){try{f(d)}catch(e){}})}};
 var dict={start:function(){if(semNativo)return Promise.reject({code:"windows_h"});
@@ -50,9 +50,9 @@ html.bolinha #bolaHit{display:block;position:absolute;z-index:30;left:calc(var(-
 html.bolinha .app:not(.bola-aberta) .sheet,html.bolinha .app:not(.bola-aberta) .dock{display:none!important}
 /* painel translúcido, nas cores do tema escolhido */
 html.bolinha .app.bola-aberta #bolaPainel{display:block;position:absolute;z-index:0;left:8px;right:8px;top:8px;bottom:8px;border-radius:28px;
-  background:linear-gradient(165deg,color-mix(in srgb,var(--solid) 62%,transparent) 0%,color-mix(in srgb,var(--solid) 44%,transparent) 100%);
+  background:color-mix(in srgb,var(--solid) var(--vidro,40%),transparent);
   box-shadow:0 10px 28px -6px rgba(20,12,60,.34),inset 0 0 0 1px var(--edge),inset 0 1px 0 1px color-mix(in srgb,#fff 60%,transparent)}
-html.bolinha .app.bola-aberta #bolaPainel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sky);opacity:.14;pointer-events:none}
+html.bolinha .app.bola-aberta #bolaPainel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sky);opacity:.08;pointer-events:none}
 html.bolinha .app.bola-aberta.bv-baixo #bolaPainel{bottom:86px}
 html.vidro .app.bola-aberta #bolaPainel,html.vidro .app.bola-aberta.bv-baixo #bolaPainel,html.vidro .app.bola-aberta.bv-cima #bolaPainel{inset:0;border-radius:0;
   background:color-mix(in srgb,var(--solid) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 45%,transparent)}
@@ -3187,10 +3187,13 @@ function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cy
 
 /* ---------- App do Windows: as duas janelas conversam pelo armazenamento do aparelho; a bolinha flutuante ---------- */
 let winCfg=null, avisouWinH=false, ditandoWin=0;
+const winVidro=()=>{try{return +localStorage.getItem("guarito-win-vidro")||40}catch(e){return 40}};
 function winCartao(){
   if(!window.__gWin||window.__gBolinha||!winCfg) return "";
   return `<div class="aj cardy"><span class="label">No computador</span><small>A bolinha do Guarito fica num canto da tela, por cima das outras janelas. Clique nela para falar ou escrever; arraste para mudar de lugar; botão direito abre o app.</small>
     <div class="seg" role="group" aria-label="Guarito no Windows"><button data-win="bolinha" aria-pressed="${!!winCfg.bolinha}">Bolinha no canto</button>${"cima" in winCfg?`<button data-win="cima" aria-pressed="${!!winCfg.cima}">Por cima das janelas</button>`:""}<button data-win="auto" aria-pressed="${!!winCfg.auto}">Abrir com o Windows</button></div>
+    <small style="margin-top:8px">Fundo da janelinha da bolinha: arraste para a esquerda para ficar mais transparente.</small>
+    <input type="range" min="5" max="95" step="5" value="${winVidro()}" data-winvidro aria-label="Quanto o fundo da janelinha aparece" style="width:100%;accent-color:var(--acc)">
     <small style="margin-top:6px">Atalhos em qualquer programa: Ctrl+Alt+G para escrever, Ctrl+Alt+V para falar. Fechar a janela não desliga o Guarito: ele fica no ícone perto do relógio.</small></div>`}
 function ditadoDoWindows(motivo){
   if(!window.__gInv) return;
@@ -3212,6 +3215,7 @@ if(window.__gWin&&window.__gInv){
     if(!e.key||!real){if(e.key===SESSAO_KEY)location.reload();return}
     const lista=v=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?a:null}catch(_){return null}};
     if(e.key===SESSAO_KEY){location.reload();return}
+    if(e.key==="guarito-win-vidro"){document.documentElement.style.setProperty("--vidro",(+e.newValue||40)+"%");return}
     if(e.key===REALKEY){syncSoon(2500);return}
     if(e.key===MAILKEY){const m=lista(e.newValue);if(m){mails=m.filter(x=>x&&x.gid);mid=Math.max(mid,...mails.map(x=>x.id+1));try{gPinta()}catch(_){}}return}
     if(e.key===GCKEY){const g=lista(e.newValue);if(g)gcontas=g;return}
@@ -3222,6 +3226,7 @@ if(window.__gWin&&window.__gInv){
   if(!window.__gBolinha){
     window.__gAbrir=k=>{try{if(k&&real){if(openArea!==k)openSheet(k)}}catch(_){}};
     inv("config_ler").then(c=>{winCfg=c;if(openArea==="ajustes")renderSheet()}).catch(()=>{});
+    document.addEventListener("input",e=>{const r=e.target.closest("[data-winvidro]");if(!r)return;try{localStorage.setItem("guarito-win-vidro",r.value)}catch(_){} document.documentElement.style.setProperty("--vidro",r.value+"%")});
     document.addEventListener("click",e=>{const b=e.target.closest("[data-win]");if(!b||!winCfg)return;const k=b.dataset.win;
       inv("config_definir",{chave:k,valor:!winCfg[k]}).then(c=>{winCfg=c;if(openArea==="ajustes"){const x=$("#sheetIn"),sc=x.scrollTop;renderSheet();x.scrollTop=sc}}).catch(()=>{})});
   }else{
