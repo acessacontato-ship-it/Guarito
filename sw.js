@@ -1,7 +1,7 @@
 // Guarito: sempre busca a versão mais nova na internet; sem internet, abre a última cópia guardada.
 const CACHE = "guarito-v2";
 const BASE = ["./", "index.html", "fonts.css", "manifest.webmanifest", "icones/icone-192.png",
-  "fonts/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2", "fonts/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2", "functions/resumo.js"];
+  "fonts/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2", "fonts/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2", "functions/resumo.js", "sons.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1475,8 +1475,10 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
     <p class="fv-note" id="flipNote"></p>
   </div>
 </div>
+<script src="sons.js"></script>
 <script src="functions/resumo.js"></script>
 <script>
+window.som=window.som||function(){};   // sem sons.js (cópia antiga guardada) o app segue mudo, sem erro
 const IC={
   equipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.3 19.5a5.8 5.8 0 0 1 11.4 0"/><path d="M15.6 5.4a3.2 3.2 0 0 1 0 6.2M17.4 14.3a5.6 5.6 0 0 1 3.3 5.2"/></svg>',
   guara:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></svg>',
@@ -1886,7 +1888,7 @@ document.addEventListener("keydown",e=>{lastAct=Date.now();if(openArea==="resumo
   if(e.key==="Escape"){if(app.classList.contains("menu-open"))toggleMenu(false);else if(flipOpen)closeFlip();else if(openArea)closeSheet()}});
 let pokeN=0;
 function poke(){
-  B.kick(1.2);
+  B.kick(1.2); som(cur==="sleep"?"acorda":"boing");
   if(cur==="sleep"){setState("stretch",1600);say("Acordei! Em que posso ajudar?");return}
   if(isPeek()){setState("cheer",700);return}
   const a=[["wave",2400,greet()],["cheer",900,real?"Eba! Vamos nessa.":"Que bom ver você por aqui!"],["spin",1000,homeAlert()]][pokeN++%3];
@@ -1995,7 +1997,7 @@ function renderDock(){
   $("#menuBtn .badge").hidden=!any;
   renderHello();
 }
-function toggleMenu(on=!app.classList.contains("menu-open")){app.classList.toggle("menu-open",on);$("#menuBtn").setAttribute("aria-expanded",String(on));
+function toggleMenu(on=!app.classList.contains("menu-open")){if(on&&!app.classList.contains("menu-open")&&!openArea)som("toque");app.classList.toggle("menu-open",on);$("#menuBtn").setAttribute("aria-expanded",String(on));
   $("#menuBtn").setAttribute("aria-label",on?"Fechar opções":"Mais opções"); if(on){hush();B.kick(.6)}}
 $("#menuBtn").addEventListener("click",e=>{e.stopPropagation();toggleMenu()});
 $("#scrim").addEventListener("click",()=>toggleMenu(false));
@@ -2013,6 +2015,7 @@ function openSheet(k){
   if(!real&&k!=="ajustes") return;                       // sem entrar só existe a folha da conta
   if(real&&!areas.length) k="inicio";                    // primeiro acesso: antes de tudo, as áreas
   else if(k==="inicio"||(!AREAS[k]&&!(k in MNAME)&&k!=="chat")) return;
+  if(k!=="inicio"&&k!==openArea)som("abrir");
   toggleMenu(false); app.classList.toggle("inicio",k==="inicio");
   if(k!=="email"){openMail=null;openNovo=null}
   openArea=k; app.classList.add("open"); app.classList.toggle("decor",k==="decor"); app.classList.toggle("resumo",k==="resumo"); if(k==="resumo"){deckI=0} app.classList.toggle("chat",k==="chat"); if(k!=="decor"){selId=null}
@@ -2033,7 +2036,7 @@ function openSheet(k){
   else if(k!=="chat"){const p=tasks.filter(t=>t.a===k&&!t.d).length; say(p?`${esc(AREAS[k].name)}: ${p} coisa${p!==1?"s":""} para fazer.`:`Nada pendente em ${esc(AREAS[k].name)}.`)}
   else hush();
 }
-function closeSheet(){if(openArea==="inicio"&&real&&!areas.length)return;if(openNovo!=null)leNovo();iniLimpa();app.classList.remove("inicio");openArea=null;openMail=null;openNovo=null;selId=null;app.classList.remove("open","decor","chat","resumo");sheet.setAttribute("aria-hidden","true");sheet.style.transform="";
+function closeSheet(){if(openArea==="inicio"&&real&&!areas.length)return;if(openArea&&openArea!=="inicio")som("fechar");if(openNovo!=null)leNovo();iniLimpa();app.classList.remove("inicio");openArea=null;openMail=null;openNovo=null;selId=null;app.classList.remove("open","decor","chat","resumo");sheet.setAttribute("aria-hidden","true");sheet.style.transform="";
   layout();renderRoom();renderDock();setState(restState());gazeRest();if(real)say(homeAlert());else hush()}
 function head(k,name,sub,extra=""){return `<div class="sh-head"><span class="ic" style="--c:var(--${k})">${IC[k]}</span><div><h2>${name}</h2><small>${sub}</small></div>${extra}<button class="hbtn amplob" data-amplo aria-pressed="${amploOn}" aria-label="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}" title="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}">${amploOn?IC.encolher:IC.ampliar}</button><button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>`}
 function taskRow(t,isNew){const di=dueInfo(t);
@@ -2140,6 +2143,14 @@ function senhaCartao(){
 async function abrirSenha(){senhaAberta=true;senhaMsg="";senhaFeito="";renderSheet();
   const j=await pedirConta({op:"equipe"},eu.token); if(j.equipe&&senhaAberta){senhaEquipe=j.equipe; const v=$("#sSenha")?.value||""; senhaAlvo=$("#sAlvo")?.value||senhaAlvo; renderSheet(); if($("#sSenha"))$("#sSenha").value=v}
   else if(j.erro&&senhaAberta){senhaMsg=ERRO_CONTA[j.erro]||"Não consegui carregar a lista da equipe agora.";renderSheet()}}
+// Sons do Guarito: ligar e desligar, volume e um cantinho para ouvir cada som antes
+const SONS_PROVA=[["abrir","Abrir"],["feito","Tarefa feita"],["tudo","Tudo feito"],["aviso","Aviso"],["cartinha","Cartinha"],["resposta","Resposta"],["boing","Guarito"],["magia","Mágica"]];
+function sonsCartao(){const S=window.Sons; if(!S) return "";
+  return `<div class="aj cardy"><span class="label">Sons</span><small>Sonzinhos curtos e baixinhos quando você abre ou fecha uma tela, conclui uma tarefa, chega um aviso ou uma cartinha, e quando toca no Guarito.</small>
+    <label class="chave"><input type="checkbox" role="switch" data-sonson ${S.on?"checked":""}><i aria-hidden="true"></i><span>Sons do Guarito</span></label>
+    ${S.on?`<div class="seg" role="group" aria-label="Volume dos sons">${[["baixo","Baixo"],["medio","Médio"],["alto","Alto"]].map(([v,t])=>`<button data-sonsvol="${v}" aria-pressed="${S.vol===v}">${t}</button>`).join("")}</div>
+    <small style="margin-top:4px">Toque para ouvir:</small>
+    <div class="vozes">${SONS_PROVA.map(([k,t])=>`<button class="vz" data-sonsprova="${k}">${t}</button>`).join("")}</div>`:""}</div>`}
 function vozCartao(){
   if(!tts&&!dict) return "";
   const vs=tts?.voices?tts.voices():[], antigo=!!window.GuaritoNative&&(window.__gNativo||0)<3, pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
@@ -2170,7 +2181,7 @@ contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
-${fimCartao()}${avisosCartao()}${vozCartao()}
+${fimCartao()}${avisosCartao()}${vozCartao()}${sonsCartao()}
 ${winCartao()}${dobraCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
@@ -2192,7 +2203,7 @@ function tocarExemplos(box){
   rows.forEach((r,i)=>{const nome=EXEMPLOS[i].name, b=r.querySelector("b");
     depois(()=>{r.classList.add("on","typing");setState("write");B.kick(.25)},t); t+=450;
     [...nome].forEach((_,j)=>depois(()=>{b.textContent=nome.slice(0,j+1)},t+j*75)); t+=nome.length*75+220;
-    depois(()=>{r.classList.remove("typing");r.classList.add("ok");setState("cheer",520)},t); t+=700});
+    depois(()=>{r.classList.remove("typing");r.classList.add("ok");setState("cheer",520);som("feito")},t); t+=700});
   depois(()=>{btn.classList.add("pulse");setState("wave",1800);say("Agora é a sua vez!",6000)},t+150)}
 function renderInicio(box){
   iniLimpa();
@@ -2212,7 +2223,7 @@ function renderInicio(box){
     <button class="btn primary" data-ini="comecar" ${n?"":"disabled"}>${n?`Começar com ${n} área${n!==1?"s":""}`:"Escolha pelo menos uma"}</button>
     <button class="ini-link" data-ini="voltar">Ver os exemplos de novo</button></div>`}
 function fimInicio(novo){iniPasso=0;iniSel=[];iniMsg="";renderMenu();closeSheet();
-  if(novo){setState("cheer",1400);say(`Pronto, ${esc(NOME)}! As suas áreas ficam no menu aqui embaixo.`,8000);setTimeout(()=>{if(!openArea&&!flipOpen)toggleMenu(true)},2800)}}
+  if(novo){setState("cheer",1400);som("tudo");say(`Pronto, ${esc(NOME)}! As suas áreas ficam no menu aqui embaixo.`,8000);setTimeout(()=>{if(!openArea&&!flipOpen)toggleMenu(true)},2800)}}
 function mudouArea(){montarAreas();save();renderMenu();renderSheet();renderDock()}
 /* ---------- resumo em cartões ---------- */
 let deckI=0, seenCards=new Set();
@@ -2293,7 +2304,7 @@ function deckMood(x){if(!x)return;
   setState(x.end?"cheer":x.id==="atrasados"?"think":"idle",x.end?900:0); gaze(0,.8)}
 function deckGo(step){const cs=cards(); const ni=Math.max(0,Math.min(cs.length-1,deckI+step)); if(ni===deckI)return;
   if(step>0) markSeen(cs[deckI].id);
-  deckI=ni; renderSheet(); renderDock(); B.kick(.7)}
+  deckI=ni; som(cs[ni]&&cs[ni].end?"tudo":"passa"); renderSheet(); renderDock(); B.kick(.7)}
 function bindSwipe(el,cs){
   let sx=null,sy=0,dx=0,t0=0,id=null;
   el.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return; sx=e.clientX;sy=e.clientY;dx=0;t0=performance.now();id=e.pointerId;el.setPointerCapture(id);el.classList.add("drag")});
@@ -2543,7 +2554,7 @@ function fimVigia(){
   if(v===iso(0)) return; try{localStorage.setItem(FIM_VISTO,iso(0))}catch(e){}
   const mostrar=()=>{const r=fimDados();
     if(document.hidden) notificar(r.titulo,r.curta,"fimdia");
-    if(!openArea&&!flipOpen){setState("wave",1600);say(`${hello()}, ${esc(NOME)}! O resumo do seu dia está pronto. <button data-open="fimdia">Ver</button>`,20000)}
+    if(!openArea&&!flipOpen){setState("wave",1600);som("aviso");say(`${hello()}, ${esc(NOME)}! O resumo do seu dia está pronto. <button data-open="fimdia">Ver</button>`,20000)}
     renderMenu(); if(openArea==="resumo")renderSheet()};
   if(gcontas.length) diaMailBusca(true).then(mostrar,mostrar); else mostrar()}
 if(real){setTimeout(fimVigia,4000); setInterval(fimVigia,30000)}
@@ -2551,6 +2562,7 @@ if(real){setTimeout(fimVigia,4000); setInterval(fimVigia,30000)}
 function avisoImportante(lista){
   const {m,motivo}=lista[0];
   if(document.hidden) notificar(lista.length===1?"E-mail importante de "+m.from:lista.length+" e-mails importantes",lista.length===1?m.subj+" · "+motivo:lista.map(x=>x.m.from).join(", "),"mail-"+m.gid);
+  if(!document.hidden)som("aviso");
   if(!openArea&&!flipOpen){setState("think",1400);say(lista.length===1?`Importante: ${esc(m.from)} escreveu “${esc(m.subj)}”. <button data-gomail="${m.id}">Ver</button>`:`Chegaram ${lista.length} e-mails importantes. <button data-open="email">Ver</button>`,15000)}}
 // notificação do sistema: no app do celular quem mostra é o próprio Android; no navegador, enquanto o Guarito estiver aberto
 const NATIVO_AVISOS=()=>!!window.GuaritoNative&&(window.__gNativo||0)>=4&&typeof GuaritoNative.avisos==="function";
@@ -2660,10 +2672,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
   if(d.fimteste!=null){notificar("Teste do Guarito",`Oi, ${NOME}! Os avisos estão funcionando.`,"teste");say("Mandei um aviso de teste. Olhe a barra de notificações.");return}
   if(d.fdmail!=null){diaMailErro="";diaMailBusca(true);return}
   const tk=tasks.find(x=>x.id===+(d.fdfeita||d.fdadia));
-  if(d.fdfeita&&tk){tk.d=1;registrar(`Marquei como feita: “${tk.t}”`);save();setState("cheer",900);fimPinta();renderDock();return}
+  if(d.fdfeita&&tk){tk.d=1;registrar(`Marquei como feita: “${tk.t}”`);save();setState("cheer",900);som("feito");fimPinta();renderDock();return}
   if(d.fdadia&&tk){tk.due=1;registrar(`Passei para amanhã: “${tk.t}”`);save();say(`“${esc(tk.t)}” ficou para amanhã.`);fimPinta();renderDock();return}
   if(d.fdtudo!=null){const ids=fimDados().pendentes.map(x=>x.id);let n=0;for(const x of tasks)if(ids.includes(x.id)){x.due=1;n++}
-    registrar(`Passei ${n} tarefas para amanhã`);save();setState("cheer",900);say(`Passei ${plural(n,"tarefa")} para amanhã. Descanse!`);fimPinta();renderDock();return}});
+    registrar(`Passei ${n} tarefas para amanhã`);save();setState("cheer",900);som("voa");say(`Passei ${plural(n,"tarefa")} para amanhã. Descanse!`);fimPinta();renderDock();return}});
 /* ---------- aparência igual em todos os aparelhos da conta: personagem, cores, fundo, decoração e cor de destaque ---------- */
 const PREFS_KEY="guarito-prefs-"+(eu?eu.usuario:"");
 let PREFS=null;
@@ -2752,7 +2764,7 @@ async function lerGmail(minMs=120000){
     for(const m of mails) if(cx[m.a]&&m.unread&&!cx[m.a].naoLidas.includes(m.gid)) m.unread=0;
     mails.sort((a,b)=>(b.ts||0)-(a.ts||0)); montarContas(); guardarMails();
     const chegou=gcontas.filter(c=>!antes.has(c.id));
-    if(chegou.length){gEsperando=false; say(`Conta ${esc(chegou[0].email)} conectada!`,7000); setState("cheer",1200)}
+    if(chegou.length){gEsperando=false; say(`Conta ${esc(chegou[0].email)} conectada!`,7000); setState("cheer",1200); som("sucesso")}
     const imp=primeira?[]:novos.map(m=>({m,motivo:GResumo.importante({de:m.from,end:m.end,assunto:m.subj,corpo:m.body,lbl:m.lbl,lista:m.lista},FIM)})).filter(x=>x.motivo);
     if(imp.length&&FIM.imp){avisoImportante(imp)}
     else if(novos.length&&!primeira&&!openArea&&!flipOpen) say(novos.length===1?`Chegou e-mail de ${esc(novos[0].from)}. <button data-gomail="${novos[0].id}">Ver</button>`:`Chegaram ${novos.length} e-mails novos. <button data-open="email">Ver</button>`,9000);
@@ -2817,8 +2829,10 @@ let sample=null, dict=null, tts=null, speakOn=true, history=[], liveText="", dra
   if(dict){
     dict.onPartial(({text})=>{liveText=text;if(dictTarget==="flip"){flipLive((draft+" "+text).trim());return}const i=$(dictCampo());if(i)i.value=(draft+" "+text).trim();say(esc((draft+" "+text).trim()||"Estou ouvindo…"),0,true)});
     dict.onFinal(({text})=>{draft=(draft+" "+text).trim();liveText="";const i=$(dictCampo());if(i)i.value=draft});
+    let ouvia=false;
     dict.onState(({state})=>{
       listening=state==="listening"; app.classList.toggle("listening",listening&&dictTarget!=="flip"); syncMic();
+      if(listening!==ouvia&&!window.GuaritoNative)som(listening?"ouvir":"ouvirFim"); ouvia=listening;   // no celular o próprio Android já faz o bipe
       if(listening){setState("listen");if(dictTarget==="flip")flipState("listen")}
       else{setState(restState());hush();const msg=(draft+" "+liveText).trim();draft="";liveText="";
         if(msg){if(dictTarget==="chat")$("#chatInput").value="";dictTarget==="flip"?flipAsk(msg):dictTarget==="reply"?draftReply(msg):dictTarget==="novo"?draftNovo(msg):sendChat(msg,true)}
@@ -2874,7 +2888,7 @@ const TOOLS=[
    execute:({area,texto,prazo_em_dias})=>{const t=T(areaKey(area),String(texto).slice(0,120),Number.isInteger(prazo_em_dias)?prazo_em_dias:null);tasks.push(t);fresh.add(t.id);registrar(`Criei a tarefa “${t.t}” em ${AREAS[t.a].name}`);save();renderDock();return{ok:true,id:t.id}}},
   {name:"concluir_tarefa",description:"Marca uma tarefa como feita pelo id.",
    inputSchema:{type:"object",properties:{id:{type:"integer"}},required:["id"]},
-   execute:({id})=>{const t=tasks.find(x=>x.id===id);if(!t)throw new Error("Tarefa não encontrada");t.d=1;registrar(`Marquei como feita: “${t.t}”`);save();renderDock();setState("cheer",900);return{ok:true}}},
+   execute:({id})=>{const t=tasks.find(x=>x.id===id);if(!t)throw new Error("Tarefa não encontrada");t.d=1;registrar(`Marquei como feita: “${t.t}”`);save();renderDock();setState("cheer",900);som("feito",300);return{ok:true}}},
   {name:"rascunhar_resposta_email",description:`Deixa um rascunho de resposta para um e-mail, para ${NOME} revisar e enviar.`,
    inputSchema:{type:"object",properties:{email_id:{type:"integer"},rascunho:{type:"string",description:"Corpo completo do e-mail com saudação e assinatura de quem está usando o app"}},required:["email_id","rascunho"]},
    execute:({email_id,rascunho})=>{const m=mails.find(x=>x.id===email_id);if(!m)throw new Error("E-mail não encontrado");m.draft=String(rascunho).slice(0,4000);m.unread=0;registrar(`Deixei um rascunho de resposta para ${m.from}`);save();renderDock();return{ok:true,onde:"área de E-mails"}}},
@@ -2913,10 +2927,10 @@ function addSys(t){history.push({role:"sys",text:t});if(openArea==="chat")render
 async function sendChat(text,fromVoice){
   text=text.trim(); if(!text||busy) return;
   if(openArea!=="chat") openSheet("chat");
-  history.push({role:"user",text});
+  history.push({role:"user",text}); som("enviar");
   if(!sample){history.push({role:"sys",text:"Nesta versão de teste eu ainda não converso de verdade. Isso chega na próxima etapa do app."});renderSheet();return}
   const reply={role:"bot",text:"",live:true}; history.push(reply);
-  busy=true; setState("think"); say('<span class="dots"><i></i><i></i><i></i></span>',0,true); renderSheet();
+  let falhou=false; busy=true; setState("think"); say('<span class="dots"><i></i><i></i><i></i></span>',0,true); renderSheet();
   const convo=history.filter(m=>m.role!=="sys"&&m!==reply).slice(-12).map(m=>({role:m.role==="me"||m.role==="user"?"user":"assistant",content:m.text}));
   convo[convo.length-1]={role:"user",content:sistema()+"\n\nSITUAÇÃO ATUAL:\n"+contextText()+"\n\nMENSAGEM DE "+NOME.toUpperCase()+": "+text};
   while(convo.length&&convo[0].role!=="user") convo.shift();
@@ -2924,14 +2938,14 @@ async function sendChat(text,fromVoice){
   try{
     const res=await sample(convo,{cache:false,tools:TOOLS,onText:({text})=>{reply.text=text;const el=$("#liveMsg");if(el){el.textContent=text||"…";const l=$("#sheetIn");l.scrollTop=l.scrollHeight}}});
     reply.text=(res.text||reply.text||"").trim()||"Pronto!";
-  }catch(err){
+  }catch(err){ falhou=true;
     reply.text=err&&err.code==="sem_conta"?"Para conversar comigo, entre na sua conta em Ajustes. É rapidinho.":
       err&&err.code==="sem_credito"?"Meu limite de conversa deste mês acabou, então fico sem responder por aqui até ele renovar. Tarefas, agenda e contas continuam funcionando normalmente.":
       err&&err.code==="rede"?"Estou sem internet agora. Tente de novo quando a conexão voltar.":
       err&&err.code==="not_granted"?"Preciso da sua permissão para responder. Toque no microfone ou envie de novo e aceite o pedido.":
       err&&err.code==="rate_limited"?"Muitas mensagens seguidas. Espere um pouquinho e tente de novo.":"Não consegui responder agora. Tente de novo em instantes.";
   }
-  reply.live=false; busy=false; setState(restState()); if(isPeek()) hush(); else sayText(reply.text); renderSheet();
+  reply.live=false; busy=false; som(falhou?"erro":"resposta"); setState(restState()); if(isPeek()) hush(); else sayText(reply.text); renderSheet();
   if(tts&&speakOn&&fromVoice) tts.speak(paraFalar(reply.text),{language:"pt-BR"}).catch(()=>{});
 }
 function renderChat(box){
@@ -2973,7 +2987,7 @@ function spChip(){const c=$("#helloSom"); if(!c)return; const t=spAgora&&!spAgor
   if(t) c.setAttribute("aria-label",`Ouvindo ${t.titulo}, de ${t.artista}. Abrir música`)}
 async function spEstado(){const j=await pedirSpotify({op:"estado"}); if(j.erro){if(!spEst)spEst={ligado:null,conectado:false};return}
   const antes=spEst&&spEst.conectado; spEst=j;
-  if(j.conectado&&!antes&&spEsperando){spEsperando=false;spUrl=null;setState("cheer",1300);say(`Spotify conectado! É só pedir: “Guarito, toca uma música”.`,8000)}
+  if(j.conectado&&!antes&&spEsperando){spEsperando=false;spUrl=null;setState("cheer",1300);som("sucesso");say(`Spotify conectado! É só pedir: “Guarito, toca uma música”.`,8000)}
   if(!j.conectado){spAgora=null;spAvisa()} else spLer(0); spPinta()}
 async function spLer(minMs=4000){
   if(!real||!spEst||!spEst.conectado||Date.now()-spUltima<minMs) return; spUltima=Date.now();
@@ -3102,7 +3116,7 @@ document.addEventListener("change",async e=>{
         execute:({nome,valor,vencimento,linha_digitavel,tipo})=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(vencimento))||!(valor>0))throw new Error("Dados incompletos: informe valor e vencimento AAAA-MM-DD");
           lida=BL(tipo==="fatura"?"fatura":"boleto",String(nome).slice(0,80),"Arquivo enviado",Math.round(valor*100)/100,dias(vencimento),String(linha_digitavel||"").slice(0,120));bills.unshift(lida);registrar(`Li um boleto: ${lida.name}, ${brl(lida.val)}`);save();return{ok:true}}}]});
     billFilter="vencer"; if(openArea==="contas")renderSheet(); renderDock();
-    if(lida){setState("cheer",900);say(`Li a conta: ${esc(lida.name)}, ${brl(lida.val)}, ${dueTxt(lida.due)}. Confira se está certo.`,9000)} else{setState(restState());say("Não encontrei uma conta a pagar nesse arquivo.")}
+    if(lida){setState("cheer",900);som("sucesso");say(`Li a conta: ${esc(lida.name)}, ${brl(lida.val)}, ${dueTxt(lida.due)}. Confira se está certo.`,9000)} else{setState(restState());say("Não encontrei uma conta a pagar nesse arquivo.")}
   }catch(err){if(openArea==="contas")renderSheet();setState(restState());say(erroLeitura(err),8000)}});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-flipclose]")){closeFlip();return}
@@ -3118,7 +3132,7 @@ document.addEventListener("click",e=>{
     guardaDestaque();aplicaDestaque();document.querySelectorAll(".destbox").forEach(x=>x.innerHTML=destaqueEscolha());$("#sheetIn").scrollTop=sc;return}
   const am=e.target.closest(".swb[data-atmo]"); if(am){snap();room.atmo=am.dataset.atmo;saveRoom();renderRoom();renderSheet();return}
   const fl=e.target.closest("[data-floor]"); if(fl){snap();room.floor=fl.dataset.floor;saveRoom();renderRoom();renderSheet();return}
-  const pr=e.target.closest("[data-preset]"); if(pr){snap();room=fromPreset(pr.dataset.preset);selId=null;saveRoom();renderRoom();renderSheet();setState("cheer",900);say(`Ambiente ${PRESETS[pr.dataset.preset].n}!`);return}
+  const pr=e.target.closest("[data-preset]"); if(pr){snap();room=fromPreset(pr.dataset.preset);selId=null;saveRoom();renderRoom();renderSheet();setState("cheer",900);som("magia");say(`Ambiente ${PRESETS[pr.dataset.preset].n}!`);return}
   if(e.target.closest("[data-undo]")){const u=undoStack.pop();if(u){room=u;selId=null;saveRoom();renderRoom();renderSheet()}return}
   if(openArea==="decor"&&selId&&!e.target.closest(".it,#decobar,.sheet")){selId=null;renderRoom();return}
   const mc=e.target.closest("[data-mic]"); if(mc){startListening(mc.dataset.mic);return}
@@ -3146,7 +3160,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-flipopen]")){toggleMenu(false);openFlip();return}
   const bf=e.target.closest("[data-bf]"); if(bf){billFilter=bf.dataset.bf;renderSheet();return}
   const cb=e.target.closest("[data-copybill]"); if(cb){const x=bills.find(y=>y.id===+cb.dataset.copybill);copyText(x.code);cb.innerHTML=IC.check+"Copiado";say(`Código de “${esc(x.name)}” copiado. É só colar no app do banco.`);return}
-  const pb=e.target.closest("[data-paybill]"); if(pb){const x=bills.find(y=>y.id===+pb.dataset.paybill);x.paid=1;save();renderSheet();renderDock();setState("cheer",900);say(`“${esc(x.name)}” marcada como paga.`);return}
+  const pb=e.target.closest("[data-paybill]"); if(pb){const x=bills.find(y=>y.id===+pb.dataset.paybill);x.paid=1;save();renderSheet();renderDock();setState("cheer",900);som("feito");say(`“${esc(x.name)}” marcada como paga.`);return}
   const aj=e.target.closest("[data-aj]"); if(aj){const a=aj.dataset.aj;
     if(a==="sync"){syncState="esperando";renderSheet();sync();return}
     if(a==="sair"){sair();return}
@@ -3174,9 +3188,11 @@ document.addEventListener("click",e=>{
     say(n?`Apaguei ${esc(a.name)}. O que estava nela foi para ${esc(Object.values(AREAS)[0].name)}.`:`Apaguei ${esc(a.name)}.`); return}
   const bfam=e.target.closest("[data-fam]"), bi=bfam||e.target.closest("[data-bicho]");
   if(bi){const k=bfam?(avUlt[bfam.dataset.fam]&&FAMS[bfam.dataset.fam].mods.includes(avUlt[bfam.dataset.fam])?avUlt[bfam.dataset.fam]:FAMS[bfam.dataset.fam].mods[0]):bi.dataset.bicho;
-    if(k!==avatar){corSlot=null;const fa=famDe(avatar),ka=avatar;setAvatar(k);const fv=fundoDe(avatar);if(fundoJunto&&(famDe(k)!==fa||fv!==fundoDe(ka))&&ATMOS[fv]&&room.atmo!==fv){snap();room.atmo=fv;saveRoom();renderRoom()}avatarRefresca(famDe(k)!==fa);setState("cheer",1500);say(esc(BICHOS[avatar].oi),5000)}return}
+    if(k!==avatar){corSlot=null;const fa=famDe(avatar),ka=avatar;setAvatar(k);const fv=fundoDe(avatar);if(fundoJunto&&(famDe(k)!==fa||fv!==fundoDe(ka))&&ATMOS[fv]&&room.atmo!==fv){snap();room.atmo=fv;saveRoom();renderRoom()}avatarRefresca(famDe(k)!==fa);setState("cheer",1500);som("magia");say(esc(BICHOS[avatar].oi),5000)}return}
   const cs=e.target.closest("[data-cslot]"); if(cs){corSlot=corSlot===+cs.dataset.cslot?null:+cs.dataset.cslot;avatarRefresca(false);return}
   if(e.target.closest("[data-cores0]")){delete minhasCores[avatar];corSlot=null;guardaAvatar();fazGrad();aplicaAvatar();document.querySelectorAll(`[data-mod="${avatar}"] svg,.vars [data-bicho="${avatar}"] svg`).forEach(x=>x.outerHTML=miniBlob(avatar,1));avatarRefresca(false);return}
+  const sv=e.target.closest("[data-sonsvol]"); if(sv){Sons.volume(sv.dataset.sonsvol);document.querySelectorAll("[data-sonsvol]").forEach(b=>b.setAttribute("aria-pressed",String(b===sv)));som("feito");return}
+  const sp=e.target.closest("[data-sonsprova]"); if(sp){som(sp.dataset.sonsprova);if(sp.dataset.sonsprova==="boing")B.kick(1.2);return}
   const vz=e.target.closest("[data-voz]"); if(vz){if(vz.dataset.voz&&tts?.setVoice){tts.setVoice(vz.dataset.voz);vozCfg.voz=vz.dataset.voz;guardaVoz()} document.querySelectorAll(".vz").forEach(b=>b.setAttribute("aria-pressed",String(b===vz)));
     setTimeout(()=>tts?.speak(`Oi, ${NOME}! Eu sou o Guarito. Esta é a minha voz.`,{language:"pt-BR"})?.catch?.(()=>{}),150);return}
   const sl=e.target.closest("[data-sil]"); if(sl){vozCfg.sil=+sl.dataset.sil;guardaVoz();dict?.silencio?.(vozCfg.sil);renderSheet();return}
@@ -3198,7 +3214,8 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-t]"); if(t){
     const task=tasks.find(x=>x.id===+t.dataset.t); task.d=task.d?0:1; save();
     const sc=$("#sheetIn").scrollTop; renderSheet(); $("#sheetIn").scrollTop=sc; renderDock();
-    if(task.d){setState("cheer",900);const left=tasks.filter(x=>x.a===task.a&&!x.d).length;
+    if(!task.d)som("desfeito");
+    if(task.d){setState("cheer",900);const left=tasks.filter(x=>x.a===task.a&&!x.d).length;som(left?"feito":"tudo");
       say(left?`Feito! Faltam ${left} em ${esc(AREAS[task.a].name)}.`:`Tudo feito em ${esc(AREAS[task.a].name)}!`)}
     return}
   if(e.target.closest("#mascot")&&openArea!=="decor") poke();
@@ -3257,7 +3274,7 @@ document.addEventListener("submit",e=>{
     events.push({id:uid++,a:$("#evArea").value,d:selDay,t:($("#evTime").value||"09:00").slice(0,5),title:v.slice(0,80),where:"",fresh:1});save();renderSheet();renderDock();setState("write",1800);say("Marcado na agenda.");return}
   if(e.target.id!=="addForm") return;
   const v=$("#addInput").value.trim(); if(!v) return;
-  const t=T(openArea,v,0); tasks.push(t); fresh.add(t.id); save(); renderSheet(); renderDock(); $("#addInput").focus();
+  const t=T(openArea,v,0); tasks.push(t); fresh.add(t.id); som("enviar"); save(); renderSheet(); renderDock(); $("#addInput").focus();
   say("Anotado para hoje.");
 });
 document.addEventListener("change",async e=>{
@@ -3512,7 +3529,7 @@ addEventListener("scroll",()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true}
 document.fonts?.ready?.then(()=>{layout(.01);renderDock()});
 let first=true; const key="guarito2-"+now.toDateString();
 try{first=!localStorage.getItem(key);localStorage.setItem(key,"1")}catch(e){}
-if(first) setState("wave",2800);
+if(first){setState("wave",2800);som("ola",350)}
 {let aviso="";try{aviso=sessionStorage.getItem("guarito-aviso")||"";sessionStorage.removeItem("guarito-aviso")}catch(e){}
  if(aviso){setState("wave",2600);setTimeout(()=>say(esc(aviso),7000),700)}
  else if(presEst==="1") setTimeout(mostraPlaca,first?1900:1200);
@@ -4039,7 +4056,7 @@ async function entregar(r,direto){
   cc.querySelector(".cc-x").addEventListener("click",()=>{ if(!cc.classList.contains("lida")){EQ.adiadas.push(r)} fechar(()=>{renderFaixa();say(`Guardei a cartinha de ${esc(nome)}. Toque no envelope lá em cima quando quiser abrir.`,6000)})});
   requestAnimationFrame(()=>cc.classList.add("vis"));
   const abrir=async()=>{
-    if(cc.classList.contains("abrindo"))return; cc.classList.add("abrindo","lida"); dica.classList.remove("vis");
+    if(cc.classList.contains("abrindo"))return; cc.classList.add("abrindo","lida"); dica.classList.remove("vis"); som("abreCarta");
     eqVisto.add(r.id); guardaEq(); if(r.para===eu.usuario&&!r.lido){r.lido=Date.now();eqApi({op:"lido",ids:[r.id]})}
     EQ.adiadas=EQ.adiadas.filter(x=>x.id!==r.id); renderFaixa(); if(EQ.cartas&&!EQ.cartas.some(x=>x.id===r.id))EQ.cartas.unshift(r);
     if(!eqCalmo()){
@@ -4073,11 +4090,12 @@ async function entregar(r,direto){
     ky.push({transform:"translateY(0)",offset:a,easing:"cubic-bezier(.2,.6,.4,1)"},{transform:`translateY(${-h}px)`,offset:m,easing:"cubic-bezier(.6,0,.8,.4)"});
     kc.push({transform:"scale(1.1,.88)",offset:a},{transform:"scale(.94,1.07)",offset:a+.18/hops},{transform:"scale(1,1)",offset:m})}
   ky.push({transform:"translateY(0)",offset:1}); kc.push({transform:"scale(1.14,.86)",offset:.96},{transform:"scale(1,1)",offset:1});
+  [1,2,3].forEach(i=>setTimeout(()=>{if(!fechado)som("pulo")},dur*i/3-30));
   anima(sombra,[0,1,2].flatMap(i=>[{transform:"scale(1)",opacity:1,offset:i/3},{transform:"scale(.7)",opacity:.5,offset:i/3+1/6}]).concat([{transform:"scale(1)",opacity:1,offset:1}]),{duration:dur});
   anima(pula,ky,{duration:dur}); await anima(corpo,kc,{duration:dur}); if(fechado)return;
   // 2) para, olha e anuncia
   anima(corpo,[{transform:"scale(1.1,.9)"},{transform:"scale(.96,1.05)"},{transform:"scale(1)"}],{duration:420,easing:"ease-out"});
-  fala.classList.add("vis"); await espera(650); if(fechado)return;
+  fala.classList.add("vis"); som("cartinha"); await espera(650); if(fechado)return;
   // 3) o envelope sai das mãos e vem para o meio da tela
   const mb=mao.getBoundingClientRect(); envBox.style.opacity=1; const eb=envBox.getBoundingClientRect(); mao.style.visibility="hidden";
   const dx=(mb.left+mb.width/2)-(eb.left+eb.width/2), dy=(mb.top+mb.height/2)-(eb.top+eb.height/2), s=mb.width/eb.width;
@@ -4130,9 +4148,10 @@ async function enviarCarta(){
   if(!p){say("Não achei essa pessoa na equipe.",3500);return}
   const b=$("[data-eqenvia]"); if(b){b.disabled=true;b.textContent="Enviando…"}
   const r=await eqApi({op:"enviar",para:p.usuario,txt,papel:eqRasc.papel,selo:eqRasc.selo,av:avatar,cores:coresOk(minhasCores[avatar])?minhasCores[avatar]:null});
-  if(!r||r.erro||!r.recado){if(b){b.disabled=false;b.textContent="Enviar cartinha"}
+  if(!r||r.erro||!r.recado){som("erro");if(b){b.disabled=false;b.textContent="Enviar cartinha"}
     say(r&&r.erro==="rede"?"Estou sem internet agora. A cartinha ficou aqui, tente de novo daqui a pouco.":r&&r.erro==="limite"?"Muitas cartinhas seguidas. Espere um pouquinho.":"Não consegui enviar agora. Tente de novo.",6000);return}
   // a folha vira envelope e sai voando
+  som("voa");
   const papel=$("#eqPapel"), pb=papel&&papel.getBoundingClientRect(), ab=app.getBoundingClientRect();
   if(papel&&!eqCalmo()){
     const v=document.createElement("div"); v.className="eqvoa"; const w=Math.min(220,pb.width*.6);
@@ -4150,6 +4169,8 @@ document.addEventListener("input",e=>{
   if(e.target.id==="eqTxt"){eqRasc.txt=e.target.value;const c=$("#eqCont");if(c)c.textContent=e.target.value.length+"/500"}
   if(e.target.id==="eqFrase"){const x=$("[data-eqlimpa]");if(x)x.hidden=!e.target.value}});
 document.addEventListener("change",e=>{if(e.target.id==="eqFrase")mudaFrase(e.target.value)});
+document.addEventListener("change",e=>{if(!e.target.matches||!e.target.matches("[data-sonson]"))return;Sons.ligar(e.target.checked);if(e.target.checked)som("ola");const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc});
+window.Sons&&Sons.quieto(()=>listening);   // com o microfone aberto o Guarito fica quieto, para o som não entrar no ditado
 document.addEventListener("keydown",e=>{if(e.target.id==="eqFrase"&&e.key==="Enter"){e.preventDefault();e.target.blur()}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-eqpara],[data-eqvolta],[data-eqpap],[data-eqsel],[data-eqenvia],[data-eqfr],[data-eqlimpa],[data-eqver]"); if(!t)return;
   if(t.dataset.eqpara){eqPara=t.dataset.eqpara;eqRasc.txt="";renderSheet();$("#sheetIn").scrollTop=0;setTimeout(()=>{const x=$("#eqTxt");if(x)x.focus({preventScroll:true})},350);return}
