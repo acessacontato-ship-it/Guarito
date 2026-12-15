@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-5"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-6"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -544,9 +544,10 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .upd i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent);animation:updp 2.2s infinite}
 .upd b{font-weight:600;height:24px;padding:0 10px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:var(--prion);font-size:12.5px}
 .upd:active{transform:translateX(-50%) scale(.96)}
+#upd:not([hidden])+#updApk{top:calc(108px + env(safe-area-inset-top,0px))}
 @keyframes updin{from{opacity:0;transform:translate(-50%,-16px)}}
 @keyframes updp{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.app.mini .upd span{display:none}.app.mini .upd{top:4px;height:30px}
+.app.mini .upd span{display:none}.app.mini .upd{top:4px;height:30px}.app.mini #upd:not([hidden])+#updApk{top:38px}
 /* boas-vindas e áreas de cada pessoa */
 .app.inicio .dock{opacity:0;pointer-events:none}
 /* antes de entrar: só o olá e o convite, sem dados de ninguém */
@@ -1448,6 +1449,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   </header>
   <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button><button class="hchip glass hsom" data-open="musica" id="helloSom" hidden></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <button class="upd glass" id="upd" hidden><i></i><span>Atualização disponível</span><b>Atualizar</b></button>
+  <button class="upd glass" id="updApk" data-apknovo hidden><i></i><span>App novo do celular</span><b>Atualizar</b></button>
   <div class="bubble glass" id="bubble" role="status"></div>
   <div class="decobar glass" id="decobar" hidden></div>
 
@@ -2656,6 +2658,8 @@ function apkAtualizar(){
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
   say(`Vou abrir a página de download no Chrome. Lá, toque em <b>Baixar</b> e depois em <b>Instalar</b>. <a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir</a>`,20000);
   try{location.href="googlechrome://navigate?url="+encodeURIComponent(pag)}catch(e){}}
+// enquanto o app do celular for antigo, fica um selo "App novo do celular" no alto da tela
+setTimeout(()=>{const b=$("#updApk"); if(b&&apkVelho()) b.hidden=false},1500);
 // uma vez por dia, quem está com o app antigo ouve do Guarito que tem atualização
 setTimeout(()=>{if(!real||!apkVelho()||openArea||flipOpen)return; const k="guarito-apk-aviso", hoje=new Date().toDateString();
   try{if(localStorage.getItem(k)===hoje)return;localStorage.setItem(k,hoje)}catch(e){return}
