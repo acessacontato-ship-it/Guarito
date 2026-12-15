@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-6"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-7"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -2158,7 +2158,7 @@ function vozCartao(){
   const vs=tts?.voices?tts.voices():[], antigo=!!window.GuaritoNative&&(window.__gNativo||0)<3, pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
   return `<div class="aj cardy"><span class="label">Voz</span>
     ${antigo?`<small>Este aparelho está com a versão antiga do app. Para escolher a voz e ter a escuta mais paciente, instale a versão nova por cima: abra a página de download no navegador do celular.</small>
-      <div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir no Chrome</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`:
+      <div class="btns"><a class="btn" href="${esc(pag)}">Abrir a página de download</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`:
     `${tts?`<small>${vs.length>1?"Toque numa voz para ouvir e escolher. As marcadas com “online” costumam ser as mais naturais e precisam de internet.":vs.length?"Este aparelho tem uma voz em português.":"Uso a voz em português do aparelho."}</small>
       ${vs.length?`<div class="vozes">${vs.map((v,i)=>`<button class="vz" data-voz="${esc(v.id)}" aria-pressed="${!!v.atual}">${v.nome&&v.nome.length<22?esc(v.nome):"Voz "+(i+1)}${v.rede?"<em>online</em>":""}</button>`).join("")}</div>`:`<div class="btns"><button class="btn" data-voz="">Ouvir a voz</button></div>`}`:""}
     ${dict?.silencio?`<small style="margin-top:6px">Quanto silêncio eu espero antes de parar de ouvir:</small>
@@ -2656,8 +2656,9 @@ function apkAtualizar(){
   const N=window.GuaritoNative;
   if(N&&typeof N.atualizar==="function"&&N.atualizar()){say("Estou baixando a versão nova. Quando terminar, é só tocar em <b>Instalar</b>.",9000);return}
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
-  say(`Vou abrir a página de download no Chrome. Lá, toque em <b>Baixar</b> e depois em <b>Instalar</b>. <a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir</a>`,20000);
-  try{location.href="googlechrome://navigate?url="+encodeURIComponent(pag)}catch(e){}}
+  // o app do celular manda o endereço de /baixar para o navegador do aparelho (Chrome ou Samsung Internet), que baixa e instala
+  say(`Abri a página de download no navegador. Lá, toque em <b>Baixar</b> e depois em <b>Instalar</b>. <a class="btn" href="${esc(pag)}">Abrir de novo</a>`,20000);
+  try{location.href=pag}catch(e){}}
 // enquanto o app do celular for antigo, fica um selo "App novo do celular" no alto da tela
 setTimeout(()=>{const b=$("#updApk"); if(b&&apkVelho()) b.hidden=false},1500);
 // uma vez por dia, quem está com o app antigo ouve do Guarito que tem atualização
@@ -2668,7 +2669,7 @@ function avisosCartao(){
   const nat=NATIVO_AVISOS(), velho=!!window.GuaritoNative&&!nat, perm=nat?(typeof GuaritoNative.podeAvisar==="function"&&!GuaritoNative.podeAvisar()?"default":"granted"):permissaoWeb();
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
   const st=velho?`<small>Para eu avisar com o app fechado, o celular precisa da versão nova do app (${APK_NOME}). Instale por cima, pela página de download, aberta no navegador do celular.</small>
-      <div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir no Chrome</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`
+      <div class="btns"><a class="btn" href="${esc(pag)}">Abrir a página de download</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`
     :nat?(perm==="granted"?`<small>Os avisos chegam mesmo com o app fechado. Mais ou menos a cada meia hora, das 7h às 22h, eu confiro se chegou conta a pagar, e-mail importante ou cartinha da equipe. Não aviso cada e-mail que chega: só esses.</small>${avisosConferencia()}`
       :`<small>O Android ainda não deixou o Guarito mostrar notificações.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`)
     :perm==="nao"?`<small>Este navegador não mostra notificações. No celular, use o app do Guarito.</small>`
@@ -3677,7 +3678,7 @@ function dobraCartao(){
     <label class="chave"><input type="checkbox" role="switch" data-dobraon ${DOBRA.on?"checked":""}><i aria-hidden="true"></i><span>Animar ao abrir e fechar</span></label>
     <div class="btns">${[["livro","Livro"],["cortina","Cortina"],["luz","Luz no vinco"],["gotas","Gotas"]].map(([k,n])=>`<button class="btn${DOBRA.est===k?" primary":""}" data-dobraest="${k}" aria-pressed="${DOBRA.est===k}">${n}</button>`).join("")}</div>
     <small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}${DOBRA.sensor?" · dobradiça a "+Math.round(DOBRA.ang)+"°":""}</small>
-    ${DOBRA.sensor?`<small>Sensor da dobradiça ligado: eu acompanho a dobra ao vivo e, com o celular meio aberto em cima da mesa, sento no vinco.</small>`:window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (0.8) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
+    ${DOBRA.sensor?`<small>Sensor da dobradiça ligado: eu acompanho a dobra ao vivo e, com o celular meio aberto em cima da mesa, sento no vinco.</small>`:window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (${APK_NOME}) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="${esc(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
     <div class="btns">${(t!=="flip"?[["fold-abre","Ver: abrir o Fold"],["fold-fecha","Ver: fechar o Fold"]]:[]).concat(t!=="fold"?[["flip-abre","Ver: abrir o Flip"],["flip-fecha","Ver: fechar o Flip"]]:[]).map(([k,n])=>`<button class="btn" data-dobraver="${k}">${n}</button>`).join("")}</div></div>`}
 document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-dobraest]");if(q){DOBRA.est=q.dataset.dobraest;try{localStorage.setItem("guarito-dobra-estilo",DOBRA.est)}catch(x){}renderSheet();return}
   const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
