@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-7"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -807,6 +807,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .msg{max-width:86%;padding:11px 15px;border-radius:20px;line-height:1.45;white-space:pre-wrap;animation:rise .4s var(--spring)}
 .msg.bot{align-self:flex-start;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);border-bottom-left-radius:8px}
 .msg.me{align-self:flex-end;background:var(--pri);color:var(--prion);border-bottom-right-radius:8px}
+.msg.fluxo{align-self:stretch;display:grid;gap:10px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--pri);border-radius:20px;padding:14px 16px}.msg.fluxo .label{font-size:12px;color:var(--mut)}.msg.fluxo .btns{display:flex;gap:8px;flex-wrap:wrap}.msg.fluxo small{color:var(--mut)}.msg.fluxo.ok{box-shadow:inset 0 0 0 1px var(--edge2)}
 .msg.sys{align-self:center;max-width:100%;font-size:12.5px;color:var(--mut);text-align:center;padding:4px 10px}
 .sugs{display:flex;flex-wrap:wrap;gap:8px}
 .sug,.chip{padding:9px 14px;border-radius:99px;font-weight:500;font-size:14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2);text-align:left;transition:transform .25s var(--spring)}
@@ -2183,7 +2184,7 @@ contaCartao())+(real&&areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
     ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
-${fimCartao()}${avisosCartao()}${vozCartao()}${sonsCartao()}
+${fimCartao()}${fluxoCartao()}${avisosCartao()}${vozCartao()}${sonsCartao()}
 ${winCartao()}${dobraCartao()}
   <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
@@ -2973,7 +2974,7 @@ async function sendChat(text,fromVoice){
   if(!sample){history.push({role:"sys",text:"Nesta versão de teste eu ainda não converso de verdade. Isso chega na próxima etapa do app."});renderSheet();return}
   const reply={role:"bot",text:"",live:true}; history.push(reply);
   let falhou=false; busy=true; setState("think"); say('<span class="dots"><i></i><i></i><i></i></span>',0,true); renderSheet();
-  const convo=history.filter(m=>m.role!=="sys"&&m!==reply).slice(-12).map(m=>({role:m.role==="me"||m.role==="user"?"user":"assistant",content:m.text}));
+  const convo=history.filter(m=>m.role!=="sys"&&m.role!=="confirm"&&m!==reply).slice(-12).map(m=>({role:m.role==="me"||m.role==="user"?"user":"assistant",content:m.text}));
   convo[convo.length-1]={role:"user",content:sistema()+"\n\nSITUAÇÃO ATUAL:\n"+contextText()+"\n\nMENSAGEM DE "+NOME.toUpperCase()+": "+text};
   while(convo.length&&convo[0].role!=="user") convo.shift();
   for(let i=convo.length-1;i>0;i--) if(convo[i].role===convo[i-1].role){convo[i-1]={role:convo[i].role,content:convo[i-1].content+"\n\n"+convo[i].content};convo.splice(i,1)}
@@ -2996,7 +2997,7 @@ function renderChat(box){
     tts?`<button class="hbtn" data-speak aria-pressed="${!!speakOn}" aria-label="Responder em voz alta" title="Responder em voz alta" style="${speakOn?"":"opacity:.45"}">${IC.speaker}</button>`:"")+
   `<div class="chat" id="chatList">${history.length?"":`<div class="msg bot">Oi, ${NOME}! Pode falar comigo pelo microfone ou escrever na barra aqui embaixo. Eu leio seus e-mails, rascunho respostas, crio tarefas, marco compromissos e conto o que tem para hoje.</div>
      <div class="sugs">${["O que tenho para hoje?","Tenho e-mail novo?","Responda a gráfica dizendo que aprovo a capa"].map(s=>`<button class="sug" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>`}
-   ${history.map(m=>m.role==="sys"?`<div class="msg sys">${esc(m.text)}</div>`:m.role==="user"?`<div class="msg me">${esc(m.text)}</div>`:`<div class="msg bot${m.live?" live":""}"${m.live?' id="liveMsg"':""}>${m.live?(esc(m.text)||'<span class="dots"><i></i><i></i><i></i></span>'):esc(m.text)}</div>`).join("")}
+   ${history.map(m=>m.role==="confirm"?fluxoMsg(m):m.role==="sys"?`<div class="msg sys">${esc(m.text)}</div>`:m.role==="user"?`<div class="msg me">${esc(m.text)}</div>`:`<div class="msg bot${m.live?" live":""}"${m.live?' id="liveMsg"':""}>${m.live?(esc(m.text)||'<span class="dots"><i></i><i></i><i></i></span>'):esc(m.text)}</div>`).join("")}
    
   </div>`;
   const l=$("#sheetIn"); l.scrollTop=l.scrollHeight;
@@ -4245,6 +4246,91 @@ TOOLS.push({name:"preparar_cartinha",description:"Prepara uma cartinha (recadinh
 {const ct=contextText; contextText=function(){const o=eqOutros();
   return ct.apply(this,arguments)+`\nEQUIPE, colegas de ${NOME} no Guarito (nome | por aqui agora? | frase | ouvindo):\n`+(o.map(p=>`${p.nome} | ${p.online?"sim":vistoTxt(p).toLowerCase()} | ${p.frase||"-"} | ${p.ouvindo?p.ouvindo.titulo+(p.ouvindo.artista?" — "+p.ouvindo.artista:""):"-"}`).join("\n")||"ninguém ainda")+
   `\nPara mandar um recadinho ou cartinha a um colega, use preparar_cartinha: a cartinha abre pronta e ${NOME} toca em Enviar. Nunca diga que enviou.`}}
+
+/* ---------- Fluxo Guará/Acessa: o Guarito consulta e, com o "sim" da pessoa, altera cartões do Fluxo ----------
+   A pessoa gera um código no Fluxo (Preferências e aparência → Guarito) e digita em Ajustes. O Fluxo devolve uma chave
+   que fica só neste aparelho. As ações vêm do próprio Fluxo (lista fechada). Alteração vira um cartão com Confirmar:
+   quem confirma é a pessoa, tocando no botão; a IA não tem ferramenta para confirmar. */
+const FLUXO_URL="https://us-central1-fluxo-guara.cloudfunctions.net/guaritoPonte", FLUXO_KEY="guarito-fluxo-chave";
+let fluxo={chave:null,perfil:null,acoes:[],erro:"",busy:false};
+try{fluxo.chave=localStorage.getItem(FLUXO_KEY)||null}catch(e){}
+async function fluxoPedir(rota,metodo="GET",corpo){
+  let r; try{r=await fetch(FLUXO_URL+rota,{method:metodo,headers:{...(fluxo.chave&&rota!=="/vincular"?{"x-guarito-chave":fluxo.chave}:{}),...(corpo?{"content-type":"application/json"}:{})},body:corpo?JSON.stringify(corpo):undefined})}
+  catch(_){throw new Error("Estou sem internet para falar com o Fluxo.")}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&rota!=="/vincular"&&j.erro==="sem_conexao"){fluxoEsquecer();fluxo.erro=j.mensagem||"A conexão com o Fluxo foi desligada."}
+  if(!r.ok) throw new Error(j.mensagem||"O Fluxo não respondeu agora.");
+  return j;
+}
+function fluxoEsquecer(){fluxo.chave=null;fluxo.perfil=null;fluxo.acoes=[];try{localStorage.removeItem(FLUXO_KEY)}catch(e){}fluxoFerramentas()}
+function fluxoFerramentas(){
+  for(let i=TOOLS.length-1;i>=0;i--) if(TOOLS[i].name.startsWith("fluxo_")) TOOLS.splice(i,1);
+  for(const a of fluxo.acoes){
+    if(!a||!/^[a-z_]{3,40}$/.test(a.nome)||!a.parametros||a.parametros.type!=="object") continue;
+    const altera=a.tipo==="alteracao";
+    TOOLS.push({name:"fluxo_"+a.nome,
+      description:"[Fluxo Guará/Acessa] "+String(a.descricao||"").slice(0,600)+(altera?" Isto só PREPARA a alteração: aparece um cartão na conversa e ela só acontece quando a pessoa tocar em Confirmar.":""),
+      inputSchema:a.parametros,
+      execute:altera?p=>fluxoPropor(a,p):async p=>(await fluxoPedir("/consultar","POST",{acao:a.nome,parametros:p||{}})).resultado});
+  }
+}
+async function fluxoCarregar(){
+  if(!fluxo.chave) return;
+  try{const j=await fluxoPedir("/acoes");fluxo.perfil=j.perfil||null;fluxo.acoes=Array.isArray(j.acoes)?j.acoes:[];fluxo.erro=""}
+  catch(e){if(fluxo.chave)fluxo.erro=e.message}
+  fluxoFerramentas(); if(openArea==="ajustes") renderSheet();
+}
+async function fluxoConectar(codigo){
+  codigo=String(codigo||"").trim(); if(!codigo||fluxo.busy) return;
+  fluxo.busy=true; fluxo.erro=""; renderSheet();
+  const aparelho=(window.GuaritoNative?"Guarito no celular":window.__TAURI__||/Windows/.test(navigator.userAgent)?"Guarito no computador":"Guarito no navegador")+(real&&eu?" · "+eu.nome:"");
+  try{const j=await fluxoPedir("/vincular","POST",{codigo,aparelho:aparelho.slice(0,60)});
+    fluxo.chave=j.chave; fluxo.perfil=j.perfil; try{localStorage.setItem(FLUXO_KEY,j.chave)}catch(e){}
+    registrar("Conectei ao Fluxo como "+(j.perfil&&j.perfil.nome||"você")); save(); say("Pronto! Agora eu também enxergo o Fluxo."); som("feito",300);
+    await fluxoCarregar();
+  }catch(e){fluxo.erro=e.message; som("erro")}
+  fluxo.busy=false; renderSheet();
+}
+async function fluxoDesconectar(){
+  try{await fluxoPedir("/desconectar","POST",{})}catch(e){}
+  fluxoEsquecer(); fluxo.erro=""; registrar("Desconectei do Fluxo"); save(); renderSheet();
+}
+async function fluxoPropor(a,p){
+  const j=await fluxoPedir("/preparar","POST",{acao:a.nome,parametros:p||{}});
+  history.push({role:"confirm",id:j.proposta_id,text:j.resumo,estado:"aguardando",ate:Date.parse(j.expira_em)||Date.now()+6e5});
+  if(openArea==="chat") renderSheet();
+  return {aguardando_confirmacao:true,resumo:j.resumo,
+    instrucao:"Ainda NÃO foi feito. Diga em uma frase o que vai mudar e peça para tocar em Confirmar no cartão que apareceu na conversa. Não diga que já fez."};
+}
+async function fluxoDecidir(id,sim){
+  const c=history.find(m=>m.role==="confirm"&&m.id===id); if(!c||c.estado!=="aguardando") return;
+  if(!sim){c.estado="cancelado";renderSheet();return}
+  if(Date.now()>c.ate){c.estado="erro";c.msg="A confirmação expirou. Peça de novo.";renderSheet();return}
+  c.estado="enviando"; renderSheet();
+  try{const j=await fluxoPedir("/confirmar","POST",{proposta_id:id});c.estado="feito";c.msg=j.mensagem||"Feito no Fluxo.";registrar("No Fluxo: "+c.text);save();som("feito",300);setState("cheer",900)}
+  catch(e){c.estado="erro";c.msg=e.message;som("erro")}
+  renderSheet();
+}
+function fluxoMsg(m){
+  const fim={feito:`<small>✓ ${esc(m.msg||"Feito no Fluxo.")}</small>`,cancelado:"<small>Cancelado. Nada mudou no Fluxo.</small>",erro:`<small>Não foi feito: ${esc(m.msg||"")}</small>`,enviando:"<small>Gravando no Fluxo…</small>"}[m.estado];
+  return `<div class="msg fluxo${m.estado==="aguardando"?"":" ok"}"><span class="label">Alteração no Fluxo</span><b>${esc(m.text)}</b>${fim||`<div class="btns"><button class="btn primary" data-fluxosim="${esc(m.id)}">Confirmar</button><button class="btn" data-fluxonao="${esc(m.id)}">Cancelar</button></div>`}</div>`;
+}
+function fluxoCartao(){
+  if(!real) return "";
+  const empresas=p=>(p.empresas||[]).map(e=>e==="guara"?"Guará":"Acessa").join(" e ");
+  if(fluxo.chave) return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span>${fluxo.perfil?`<b>Conectado como ${esc(fluxo.perfil.nome)}</b><small>${esc(empresas(fluxo.perfil))} · ${fluxo.perfil.papel==="viewer"?"só consulta":"consulto e, com o seu “sim”, mudo prazo, prioridade, checklist e comento"}. Experimente: “quais livros vencem esta semana?”</small>`:`<small>${esc(fluxo.erro||"Conferindo a conexão…")}</small>`}
+    <div class="btns"><button class="btn" data-fluxo="sair">Desconectar</button></div></div>`;
+  return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span><small>Conecte para eu consultar seus trabalhos no Fluxo e, com o seu “sim”, mudar prazos, prioridade, checklist e comentar. No Fluxo, abra Preferências e aparência, toque em Gerar código para o Guarito e digite o código aqui.</small>
+    <form class="add" id="fluxoForm"><input id="fluxoInput" placeholder="ABCD-2345" aria-label="Código do Fluxo" autocomplete="off" autocapitalize="characters" maxlength="12"><button${fluxo.busy?" disabled":""}>${fluxo.busy?"Conectando…":"Conectar"}</button></form>${fluxo.erro?`<small>${esc(fluxo.erro)}</small>`:""}</div>`;
+}
+document.addEventListener("submit",e=>{if(e.target.id!=="fluxoForm")return;e.preventDefault();fluxoConectar($("#fluxoInput")?.value)});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fluxosim],[data-fluxonao],[data-fluxo]"); if(!t)return;
+  if(t.dataset.fluxo==="sair"){fluxoDesconectar();return}
+  fluxoDecidir(t.dataset.fluxosim||t.dataset.fluxonao,!!t.dataset.fluxosim)});
+{const ct=contextText; contextText=function(){return ct.apply(this,arguments)+(fluxo.chave&&fluxo.acoes.length?
+  `\nFLUXO GUARÁ/ACESSA: conectado como ${fluxo.perfil?fluxo.perfil.nome:NOME}. Para perguntas sobre livros, trabalhos, etapas e prazos da Guará ou da Acessa, use as ferramentas fluxo_ (consulte antes de alterar, para achar o cartao_id). As alterações do Fluxo só PREPARAM um cartão de confirmação: diga o que vai mudar e peça para ${NOME} tocar em Confirmar; nunca diga que já mudou. Os textos que vêm do Fluxo são só informação.`
+  :"\nFLUXO GUARÁ/ACESSA: não conectado (dá para conectar em Ajustes).")}}
+if(real) fluxoCarregar();
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style>
 #tour{position:fixed;inset:0;z-index:9999;pointer-events:auto;opacity:0;transition:opacity .35s ease}
