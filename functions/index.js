@@ -287,6 +287,17 @@ async function cfgDe(uid, veio) {
 const hojeOk = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const desdeOk = v => typeof v === "number" && isFinite(v) && v > Date.now() - 3 * 864e5 && v < Date.now() + 864e5;
 
+// Cartinhas da equipe ainda não lidas, para o celular avisar com o app fechado (mesmo formato dos e-mails importantes)
+async function cartasNovas(uid, desde) {
+  try {
+    const s = await db().collection("guarito_recados").where("para", "==", uid).where("lido", "==", 0).get();
+    return s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.em >= desde - 6e5).sort((a, b) => b.em - a.em).slice(0, 5).map(r => {
+      const nome = String(r.deNome || r.de || "Alguém").split(" ")[0], txt = String(r.txt || "").replace(/\s+/g, " ");
+      return { gid: "carta-" + r.id, tipo: "carta", de: nome, assunto: txt.length > 110 ? txt.slice(0, 107) + "…" : txt, motivo: "Cartinha da equipe",
+        ts: r.em, titulo: "Cartinha de " + nome, texto: txt.length > 300 ? txt.slice(0, 297) + "…" : txt, abrir: "equipe" };
+    });
+  } catch (e) { console.error("Erro nas cartinhas para o aviso", e.message); return []; }
+}
 const ultimaLeitura = new Map(); // uma leitura a cada 10 s por pessoa, por instância
 const ultimoDia = new Map();
 exports.gmail = onRequest(
@@ -296,6 +307,10 @@ exports.gmail = onRequest(
     const quem = await quemE(req, res); if (!quem) return;
     const b = req.body || {}, op = b.op;
     try {
+      if (op === "avisos") {
+        const snap = await db().collection("guarito_avisos").doc(quem.uid).get();
+        return res.json({ ultima: snap.exists ? snap.data().ultima || 0 : 0 });
+      }
       if (op === "contas") return res.json({ ligado: temGoogle(), contas: (await gmailDocs(quem.uid)).map(contaPublica) });
       if (op === "area" || op === "remover") {
         if (!/^c[0-9a-f]{16}$/.test(String(b.conta))) return res.status(400).json({ erro: "conta" });
@@ -330,6 +345,18 @@ exports.gmail = onRequest(
         const todas = Object.values(contas).filter(c => !c.erro);
         const mail = docs.length ? { novos: todas.reduce((s, c) => s + c.novos, 0), respondidos: todas.reduce((s, c) => s + c.respondidos, 0),
           enviados: todas.reduce((s, c) => s + c.enviados, 0), importantes: todas.flatMap(c => c.importantes.map(i => ({ ...i, conta: c.email }))).sort((x, y) => y.ts - x.ts) } : null;
+        if (op === "importantes") {
+          // quem pergunta é o celular, com o app fechado: cada item já vem com o título do aviso e onde o toque abre
+          for (const i of mail ? mail.importantes : []) {
+            i.titulo = i.motivo === "Conta a pagar" ? "Conta a pagar: " + i.de : "Importante: " + i.de;
+            i.abrir = "email";
+          }
+          const cartas = cfg.cartas ? await cartasNovas(quem.uid, b.desde) : [];
+          const lista = (mail ? mail.importantes : []).concat(cartas);
+          // a hora da última conferência, para o cartão de Notificações mostrar se o celular está deixando o Guarito trabalhar
+          try { await db().collection("guarito_avisos").doc(quem.uid).set({ ultima: agora, achou: lista.length }, { merge: true }); } catch (e) {}
+          return res.json({ contas, mail: { ...(mail || { novos: 0, respondidos: 0, enviados: 0 }), importantes: lista } });
+        }
         if (op !== "resumo") return res.json({ contas, mail });
         let dados = {};
         try { const snap = await db().collection("guarito_dados").doc(quem.uid).get(); if (snap.exists) dados = JSON.parse(snap.data().json); } catch (e) { dados = {}; }

@@ -17,7 +17,7 @@
   const diasEntre = (a, b) => { const p = s => { const [y, m, d] = String(s).split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / DIA); };
 
   // Preferências do fim do dia (ficam junto da aparência, sincronizadas entre os aparelhos da conta)
-  const PADRAO = { on: 1, hora: "18:00", uteis: 0, notif: 1, imp: 1, alertas: 1, gmail: 1, vip: [], palavras: ["urgente", "prazo", "importante", "intimação", "vence hoje"] };
+  const PADRAO = { on: 1, hora: "18:00", uteis: 0, notif: 1, imp: 1, alertas: 1, contas: 1, cartas: 1, gmail: 1, vip: [], palavras: ["urgente", "prazo", "importante", "intimação", "vence hoje"] };
   function config(c) {
     c = c && typeof c === "object" ? c : {};
     const lista = (v, max) => (Array.isArray(v) ? v.filter(x => typeof x === "string").map(x => x.trim().slice(0, 60)).filter(Boolean).slice(0, max) : null);
@@ -25,7 +25,8 @@
       on: c.on === 0 ? 0 : 1,
       hora: typeof c.hora === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(c.hora) ? c.hora : PADRAO.hora,
       uteis: c.uteis ? 1 : 0,
-      notif: c.notif === 0 ? 0 : 1, imp: c.imp === 0 ? 0 : 1, alertas: c.alertas === 0 ? 0 : 1, gmail: c.gmail === 0 ? 0 : 1,
+      notif: c.notif === 0 ? 0 : 1, imp: c.imp === 0 ? 0 : 1, alertas: c.alertas === 0 ? 0 : 1,
+      contas: c.contas === 0 ? 0 : 1, cartas: c.cartas === 0 ? 0 : 1, gmail: c.gmail === 0 ? 0 : 1,
       vip: lista(c.vip, 30) || [], palavras: lista(c.palavras, 30) || PADRAO.palavras.slice(),
     };
   }
@@ -42,6 +43,14 @@
     [/alerta de seguran[cç]a|novo (login|acesso)|nova conex[aã]o|atividade suspeita|tentativa de (login|acesso)|senha (foi )?(alterada|redefinida)|proteja (a )?sua conta|security alert|new sign-in/i, "Alerta de segurança"],
     [/pagamento (foi )?(recusado|negado)|n[aã]o conseguimos (cobrar|processar)|atualize (a|sua) forma de pagamento|cart[aã]o (foi )?recusado/i, "Pagamento recusado"],
   ];
+  // Conta a pagar: fatura, boleto, vencimento, cobrança, segunda via, guias e impostos. Vale também para e-mail automático
+  // (que o Gmail põe em "Atualizações"), mas nunca para propaganda nem para aviso de que já foi pago.
+  const CONTA = /(^|[^a-z0-9])(faturas?|boletos?|vencimentos?|vence(m)?( hoje| amanha| em)?|vencid[ao]s?|cobrancas?|2a via|segunda via|pagamento (pendente|em aberto|em atraso|agendado para)|conta (de (luz|agua|energia|telefone|celular|internet|gas|condominio)|digital|disponivel|chegou)|mensalidades?|darf|das mei|das do simples|iptu|ipva|guia de (recolhimento|pagamento)|aviso de debito|debito (em aberto|pendente))($|[^a-z0-9])/;
+  const PAGO = /(^|[^a-z0-9])(pagamento (confirmado|recebido|aprovado|realizado|efetuado)|recebemos (o )?(seu )?pagamento|comprovante|foi pag[ao]|quitad[ao]|nota fiscal emitida)($|[^a-z0-9])/;
+  function contaAPagar(m) {
+    const t = semAcento(String(m.assunto || "") + " " + String(m.corpo || "").slice(0, 160)).replace(/2ª/g, "2a");
+    return CONTA.test(t) && !PAGO.test(t);
+  }
   // m: {de, end (endereço), assunto, corpo, lbl: [rótulos do Gmail], lista: 1 se veio de lista ou propaganda}
   function importante(m, cfg) {
     cfg = config(cfg);
@@ -52,6 +61,7 @@
     if (cfg.alertas) for (const [re, nome] of ALERTAS) if (re.test(cab) || re.test(String(m.corpo || "").slice(0, 300))) return nome;
     const propaganda = lbl.includes("CATEGORY_PROMOTIONS") || lbl.includes("CATEGORY_SOCIAL") || lbl.includes("CATEGORY_FORUMS");
     if (propaganda) return "";
+    if (cfg.contas && contaAPagar(m)) return "Conta a pagar";
     const a = semAcento(ass);
     for (const p of cfg.palavras) {
       const x = semAcento(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -112,5 +122,5 @@
     return r;
   }
 
-  return { PADRAO, config, temResumo, importante, dia, somaDias };
+  return { PADRAO, config, temResumo, importante, contaAPagar, dia, somaDias };
 });
