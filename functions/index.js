@@ -287,6 +287,8 @@ async function cfgDe(uid, veio) {
 const hojeOk = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const desdeOk = v => typeof v === "number" && isFinite(v) && v > Date.now() - 3 * 864e5 && v < Date.now() + 864e5;
 
+// Versão do app do celular publicada em baixar/Guarito.apk (versionCode e nome). Suba junto com o APK novo.
+const APK_ATUAL = 7, APK_NOME = "0.10";
 // Cartinhas da equipe ainda não lidas, para o celular avisar com o app fechado (mesmo formato dos e-mails importantes)
 async function cartasNovas(uid, desde) {
   try {
@@ -353,6 +355,11 @@ exports.gmail = onRequest(
           }
           const cartas = cfg.cartas ? await cartasNovas(quem.uid, b.desde) : [];
           const lista = (mail ? mail.importantes : []).concat(cartas);
+          // app do celular mais velho que o publicado em baixar/: um aviso (uma vez por aparelho) para atualizar.
+          // O app 0.10 em diante baixa sozinho em segundo plano; os mais velhos mostram o aviso e abrem o Guarito, que oferece o botão.
+          const apk = parseInt(req.get("x-guarito-apk"), 10) || 0;
+          if (apk < APK_ATUAL) lista.push({ gid: "atualizar-" + APK_ATUAL, tipo: "atualizar", de: "app novo do Guarito", assunto: "Toque para abrir e atualizar",
+            motivo: "versão " + APK_NOME, titulo: "Tem app novo do Guarito", texto: "Toque para atualizar para a versão " + APK_NOME + ".", abrir: "baixar", ts: agora });
           // a hora da última conferência, para o cartão de Notificações mostrar se o celular está deixando o Guarito trabalhar
           try { await db().collection("guarito_avisos").doc(quem.uid).set({ ultima: agora, achou: lista.length }, { merge: true }); } catch (e) {}
           return res.json({ contas, mail: { ...(mail || { novos: 0, respondidos: 0, enviados: 0 }), importantes: lista } });

@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-5"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -2584,8 +2584,14 @@ setTimeout(()=>{if(!real||!NATIVO_AVISOS()||typeof GuaritoNative.podeAvisar!=="f
   try{if(localStorage.getItem("guarito-convite-avisos"))return;localStorage.setItem("guarito-convite-avisos","1")}catch(e){return}
   setState("wave",1600);say(`Posso te mandar avisos? Só o resumo do dia às ${FIM.hora}, contas a pagar, e-mails importantes e cartinhas da equipe. <button data-fimperm>Permitir</button>`,20000)},9000);
 // aberto pela notificação: vai direto para o resumo (ou para os e-mails)
+// App do celular mais velho que o publicado em baixar/ (APK_ATUAL é o versionCode; suba junto com o servidor, functions/index.js)
+const APK_ATUAL=7, APK_NOME="0.10";
+const apkVelho=()=>!!window.GuaritoNative&&(window.__gNativo||0)<APK_ATUAL;
 function abrirPeloAviso(a){if(!real)return; a=a||(location.hash.match(/^#abrir=(fimdia|email|equipe)$/)||[])[1]; if(!a)return;
-  try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){} setTimeout(()=>openSheet(a),600)}
+  try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  // o app antigo abre os e-mails em qualquer aviso, até no de atualização: aqui o Guarito oferece as duas coisas
+  if(a==="email"&&apkVelho()){setTimeout(()=>{setState("wave",1600);say(`Tem app novo do Guarito para o celular (versão ${APK_NOME}). <button data-apknovo>Atualizar</button> <button data-open="email">Ver e-mails</button>`,30000)},900);return}
+  setTimeout(()=>openSheet(a),600)}
 window.__gAbrir=abrirPeloAviso; abrirPeloAviso();
 navigator.serviceWorker?.addEventListener?.("message",e=>{if(e.data&&e.data.abrir)abrirPeloAviso(e.data.abrir)});
 
@@ -2642,12 +2648,22 @@ function avisosConferencia(){
   const bat=livre===false?`<small>O Android está economizando bateria com o Guarito, e isso pode atrasar ou cortar os avisos.</small><div class="btns"><button class="btn primary" data-avbat>Deixar o Guarito avisar sempre</button></div>`
     :parado&&livre!==true?`<small>Se demorar, é quase sempre a economia de bateria. No celular, abra Configurações, Apps, Guarito, Bateria e escolha <b>Sem restrições</b>.</small>`:"";
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
-  const novo=(window.__gNativo||0)<6?`<small>Tem versão nova do app do celular (0.9): as cartinhas abrem direto na equipe e dá para liberar a bateria por aqui. Instale por cima, pela página de download.</small><div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir no Chrome</a></div>`:"";
+  const novo=apkVelho()?`<small>Tem versão nova do app do celular (${APK_NOME}): as cartinhas abrem direto na equipe, dá para liberar a bateria por aqui e as próximas atualizações chegam sozinhas.</small><div class="btns"><button class="btn" data-apknovo>Atualizar o app</button></div>`:"";
   return linha+bat+novo}
+function apkAtualizar(){
+  const N=window.GuaritoNative;
+  if(N&&typeof N.atualizar==="function"&&N.atualizar()){say("Estou baixando a versão nova. Quando terminar, é só tocar em <b>Instalar</b>.",9000);return}
+  const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
+  say(`Vou abrir a página de download no Chrome. Lá, toque em <b>Baixar</b> e depois em <b>Instalar</b>. <a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir</a>`,20000);
+  try{location.href="googlechrome://navigate?url="+encodeURIComponent(pag)}catch(e){}}
+// uma vez por dia, quem está com o app antigo ouve do Guarito que tem atualização
+setTimeout(()=>{if(!real||!apkVelho()||openArea||flipOpen)return; const k="guarito-apk-aviso", hoje=new Date().toDateString();
+  try{if(localStorage.getItem(k)===hoje)return;localStorage.setItem(k,hoje)}catch(e){return}
+  setState("wave",1600);say(`Tem app novo do Guarito para o celular (versão ${APK_NOME}). <button data-apknovo>Atualizar</button>`,20000)},12000);
 function avisosCartao(){
   const nat=NATIVO_AVISOS(), velho=!!window.GuaritoNative&&!nat, perm=nat?(typeof GuaritoNative.podeAvisar==="function"&&!GuaritoNative.podeAvisar()?"default":"granted"):permissaoWeb();
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
-  const st=velho?`<small>Para eu avisar com o app fechado, o celular precisa da versão nova do app (0.9). Instale por cima, pela página de download, aberta no navegador do celular.</small>
+  const st=velho?`<small>Para eu avisar com o app fechado, o celular precisa da versão nova do app (${APK_NOME}). Instale por cima, pela página de download, aberta no navegador do celular.</small>
       <div class="btns"><a class="btn" href="googlechrome://navigate?url=${encodeURIComponent(pag)}">Abrir no Chrome</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`
     :nat?(perm==="granted"?`<small>Os avisos chegam mesmo com o app fechado. Mais ou menos a cada meia hora, das 7h às 22h, eu confiro se chegou conta a pagar, e-mail importante ou cartinha da equipe. Não aviso cada e-mail que chega: só esses.</small>${avisosConferencia()}`
       :`<small>O Android ainda não deixou o Guarito mostrar notificações.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`)
@@ -2681,10 +2697,11 @@ document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closes
   if(!FIM[k].some(x=>x.toLowerCase()===v.toLowerCase())) mudaFim(c=>{c[k]=[...c[k],v]});
   if(k==="vip")fimNovaVip="";else fimNovaPal=""; ajPinta(); const n=$(k==="vip"?"#fimVip":"#fimPal"); if(n)n.focus({preventScroll:true})},true);
 document.addEventListener("input",e=>{if(e.target.id==="fimVip")fimNovaVip=e.target.value;else if(e.target.id==="fimPal")fimNovaPal=e.target.value});
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-fimdias],[data-fimdel],[data-fimperm],[data-avbat],[data-fimteste],[data-fdfeita],[data-fdadia],[data-fdtudo],[data-fdmail]"); if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-fimdias],[data-fimdel],[data-fimperm],[data-avbat],[data-apknovo],[data-fimteste],[data-fdfeita],[data-fdadia],[data-fdtudo],[data-fdmail]"); if(!t)return;
   const d=t.dataset;
   if(d.fimdias!=null){mudaFim(c=>{c.uteis=+d.fimdias});ajPinta();return}
   if(d.fimdel){const [k,i]=d.fimdel.split(":");mudaFim(c=>{c[k]=c[k].filter((_,j)=>j!==+i)});ajPinta();return}
+  if(d.apknovo!=null){apkAtualizar();return}
   if(d.avbat!=null){try{GuaritoNative.pedirBateria()}catch(e){} setTimeout(ajPinta,2500);return}
   if(d.fimperm!=null){
     if(NATIVO_AVISOS()){try{GuaritoNative.pedirAvisos()}catch(e){} setTimeout(ajPinta,2500);return}
