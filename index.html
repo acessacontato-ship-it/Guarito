@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -4183,4 +4183,56 @@ TOOLS.push({name:"preparar_cartinha",description:"Prepara uma cartinha (recadinh
   return ct.apply(this,arguments)+`\nEQUIPE, colegas de ${NOME} no Guarito (nome | por aqui agora? | frase | ouvindo):\n`+(o.map(p=>`${p.nome} | ${p.online?"sim":vistoTxt(p).toLowerCase()} | ${p.frase||"-"} | ${p.ouvindo?p.ouvindo.titulo+(p.ouvindo.artista?" — "+p.ouvindo.artista:""):"-"}`).join("\n")||"ninguém ainda")+
   `\nPara mandar um recadinho ou cartinha a um colega, use preparar_cartinha: a cartinha abre pronta e ${NOME} toca em Enviar. Nunca diga que enviou.`}}
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<style>
+#tour{position:fixed;inset:0;z-index:9999;pointer-events:auto;opacity:0;transition:opacity .35s ease}
+#tour.on{opacity:1}
+#tour .tv{position:absolute;inset:0;background:rgba(24,14,40,.42)}
+#tour .tr{position:absolute;border-radius:999px;box-shadow:0 0 0 3px #fff,0 0 0 9999px rgba(24,14,40,.42),0 0 24px 6px rgba(255,255,255,.55);transition:all .45s cubic-bezier(.3,1.3,.5,1);animation:tpul 1.6s ease-in-out infinite}
+#tour.sem .tr{opacity:0}#tour:not(.sem) .tv{background:none}
+#tour .td{position:absolute;width:30px;height:30px;font-size:26px;line-height:30px;transition:all .45s cubic-bezier(.3,1.3,.5,1);animation:ttap 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+#tour.sem .td{opacity:0}
+#tour .tc{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(92vw,380px);background:#fff;color:#2a1838;border-radius:22px;padding:16px 18px 12px;box-shadow:0 14px 40px rgba(40,10,60,.3);font:500 15px/1.45 Outfit,system-ui,sans-serif;animation:tin .4s cubic-bezier(.3,1.3,.5,1)}
+#tour .tc b{display:block;font-size:17px;margin-bottom:4px}
+#tour .tb{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+#tour .tb button{font:600 14px Outfit,system-ui,sans-serif;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+#tour .tn{background:#2a1838;color:#fff}#tour .tp{background:none;color:#8a6f9c}
+#tour .tdots{display:flex;gap:5px}#tour .tdots i{width:6px;height:6px;border-radius:50%;background:#e6d8ef}#tour .tdots i.a{background:#ff5fa8}
+@keyframes tpul{50%{box-shadow:0 0 0 5px #fff,0 0 0 9999px rgba(24,14,40,.42),0 0 34px 12px rgba(255,255,255,.75)}}
+@keyframes ttap{50%{transform:translate(-4px,-6px) scale(.92)}}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-10px)}}
+@media(prefers-reduced-motion:reduce){#tour .tr,#tour .td{animation:none}}
+</style>
+<script>
+/* Novidades: o Guarito apresenta o que mudou, apontando onde tocar (uma vez por rodada de novidades) */
+(function(){
+const ID="2026-12-15",CH="guarito-novidades";
+const P=[
+ {t:"Tem novidade no Guarito!",x:"Vou te mostrar rapidinho o que chegou. Leva meio minuto."},
+ {t:"Tudo começa aqui",x:"Este botão abre o menu com todas as telas do app.",el:"#menuBtn"},
+ {t:"Equipe e cartinhas",x:"Veja quem da equipe está por aqui, o que cada um está ouvindo, e mande cartinhas para os colegas. O personagem de quem mandou entrega pulando!",el:'.mi[data-open="equipe"]',menu:1},
+ {t:"Música com o Spotify",x:"Conecte o seu Spotify e é só pedir: “Guarito, toca algo calmo”. A equipe vê o que você está ouvindo.",el:'.mi[data-open="musica"]',menu:1},
+ {t:"Personagens novos",x:"Chegaram a Estrelinha, o Morcego aurora, o Gato galáxia e o Panda da lua, todos com brilho. Troque em Ajustes, na aparência.",el:"#scene",sq:1},
+ {t:"Pode falar comigo",x:"Escreva aqui ou toque no microfone. Eu cuido de agenda, e-mails, prazos e lembretes.",el:"#chatForm"}];
+let i=0,box;
+const menuAberto=()=>$("#menuBtn").getAttribute("aria-expanded")==="true";
+function poe(){const p=P[i];if(p.menu&&!menuAberto())$("#menuBtn").click();if(!p.menu&&menuAberto())$("#menuBtn").click();
+ box.querySelector(".tc").outerHTML=`<div class="tc" role="dialog" aria-live="polite"><b>${p.t}</b>${p.x}<div class="tb"><button class="tp">${i?"Voltar":"Pular"}</button><span class="tdots">${P.map((_,j)=>`<i class="${j===i?"a":""}"></i>`).join("")}</span><button class="tn">${i===P.length-1?"Entendi!":"Próximo"}</button></div></div>`;
+ box.querySelector(".tn").onclick=()=>{i<P.length-1?(i++,poe()):fim()};box.querySelector(".tp").onclick=()=>{i?(i--,poe()):fim()};
+ setTimeout(mira,p.menu?380:30);try{flag("talking",true);setTimeout(()=>flag("talking",false),1600)}catch(e){}}
+function mira(){const p=P[i],e=p.el&&document.querySelector(p.el),r=e&&e.getBoundingClientRect();
+ if(!r||!r.width){box.classList.add("sem");return}box.classList.remove("sem");
+ const pad=p.sq?-10:6,R=box.querySelector(".tr"),D=box.querySelector(".td");
+ Object.assign(R.style,{left:r.left-pad+"px",top:r.top-pad+"px",width:r.width+2*pad+"px",height:r.height+2*pad+"px",borderRadius:p.sq?"40%":"999px"});
+ Object.assign(D.style,{left:r.left+r.width/2-4+"px",top:r.top+r.height/2+4+"px"});
+ const c=box.querySelector(".tc");c.style.top=r.top<innerHeight/2?"auto":"16px";c.style.bottom=r.top<innerHeight/2?"20px":"auto"}
+function fim(){try{localStorage.setItem(CH,ID)}catch(e){}if(menuAberto())$("#menuBtn").click();box.classList.remove("on");removeEventListener("resize",mira);setTimeout(()=>box.remove(),400)}
+window.guaritoNovidades=function(){if(document.getElementById("tour"))return;i=0;box=document.createElement("div");box.id="tour";
+ box.innerHTML='<div class="tv"></div><div class="tr"></div><div class="td">👆</div><div class="tc"></div>';document.body.appendChild(box);
+ addEventListener("resize",mira);poe();requestAnimationFrame(()=>box.classList.add("on"))};
+function tenta(n){try{if(localStorage.getItem(CH)===ID)return;
+ const livre=!app.classList.contains("fora")&&!openArea&&!document.querySelector(".cartinha.on,#tour")&&!busy&&!listening&&!document.hidden&&!/bolinha=1/.test(location.search);
+ if(livre)return guaritoNovidades()}catch(e){return}if(n<40)setTimeout(()=>tenta(n+1),5000)}
+setTimeout(()=>tenta(0),6000);
+})();
+</script>
 </body></html>
