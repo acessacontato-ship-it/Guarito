@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.08-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.15-1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -354,6 +354,11 @@ h1,h2,h3,p{margin:0}
 @keyframes vt-fa{0%,100%{opacity:.15;transform:scale(.45) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.pd .ceu .fa,.pd .vt-magia .fa{animation:none;opacity:.8}}
 /* panda rosa: manchas e orelhas cor-de-rosa, cílios, bochechas de coração e lacinho */
+.pd.v-morcegoa .vf-morcego,.pd.v-gatog .vf-gato,.pd.v-pandal .vf-panda,.pd.v-guaritoe .vt-magia,.pd.v-morcegoa .vt-magia,.pd.v-gatog .vt-magia,.pd.v-pandal .vt-magia{display:block}
+.pd.v-pandal .patch{rx:17px;ry:22px;fill:#4a3f8c}.pd.v-pandal .pupil{fill:#1d1640}.pd.v-pandal .vf-panda path[fill="#17142b"]{fill:#2e2660}.pd.v-pandal .vf-panda path[stroke]{stroke:#2e2660}
+.pd.v-morcegoa .patch{fill:#140f3a}.pd.v-morcegoa .vf-morcego path[stroke]{stroke:#c9fff0}.pd.v-morcegoa .mouthO{fill:#ff6fae}.pd.v-morcegoa .shadow{opacity:.28}
+.pd.v-gatog .patch{fill:#140f3a}.pd.v-gatog .mouthO{fill:#ff6fae}.pd.v-gatog #bTip{filter:drop-shadow(0 0 5px #ffe27a)}
+.pd.v-guaritoe .patch{fill:#3a1c5c}
 .pd.v-pandar .patch{fill:#c8487f}.pd.v-pandar .pupil{fill:#3b0f26}.pd.v-pandar .vf-panda>ellipse{display:none}
 .pd.v-pandar .vf-panda path[fill="#17142b"]{fill:#8c1f52}.pd.v-pandar .vf-panda path[stroke]{stroke:#8c1f52}.pd.v-pandar .shadow{opacity:.18}
 .pd .cil{fill:none;stroke:#a8346b;stroke-width:2.300;stroke-linecap:round}
@@ -1710,8 +1715,15 @@ var BICHOS={
     ear:{e:.11,df:.043,h:14,tilt:16,rd:26,cor:"#7a4a26",in:"#e6b98a",io:.85}},
   pandar:{nome:"Panda rosa",v:"Rosa",cor:["#ffe4ef","#fff7fb","#f8c2d9","#ffd3e5"],pata:["#e0568f","#f37dac","#b8336d"],oi:"Fiquei rosinha, de laço e tudo!",alto:40,
     ear:{e:.108,df:.043,h:13,tilt:14,rd:29,cor:"#e0568f",in:"#ffc6dd",io:.85},fundo:"bambur"}};
+// 2026.12.15: variações mágicas (estrelas no corpo, faíscas em volta).
+(function(){const C=BICHOS.guaram.ceu,M=BICHOS.morcego,G=BICHOS.gato,P=BICHOS.panda;
+BICHOS.guaritoe={nome:"Estrelinha",v:"Estrela",cor:["#ffb84d","#ff8fc8","#8a6cff","#fff0a8"],ceu:C,oi:"Caí do céu. Brilho de estrela, só para você.",alto:40};
+BICHOS.morcegoa={nome:"Morcego aurora",v:"Aurora",cor:["#2b2170","#2fd3a8","#6a3dff","#ff86d6"],ceu:C,oi:"Trouxe a aurora nas asas.",alto:56,fundo:"luar",ear:Object.assign({},M.ear,{in:"#9ef5df",io:.6}),wing:1};
+BICHOS.gatog={nome:"Gato galáxia",v:"Galáxia",cor:["#3a2a8c","#8a4dff","#1d1a52","#ff7ac8"],ceu:C,tipc:"#fff2a8",fundo:"telhadon",oi:"Miau... cabe o céu inteiro em mim.",alto:30,ear:Object.assign({},G.ear,{in:"#c9b8ff",io:.6}),tail:G.tail};
+BICHOS.pandal={nome:"Panda da lua",v:"Lua",cor:["#ece8ff","#ffffff","#c9c0ff","#d6efff"],pata:["#4a3f8c","#6b5fb3","#2e2660"],ceu:C.replace(/#fff6cf/g,"#9d8cff"),oi:"Dormi no colo da lua e acordei assim.",alto:34,ear:Object.assign({},P.ear,{cor:"#4a3f8c",in:"#b9adff",io:.85})};
+})();
 // Cada personagem tem variações; a primeira da lista é a padrão. As cores do degradê podem ser trocadas em qualquer uma.
-var FAMS={guarito:{nome:"Original",mods:["guarito","guaritob","guaritoc"],fundo:"rose"},morcego:{nome:"Morcego",mods:["morcegop","morcego","morcegon"],fundo:"luar"},gato:{nome:"Gatinho",mods:["gato","gatos","gatop"],fundo:"telhado"},guara:{nome:"Guará",mods:["guara","guaram","guarai"],fundo:"cerrado"},panda:{nome:"Panda",mods:["panda","pandar","urso"],fundo:"bambu"}};
+var FAMS={guarito:{nome:"Original",mods:["guarito","guaritob","guaritoc","guaritoe"],fundo:"rose"},morcego:{nome:"Morcego",mods:["morcegop","morcego","morcegon","morcegoa"],fundo:"luar"},gato:{nome:"Gatinho",mods:["gato","gatos","gatop","gatog"],fundo:"telhado"},guara:{nome:"Guará",mods:["guara","guaram","guarai"],fundo:"cerrado"},panda:{nome:"Panda",mods:["panda","pandar","urso","pandal"],fundo:"bambu"}};
 var fundoJunto=true; try{fundoJunto=localStorage.getItem("guarito-avatar-fundo")!=="0"}catch(e){}
 var fundoDe=k=>(BICHOS[k]&&BICHOS[k].fundo)||FAMS[famDe(k)].fundo;
 var famDe=k=>Object.keys(FAMS).find(f=>FAMS[f].mods.includes(k))||"guarito";
