@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.16-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.16-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -581,7 +581,8 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .upd i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent);animation:updp 2.2s infinite}
 .upd b{font-weight:600;height:24px;padding:0 10px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:var(--prion);font-size:12.5px}
 .upd:active{transform:translateX(-50%) scale(.96)}
-#upd:not([hidden])+#updApk{top:calc(108px + env(safe-area-inset-top,0px))}
+.app.open #updWin{display:none}
+#upd:not([hidden])+#updApk,#upd:not([hidden])~#updWin{top:calc(108px + env(safe-area-inset-top,0px))}
 @keyframes updin{from{opacity:0;transform:translate(-50%,-16px)}}
 @keyframes updp{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .app.mini .upd span{display:none}.app.mini .upd{top:4px;height:30px}.app.mini #upd:not([hidden])+#updApk{top:38px}
@@ -1488,6 +1489,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button><button class="hchip glass hsom" data-open="musica" id="helloSom" hidden></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <button class="upd glass" id="upd" hidden><i></i><span>Atualização disponível</span><b>Atualizar</b></button>
   <button class="upd glass" id="updApk" data-apknovo hidden><i></i><span>App novo do celular</span><b>Atualizar</b></button>
+  <button class="upd glass" id="updWin" data-winatualiza hidden><i></i><span>App novo do Windows</span><b>Atualizar</b></button>
   <div class="bubble glass" id="bubble" role="status"></div>
   <div class="decobar glass" id="decobar" hidden></div>
 
@@ -3968,14 +3970,30 @@ function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cy
 /* ---------- App do Windows: as duas janelas conversam pelo armazenamento do aparelho; a bolinha flutuante ---------- */
 let winCfg=null, avisouWinH=false, ditandoWin=0;
 const winVidro=()=>{try{return +localStorage.getItem("guarito-win-vidro")||40}catch(e){return 40}};
-const BOLA_GRANDE=112;
+const BOLA_GRANDE=112, WIN_SOZINHO="0.6.0", WIN_PAG="https://acessacontato-ship-it.github.io/Guarito/baixar/windows/";
+const versaoMaior=(a,b)=>{const p=v=>String(v||"0").split(".").map(x=>+x||0);const x=p(a),y=p(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let winNova=null, winInstalando=false;
+// Da 0.6 em diante o app do Windows se atualiza sozinho. As versões antigas precisam instalar por cima uma última vez:
+// pelo navegador (dentro do app o link de download deixava a tela branca).
+const winAntigo=()=>!!window.__gWin&&versaoMaior(WIN_SOZINHO,window.__gWin.casca);
+function winAtualizaHTML(){const c=window.__gWin.casca||"";
+  if(winAntigo()) return `<span class="label vlab">App do Windows ${esc(c)}</span><small>Instale a versão nova uma última vez. Depois disso o app se atualiza sozinho. Copie o link, cole no Chrome ou no Edge e clique em Baixar para Windows.</small>
+    <div class="btns"><button class="btn primary" data-copiar="${WIN_PAG}">Copiar o link</button></div>`;
+  return `<span class="label vlab">App do Windows ${esc(c)}</span>${winInstalando?`<small>Atualizando… o Guarito fecha e abre de novo sozinho.</small>`:winNova?`<div class="btns"><button class="btn primary" data-winatualiza>Atualizar para a ${esc(winNova)}</button></div>`:`<small>Em dia. As versões novas se instalam sozinhas quando o Guarito não está em uso.</small>`}`}
+function winMostraNova(v){if(!v||!window.__gWin)return; winNova=v; const b=$("#updWin"); if(b&&!window.__gBolinha) b.hidden=false; if(openArea==="ajustes"&&ajAba==="conexoes")ajPinta()}
+window.__gWinNova=winMostraNova;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-winatualiza]"); if(!b||!window.__gWin)return;
+  if(winAntigo()){ajAba="conexoes";try{localStorage.setItem("guarito-aj-aba",ajAba)}catch(_){} openSheet("ajustes");return}
+  if(winInstalando||!window.__gInv)return; winInstalando=true; $("#updWin").hidden=true; say("Atualizando o app… já volto!",8000); if(openArea==="ajustes")ajPinta();
+  window.__gInv("atualizar_agora").then(r=>{if(r==="em_dia"){winInstalando=false;winNova=null;say("O app já está na versão mais nova.",5000);if(openArea==="ajustes")ajPinta()}})
+    .catch(()=>{winInstalando=false;say("Não consegui baixar a versão nova agora. Tento de novo mais tarde.",7000);if(openArea==="ajustes")ajPinta()})});
 function winCartao(){
   if(!window.__gWin||window.__gBolinha||!winCfg) return "";
   return `<div class="aj cardy"><span class="label">No computador</span>
     <div class="seg" role="group" aria-label="Guarito no Windows"><button data-win="bolinha" aria-pressed="${!!winCfg.bolinha}">Bolinha no canto</button>${"cima" in winCfg?`<button data-win="cima" aria-pressed="${!!winCfg.cima}">Por cima das janelas</button>`:""}<button data-win="auto" aria-pressed="${!!winCfg.auto}">Abrir com o Windows</button></div>
     <span class="label vlab">Fundo da janelinha</span>
     <input type="range" min="5" max="95" step="5" value="${winVidro()}" data-winvidro aria-label="Quanto o fundo da janelinha aparece" style="width:100%;accent-color:var(--acc)">
-    <small style="margin-top:6px">Atalhos: Ctrl+Alt+G escreve, Ctrl+Alt+V fala.</small>${(window.__gWin.bola||0)<BOLA_GRANDE?`<small>Para a bolinha maior, instale a versão nova do app do Windows por cima.</small><div class="btns"><a class="btn" href="https://github.com/acessacontato-ship-it/Guarito/releases/latest/download/Guarito-Windows.exe">Baixar a versão nova</a></div>`:""}</div>`}
+    <small style="margin-top:6px">Atalhos: Ctrl+Alt+G escreve, Ctrl+Alt+V fala.</small>${winAtualizaHTML()}</div>`}
 function ditadoDoWindows(motivo){
   if(!window.__gInv) return;
   if(!avisouWinH){avisouWinH=true;addSys(/privacidade/.test(motivo||"")?"Abri o ditado do Windows: fale e depois aperte Enter. Para eu mesmo ouvir, ligue “Reconhecimento de fala online” em Configurações, Privacidade, Fala.":"Abri o ditado do Windows: fale e depois aperte Enter. Para eu ouvir sozinho, instale a fala em português em Configurações, Hora e idioma, Fala.")}
@@ -4007,7 +4025,9 @@ if(window.__gWin&&window.__gInv){
   setInterval(()=>{if(new Date().toDateString()!==dia&&!busy&&!listening&&!app.classList.contains("bola-aberta")&&(window.__gBolinha||document.hidden))location.reload()},600000);
   if(!window.__gBolinha){
     window.__gAbrir=k=>{try{if(k&&real){if(openArea!==k)openSheet(k)}}catch(_){}};
-    inv("config_ler").then(c=>{winCfg=c;if(openArea==="ajustes")renderSheet()}).catch(()=>{});
+    inv("config_ler").then(c=>{winCfg=c;if(c&&c.nova)winMostraNova(c.nova);if(openArea==="ajustes")renderSheet()}).catch(()=>{});
+    // app antigo (não se atualiza sozinho): o selo no alto leva para o passo a passo em Ajustes
+    if(winAntigo()) setTimeout(()=>{const b=$("#updWin");if(b)b.hidden=false},1500);
     document.addEventListener("input",e=>{const r=e.target.closest("[data-winvidro]");if(!r)return;try{localStorage.setItem("guarito-win-vidro",r.value)}catch(_){} document.documentElement.style.setProperty("--vidro",r.value+"%")});
     document.addEventListener("click",e=>{const b=e.target.closest("[data-win]");if(!b||!winCfg)return;const k=b.dataset.win;
       inv("config_definir",{chave:k,valor:!winCfg[k]}).then(c=>{winCfg=c;if(openArea==="ajustes"){const x=$("#sheetIn"),sc=x.scrollTop;renderSheet();x.scrollTop=sc}}).catch(()=>{})});

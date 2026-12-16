@@ -4,6 +4,7 @@
 // bolinha flutuante no canto, o ícone perto do relógio, abrir com o Windows, atalhos e o ditado.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod atualiza;
 mod fala;
 
 use serde::{Deserialize, Serialize};
@@ -36,10 +37,12 @@ struct Config {
     x: Option<i32>,
     y: Option<i32>,
     iniciado: bool,
+    /// última versão que o Guarito tentou instalar sozinho (não insiste se a instalação falhar)
+    tentou: Option<String>,
 }
 impl Default for Config {
     fn default() -> Self {
-        Config { bolinha: true, cima: true, x: None, y: None, iniciado: false }
+        Config { bolinha: true, cima: true, x: None, y: None, iniciado: false, tentou: None }
     }
 }
 
@@ -390,9 +393,79 @@ fn ditado_windows() -> Result<(), String> {
     fala::ditado_do_windows()
 }
 
+/* ---------------- atualização do programa ---------------- */
+
+/// Alguém está usando o Guarito agora (janela aberta na frente ou a bolinha aberta)?
+fn em_uso(app: &AppHandle) -> bool {
+    let aberta = app.state::<Estado>().aberta.load(Ordering::SeqCst);
+    let janela = app
+        .get_webview_window("principal")
+        .map(|w| w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false))
+        .unwrap_or(false);
+    aberta || janela
+}
+
+fn avisar_nova(app: &AppHandle, v: &str) {
+    let js = format!("window.__gWinNova&&window.__gWinNova({})", serde_json::to_string(v).unwrap());
+    for w in app.webview_windows().values() {
+        let _ = w.eval(&js);
+    }
+}
+
+/// Instala a versão já baixada e fecha o Guarito (o instalador abre de novo ao terminar).
+fn instalar_e_sair(app: &AppHandle, so_bolinha: bool) -> Result<(), String> {
+    let pronta = app.state::<atualiza::Atualiza>().pronta.lock().unwrap().clone();
+    let (v, exe) = pronta.ok_or("nada para instalar")?;
+    {
+        let est = app.state::<Estado>();
+        est.cfg.lock().unwrap().tentou = Some(v);
+    }
+    gravar_config(app);
+    atualiza::instalar(&exe, so_bolinha)?;
+    app.exit(0);
+    Ok(())
+}
+
+/// Confere de tempos em tempos. Achou versão nova: baixa e, se ninguém estiver usando, instala sozinho.
+fn vigiar_atualizacoes(app: AppHandle) {
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_secs(25));
+        loop {
+            let achou = app.state::<atualiza::Atualiza>().conferir(CASCA);
+            let espera = match achou {
+                Ok(Some(v)) => {
+                    let ja_tentou = app.state::<Estado>().cfg.lock().unwrap().tentou.as_deref() == Some(v.as_str());
+                    if !ja_tentou && !em_uso(&app) && instalar_e_sair(&app, true).is_ok() {
+                        return;
+                    }
+                    avisar_nova(&app, &v);
+                    20 * 60
+                }
+                Ok(None) => 6 * 3600,
+                Err(_) => 3600,
+            };
+            std::thread::sleep(Duration::from_secs(espera));
+        }
+    });
+}
+
+#[tauri::command]
+async fn atualizar_agora(app: AppHandle) -> Result<String, String> {
+    let a2 = app.clone();
+    let v = tauri::async_runtime::spawn_blocking(move || a2.state::<atualiza::Atualiza>().conferir(CASCA))
+        .await
+        .map_err(|e| e.to_string())??;
+    match v {
+        None => Ok("em_dia".into()),
+        Some(_) => instalar_e_sair(&app, false).map(|_| "instalando".into()),
+    }
+}
+
 #[derive(Serialize)]
 struct Info {
     casca: &'static str,
+    /// versão nova do programa que já existe (None: está em dia ou ainda não conferiu)
+    nova: Option<String>,
     bolinha: bool,
     cima: bool,
     auto: bool,
@@ -403,6 +476,7 @@ fn config_ler(app: AppHandle) -> Info {
     let c = app.state::<Estado>().cfg.lock().unwrap().clone();
     Info {
         casca: CASCA,
+        nova: app.state::<atualiza::Atualiza>().nova.lock().unwrap().clone(),
         bolinha: c.bolinha,
         cima: c.cima,
         auto: app.autolaunch().is_enabled().unwrap_or(false),
@@ -469,7 +543,8 @@ fn main() {
             ditar_parar,
             ditado_windows,
             config_ler,
-            config_definir
+            config_definir,
+            atualizar_agora
         ])
         .setup(move |app| {
             let h = app.handle().clone();
@@ -485,6 +560,7 @@ fn main() {
                 volta: Mutex::new(None),
                 mexeu: AtomicU64::new(0),
             });
+            app.manage(atualiza::Atualiza::default());
             if primeira {
                 // primeira vez: já fica para abrir junto com o Windows (dá para desligar no menu)
                 alternar_auto(&h, true);
@@ -547,6 +623,7 @@ fn main() {
             let gs = h.global_shortcut();
             let _ = gs.register("ctrl+alt+KeyG");
             let _ = gs.register("ctrl+alt+KeyV");
+            vigiar_atualizacoes(h.clone());
             Ok(())
         })
         .build(tauri::generate_context!())

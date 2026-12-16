@@ -10,6 +10,7 @@ fn main() {
             "ditado_windows",
             "config_ler",
             "config_definir",
+            "atualizar_agora",
         ])),
     )
     .expect("falha no build do Tauri");
