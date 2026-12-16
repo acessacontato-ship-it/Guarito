@@ -15,6 +15,7 @@
     "allow-ditar-parar",
     "allow-ditado-windows",
     "allow-config-ler",
-    "allow-config-definir"
+    "allow-config-definir",
+    "allow-atualizar-agora"
   ]
 }
