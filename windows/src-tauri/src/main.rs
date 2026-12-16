@@ -21,10 +21,11 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 pub const CASCA: &str = env!("CARGO_PKG_VERSION");
 const SITE: &str = "https://acessacontato-ship-it.github.io/Guarito/";
-/// Lado da janela da bolinha fechada (px lógicos): a bolinha tem 64 e sobra espaço para a sombra.
-const BOLA: f64 = 84.0;
-const PAINEL_W: f64 = 360.0;
-const PAINEL_H: f64 = 560.0;
+/// Lado da janela da bolinha fechada (px lógicos). Era 84 até a 0.4 (o Guarito ficava pequeno demais);
+/// a página lê este valor em window.__gWin.bola e desenha o Guarito do mesmo tamanho.
+const BOLA: f64 = 112.0;
+const PAINEL_W: f64 = 380.0;
+const PAINEL_H: f64 = 600.0;
 
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
@@ -73,9 +74,10 @@ fn gravar_config(app: &AppHandle) {
 
 fn script_inicial(janela: &str) -> String {
     format!(
-        "window.__gWin={{casca:{},janela:{}}};",
+        "window.__gWin={{casca:{},janela:{},bola:{}}};",
         serde_json::to_string(CASCA).unwrap(),
-        serde_json::to_string(janela).unwrap()
+        serde_json::to_string(janela).unwrap(),
+        BOLA
     )
 }
 
