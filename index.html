@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.16-1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.16-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -21,7 +21,7 @@ var last="";setInterval(function(){try{var a=document.getElementById("app");if(!
 /* App do Windows (casca Tauri): ditado do próprio Windows e a bolinha flutuante. Tudo isto só vale dentro do app instalado. */
 (function(){var T=window.__TAURI_INTERNALS__;if(!T||!window.__gWin||window.GuaritoNative)return;
 var inv=function(c,a){return T.invoke(c,a||{})};window.__gInv=inv;
-window.__gBolinha=window.__gWin.janela==="bolinha";try{var gv=localStorage.getItem("guarito-win-vidro");if(gv)document.documentElement.style.setProperty("--vidro",(+gv)+"%")}catch(e){}if(window.__gBolinha)document.documentElement.classList.add("bolinha");if(window.__gBolinha&&window.__gWin.vidro)document.documentElement.classList.add("vidro");
+window.__gBolinha=window.__gWin.janela==="bolinha";if(window.__gBolinha)document.documentElement.style.setProperty("--B",(+window.__gWin.bola||84)+"px");try{var gv=localStorage.getItem("guarito-win-vidro");if(gv)document.documentElement.style.setProperty("--vidro",(+gv)+"%")}catch(e){}if(window.__gBolinha)document.documentElement.classList.add("bolinha");if(window.__gBolinha&&window.__gWin.vidro)document.documentElement.classList.add("vidro");
 var L={partial:[],final:[],state:[]},sil=3000,semNativo=false;try{sil=+localStorage.getItem("guarito-win-sil")||3000}catch(e){}
 window.__gDict={emit:function(k,d){(L[k]||[]).forEach(function(f){try{f(d)}catch(e){}})}};
 var dict={start:function(){if(semNativo)return Promise.reject({code:"windows_h"});
@@ -44,23 +44,23 @@ html.bolinha .mascot::before,html.bolinha .mascot::after{top:62%;width:86%}
 html.bolinha .app{--mut:color-mix(in srgb,var(--ink) 74%,var(--solid))}
 html.bolinha .sheet-in{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
 html.bolinha .mascot{filter:drop-shadow(0 5px 7px rgba(20,12,60,.32)) drop-shadow(0 0 1px rgba(255,255,255,.6))}
-html.bolinha .room{z-index:1;pointer-events:none;transition:transform .35s var(--spring);transform-origin:calc(var(--bx,0px) + 42px) calc(var(--by,0px) + 60px)}
+html.bolinha .room{z-index:1;pointer-events:none;transition:transform .35s var(--spring);transform-origin:calc(var(--bx,0px) + var(--B,84px) / 2) calc(var(--by,0px) + var(--B,84px) * .714)}
 html.bolinha .app.bola-hover .room{transform:scale(1.07)}
-html.bolinha #bolaHit{display:block;position:absolute;z-index:30;left:calc(var(--bx,0px) + 8px);top:calc(var(--by,0px) + 8px);width:68px;height:68px;border-radius:50%;cursor:pointer;background:none;border:0;padding:0}
+html.bolinha #bolaHit{display:block;position:absolute;z-index:30;left:calc(var(--bx,0px) + var(--B,84px) * .095);top:calc(var(--by,0px) + var(--B,84px) * .095);width:calc(var(--B,84px) * .81);height:calc(var(--B,84px) * .81);border-radius:50%;cursor:pointer;background:none;border:0;padding:0}
 html.bolinha .app:not(.bola-aberta) .sheet,html.bolinha .app:not(.bola-aberta) .dock{display:none!important}
 /* painel translúcido, nas cores do tema escolhido */
 html.bolinha .app.bola-aberta #bolaPainel{display:block;position:absolute;z-index:0;left:8px;right:8px;top:8px;bottom:8px;border-radius:28px;
   background:color-mix(in srgb,var(--solid) var(--vidro,40%),transparent);
   box-shadow:0 10px 28px -6px rgba(20,12,60,.34),inset 0 0 0 1px var(--edge),inset 0 1px 0 1px color-mix(in srgb,#fff 60%,transparent)}
 html.bolinha .app.bola-aberta #bolaPainel::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sky);opacity:.08;pointer-events:none}
-html.bolinha .app.bola-aberta.bv-baixo #bolaPainel{bottom:86px}
+html.bolinha .app.bola-aberta.bv-baixo #bolaPainel{bottom:calc(var(--B,84px) + 2px)}
 html.vidro .app.bola-aberta #bolaPainel,html.vidro .app.bola-aberta.bv-baixo #bolaPainel,html.vidro .app.bola-aberta.bv-cima #bolaPainel{inset:0;border-radius:0;
   background:color-mix(in srgb,var(--solid) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 45%,transparent)}
 html.vidro .app.bola-aberta #bolaPainel::before{opacity:0}
 html.vidro .app.bola-aberta .ask{background:color-mix(in srgb,var(--solid) 74%,transparent);box-shadow:0 4px 14px -6px rgba(20,12,60,.25),inset 0 0 0 1px color-mix(in srgb,#fff 70%,transparent)}
 html.vidro #bolaBar button{background:color-mix(in srgb,#fff 60%,transparent)}
 html.vidro #bolaBar button[aria-pressed="true"]{background:var(--pri)}
-html.bolinha .app.bola-aberta.bv-cima #bolaPainel{top:86px}
+html.bolinha .app.bola-aberta.bv-cima #bolaPainel{top:calc(var(--B,84px) + 2px)}
 html.bolinha .app.bola-aberta #bolaBar{display:flex;position:absolute;z-index:9;left:16px;right:16px;gap:5px}
 html.bolinha .app.bv-baixo #bolaBar{top:17px}
 html.bolinha .app.bv-cima #bolaBar{bottom:17px}
@@ -70,17 +70,17 @@ html.bolinha .app.bv-cima #bolaBar{bottom:17px}
 #bolaBar button.x{flex:none;width:32px;padding:0}
 #bolaBar svg{width:16px;height:16px}
 html.bolinha .app.bola-aberta .sheet{left:8px!important;right:8px!important;width:auto!important;transform:none!important;border-radius:0 0 28px 28px!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
-html.bolinha .app.bola-aberta.bv-baixo .sheet{top:58px!important;bottom:86px!important}
-html.bolinha .app.bola-aberta.bv-cima .sheet{top:86px!important;bottom:58px!important;border-radius:28px 28px 0 0!important}
+html.bolinha .app.bola-aberta.bv-baixo .sheet{top:58px!important;bottom:calc(var(--B,84px) + 2px)!important}
+html.bolinha .app.bola-aberta.bv-cima .sheet{top:calc(var(--B,84px) + 2px)!important;bottom:58px!important;border-radius:28px 28px 0 0!important}
 html.bolinha .app.bola-aberta .sheet-in{padding:4px 12px 14px;gap:12px}
 html.bolinha .app.bola-aberta.chat .sheet-in .sh-head{display:none}
 html.bolinha .app.bola-aberta .sheet-in .sh-head [data-close]{display:none}
 html.bolinha .app.bola-aberta .ask{opacity:1!important;transform:none!important;pointer-events:auto!important}
 html.bolinha .app.bola-aberta .dock{left:8px!important;width:auto!important;transform:none!important;height:56px}
-html.bolinha .app.bola-aberta.bv-baixo .dock{top:auto!important;bottom:22px!important}
-html.bolinha .app.bola-aberta.bv-cima .dock{bottom:auto!important;top:22px!important}
-html.bolinha .app.bola-aberta.bh-dir .dock{left:8px!important;right:90px!important}
-html.bolinha .app.bola-aberta.bh-esq .dock{left:90px!important;right:8px!important}
+html.bolinha .app.bola-aberta.bv-baixo .dock{top:auto!important;bottom:calc(var(--B,84px) / 2 - 20px)!important}
+html.bolinha .app.bola-aberta.bv-cima .dock{bottom:auto!important;top:calc(var(--B,84px) / 2 - 20px)!important}
+html.bolinha .app.bola-aberta.bh-dir .dock{left:8px!important;right:calc(var(--B,84px) + 6px)!important}
+html.bolinha .app.bola-aberta.bh-esq .dock{left:calc(var(--B,84px) + 6px)!important;right:8px!important}
 html.bolinha .app.bola-aberta .ask{height:52px;background:color-mix(in srgb,var(--solid) 62%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 18px -4px rgba(20,12,60,.3),inset 0 0 0 1px var(--edge)}
 </style>
 </head><body>
@@ -431,6 +431,13 @@ h1,h2,h3,p{margin:0}
 .askmic[aria-pressed="true"]{background:var(--acc);color:var(--accon,#fff);animation:pulse 1.4s ease-in-out infinite}
 .asksend{background:var(--pri);color:var(--prion)}
 .askmic:active,.asksend:active{transform:scale(.9)}
+.asksend{position:relative;transition:transform .25s var(--spring),background .2s,width .35s var(--spring)}
+.asksend svg{transition:transform .3s var(--spring),opacity .2s}
+.asksend .okt{position:absolute;inset:0;display:grid;place-items:center;font:700 15px var(--ui);letter-spacing:.02em;opacity:0;transform:scale(.4);transition:transform .35s var(--spring),opacity .2s}
+.app.vozok .asksend{width:62px;border-radius:22px;animation:okpede 1.6s ease-in-out .4s infinite}
+.app.vozok .asksend svg{opacity:0;transform:translateY(-10px) scale(.5)}
+.app.vozok .asksend .okt{opacity:1;transform:none}
+@keyframes okpede{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
 /* menu que se abre a partir da bolinha */
 .menu{position:absolute;left:0;bottom:68px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
 .mi{display:flex;align-items:center;gap:12px;height:50px;padding:0 20px 0 7px;border-radius:25px;font-weight:600;font-size:15.5px;color:var(--ink);white-space:nowrap;
@@ -527,6 +534,36 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .aj>small{color:var(--mut);font-size:13.5px;line-height:1.45}
 .aj .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .aj .btn[disabled]{opacity:.6}
+/* Ajustes em abas: barra de ícones que acompanha a rolagem, pílula que desliza e painel que entra pelo lado da aba escolhida */
+.ajtabs{position:sticky;top:calc(6px - var(--ajpt,0px));z-index:4;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));padding:5px;border-radius:24px;
+  background:color-mix(in srgb,var(--solid) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px var(--edge2),0 10px 22px -16px var(--shade)}
+.ajpill{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / var(--n,6));border-radius:19px;pointer-events:none;
+  background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2),inset 0 1.5px 0 var(--edge),0 6px 14px -8px var(--shade);
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s var(--spring)}
+.ajpill::after{content:"";position:absolute;left:50%;bottom:4px;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:var(--acct,var(--acc));opacity:.9}
+.ajtabs button{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;border-radius:19px;
+  color:var(--mut);font:600 11.5px var(--ui);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.ajtabs button[aria-selected="true"]{color:var(--ink)}
+.ajtabs button:hover:not([aria-selected="true"]){color:color-mix(in srgb,var(--ink) 80%,var(--mut))}
+.ajtabs button:focus-visible{outline:2px solid var(--acct,var(--acc));outline-offset:-2px}
+.ajic{display:block;transition:transform .3s var(--spring)}
+.ajic svg{display:block;width:22px;height:22px}
+.ajtabs button:active .ajic{transform:scale(.86)}
+.ajtabs button.pula .ajic{animation:ajpula .6s var(--spring)}
+.ajn{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ajpula{0%{transform:scale(.72) rotate(-10deg)}55%{transform:scale(1.2) rotate(5deg)}100%{transform:none}}
+.ajpainel{display:flex;flex-direction:column;gap:16px}
+.ajpainel.ajsai>*{animation:ajsai .15s cubic-bezier(.4,0,1,1) both}
+.ajpainel.ajentra>*{animation:ajentra .6s var(--spring) both;animation-delay:calc(var(--j,0) * 60ms)}
+@keyframes ajsai{to{opacity:0;transform:translateX(calc(var(--dir,1) * -26px)) scale(.985)}}
+@keyframes ajentra{from{opacity:0;transform:translateX(calc(var(--dir,1) * 42px)) scale(.97)}}
+.ajpainel .label.vlab{margin-top:6px}
+.sheet-in.ajc2 .ajpainel{display:block;column-count:2;column-gap:20px}
+.sheet-in.ajc2 .ajpainel>*{break-inside:avoid;margin-bottom:16px}
+.app.amplo .sheet-in.ajc2>.cols>*{max-width:none}
+@media (max-width:400px){.ajtabs button{font-size:10.5px;padding:7px 1px 9px}.ajic svg{width:21px;height:21px}}
+@media (max-width:330px){.ajn{display:none}.ajtabs button{padding:10px 1px 12px}}
 .cform{display:flex;flex-direction:column;gap:8px}
 .cform input{height:46px;border:0;outline:none;border-radius:16px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
 .cform input:focus{box-shadow:inset 0 0 0 2px var(--ajustes)}
@@ -1466,7 +1503,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
     <form class="ask glass" id="chatForm">
       <input id="chatInput" placeholder="Pergunte ao Guarito" aria-label="Mensagem para o Guarito" autocomplete="off" enterkeyhint="send">
       <button type="button" class="askmic" data-mic aria-pressed="false" aria-label="Falar com o Guarito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-      <button class="asksend" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <button class="asksend" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><b class="okt" aria-hidden="true">OK</b></button>
     </form>
   </nav>
   <div class="scrim" id="scrim"></div>
@@ -1799,7 +1836,7 @@ function layout(dur=.8){
   const cx=(W-panel)/2, cy=feet-S*.445;
   const sheetTop=mini?58:Math.max(192,H*.21);
   G={W,H,S,cx,cy,desk,panel,mini,sheetTop,amplo};
-  app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["agenda","contas","ajustes"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
+  app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["agenda","contas"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
   app.style.setProperty("--st",sheetTop+"px");app.classList.toggle("mini",mini);app.classList.toggle("short",H<620);app.classList.toggle("narrow",W<430);app.classList.toggle("tiny",H<440);
   app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
   app.style.setProperty("--hz",(cy+S*.27)+"px");app.style.setProperty("--hy",Math.max(150,cy+S*.445-S*.75*.557-88)+"px");app.style.setProperty("--pw",pw+"px");app.style.setProperty("--panel",panel+"px");
@@ -2059,7 +2096,7 @@ function renderSheet(){
 function pintaFolha(){
   const k=openArea, box=$("#sheetIn");
   if(!k) return;
-  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","ajustes","fimdia"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
+  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","fimdia"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
   if(k==="agenda") return renderAgenda(box);
   if(k==="chat") return renderChat(box);
   if(k==="email") return renderMail(box);
@@ -2089,14 +2126,14 @@ function pintaFolha(){
 let contaAba="entrar", contaMsg="", contaBusy=false;
 const haQuanto=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","")};
 // Voz: qual voz responde e quanto tempo de silêncio o Guarito espera antes de parar de ouvir.
-const SILS=[[2000,"2 s"],[3000,"3 s"],[4500,"4,5 s"],[6000,"6 s"]];
+const SILS=[[2000,"2 s"],[3000,"3 s"],[4500,"4,5 s"],[6000,"6 s"]], SIL_PADRAO=4500;
 const famMod=k=>avUlt[k]&&FAMS[k].mods.includes(avUlt[k])?avUlt[k]:FAMS[k].mods[0];
 function avVars(){const F=FAMS[famDe(avatar)];return `<span class="label vlab">Variações do ${F.nome==="Original"?"Guarito original":F.nome.toLowerCase()}</span>
     <div class="bichos vars" role="group" aria-label="Variação">${F.mods.map(k=>`<button class="bicho" data-bicho="${k}" aria-pressed="${avatar===k}">${miniBlob(k,1)}<span>${BICHOS[k].v}</span></button>`).join("")}</div>`}
 function avCores(){const c=corDe(avatar),meu=c!==BICHOS[avatar].cor,hsl=corSlot!=null?hexHsl(c[corSlot]):null;
-  return `<span class="label vlab">Cores do degradê${meu?" · suas cores":""}</span>
+  return `<span class="label vlab">Cores${meu?" · suas cores":""}</span>
     <div class="cslots" role="group" aria-label="Cores do degradê">${c.map((x,i)=>`<button class="cslot" data-cslot="${i}" aria-pressed="${corSlot===i}" aria-label="${["Cor de base","Primeira cor","Segunda cor","Terceira cor"][i]}" style="background:${x}"></button>`).join("")}${meu?`<button class="btn cvolta" data-cores0>Voltar às originais</button>`:""}</div>
-    ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-cmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor"></label><label>Força<input type="range" class="rg" data-cmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-cmix="2" min="2" max="96" value="${hsl[2]}" aria-label="Luz"></label></div>`:`<small>Toque numa bolinha para mudar aquela cor.</small>`}`}
+    ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-cmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor"></label><label>Força<input type="range" class="rg" data-cmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-cmix="2" min="2" max="96" value="${hsl[2]}" aria-label="Luz"></label></div>`:""}`}
 function avatarEscolha(){const f=famDe(avatar);
   return `<div class="bichos fams" role="group" aria-label="Personagem">${Object.entries(FAMS).map(([k,x])=>{const m=k===f?avatar:famMod(k);return `<button class="bicho" data-fam="${k}" data-mod="${m}" aria-pressed="${f===k}">${miniBlob(m,1)}<span>${x.nome}</span></button>`}).join("")}</div>
     <div class="avvars">${avVars()}</div><div class="avcores">${avCores()}</div>
@@ -2108,7 +2145,7 @@ function avatarRefresca(famMudou){const f=famDe(avatar);
   document.querySelectorAll(".avvars").forEach(v=>{if(famMudou)v.innerHTML=avVars();else v.querySelectorAll(".bicho").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bicho===avatar)))});
   document.querySelectorAll(".avcores").forEach(v=>v.innerHTML=avCores());
   document.querySelectorAll(".destbox").forEach(v=>v.innerHTML=destaqueEscolha())}
-function avatarCartao(){return `<div class="aj cardy"><span class="label">Aparência do Guarito</span><small>${real?"A sua escolha vale para a sua conta e aparece igual em todos os seus aparelhos.":"Escolha o personagem. Por dentro continua o mesmo assistente."}</small>${avatarEscolha()}<div class="destbox">${destaqueEscolha()}</div></div>`}
+function avatarCartao(){return `<div class="aj cardy"><span class="label">Personagem</span>${avatarEscolha()}</div>`}
 // Cor de destaque: a cor do dia de hoje, dos avisos e dos realces. Cada fundo tem a sua; a pessoa pode trocar por fundo.
 var destaques={}; try{destaques=JSON.parse(localStorage.getItem("guarito-destaque")||"{}")||{}}catch(e){destaques={}}
 var destMix=false;
@@ -2127,16 +2164,16 @@ function aplicaDestaque(){
   st.setProperty("--acct",t); st.setProperty("--agenda",t); st.setProperty("--decor",t)}
 function guardaDestaque(){try{localStorage.setItem("guarito-destaque",JSON.stringify(destaques))}catch(e){} prefsMexeu()}
 function destaqueEscolha(){const a=curAtmo(), meu=hex6(destaques[a]), pre=meu&&DESTS.some(d=>d[0]===meu), fora=!!meu&&!pre, hsl=destMix?hexHsl(meu||destBase):null;
-  return `<span class="label vlab">Cor de destaque</span><small>É a cor do dia de hoje, dos avisos e dos realces. Vale para o fundo “${ATMOS[a].n}”; cada fundo guarda a sua.</small>
+  return `<span class="label vlab">Cor de destaque · fundo ${ATMOS[a].n}</span>
     <div class="sw dsts" role="group" aria-label="Cor de destaque"><button class="swb dst" data-dest="" aria-pressed="${!meu}"><i style="background:${destBase}"></i>Do fundo</button>${DESTS.map(([c,n])=>`<button class="swb dst" data-dest="${c}" aria-pressed="${meu===c&&!destMix}"><i style="background:${c}"></i>${n}</button>`).join("")}<button class="swb dst outra" data-dest="outra" aria-pressed="${destMix||fora}"><i${fora&&!destMix?` style="background:${meu}"`:""}></i>Outra</button></div>
     ${hsl?`<div class="cmix"><label>Cor<input type="range" class="rg rg-h" data-dmix="0" min="0" max="359" value="${hsl[0]}" aria-label="Cor de destaque"></label><label>Força<input type="range" class="rg" data-dmix="1" min="0" max="100" value="${hsl[1]}" aria-label="Força da cor"></label><label>Luz<input type="range" class="rg rg-l" data-dmix="2" min="8" max="92" value="${hsl[2]}" aria-label="Luz"></label></div>`:""}`}
 // Trocar senha (de alguém da equipe ou a própria): pede o código da equipe; as sessões antigas da pessoa deixam de valer.
 let senhaAberta=false, senhaEquipe=null, senhaMsg="", senhaFeito="", senhaBusy=false, senhaAlvo="";
 function senhaCartao(){
-  if(!senhaAberta) return `<div class="aj cardy"><span class="label">Senhas da equipe</span><small>Alguém esqueceu a senha? Você pode criar uma senha nova para qualquer pessoa da equipe, ou trocar a sua. Precisa do código da equipe.</small>
+  if(!senhaAberta) return `<div class="aj cardy"><span class="label">Senhas da equipe</span><small>Precisa do código da equipe.</small>
     ${senhaFeito?`<p class="cerr" style="color:var(--ajustes)" role="status">${esc(senhaFeito)}</p>`:""}<div class="btns"><button class="btn" data-aj="senha">Trocar uma senha</button></div></div>`;
   const lista=senhaEquipe||[{usuario:eu.usuario,nome:eu.nome}];
-  return `<div class="aj cardy"><span class="label">Trocar uma senha</span><small>Escolha a pessoa e crie a senha nova (8 ou mais caracteres). Depois passe a senha para ela: ela entra com o usuário de sempre e pode trocar de novo aqui.</small>
+  return `<div class="aj cardy"><span class="label">Trocar uma senha</span><small>8 ou mais caracteres. Depois passe a senha nova para a pessoa.</small>
     <form class="cform" id="senhaForm" autocomplete="off">
       <select id="sAlvo" aria-label="De quem é a senha">${lista.map(p=>`<option value="${esc(p.usuario)}"${(senhaAlvo||eu.usuario)===p.usuario?" selected":""}>${esc(p.nome)} (usuário ${esc(p.usuario)})${p.usuario===eu.usuario?" · você":""}</option>`).join("")}</select>
       <input id="sSenha" type="text" placeholder="Senha nova" aria-label="Senha nova" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -2149,10 +2186,10 @@ async function abrirSenha(){senhaAberta=true;senhaMsg="";senhaFeito="";renderShe
 // Sons do Guarito: ligar e desligar, volume e um cantinho para ouvir cada som antes
 const SONS_PROVA=[["abrir","Abrir"],["feito","Tarefa feita"],["tudo","Tudo feito"],["aviso","Aviso"],["cartinha","Cartinha"],["resposta","Resposta"],["boing","Guarito"],["magia","Mágica"]];
 function sonsCartao(){const S=window.Sons; if(!S) return "";
-  return `<div class="aj cardy"><span class="label">Sons</span><small>Sonzinhos curtos e baixinhos quando você abre ou fecha uma tela, conclui uma tarefa, chega um aviso ou uma cartinha, e quando toca no Guarito.</small>
+  return `<div class="aj cardy"><span class="label">Sons</span>
     <label class="chave"><input type="checkbox" role="switch" data-sonson ${S.on?"checked":""}><i aria-hidden="true"></i><span>Sons do Guarito</span></label>
     ${S.on?`<div class="seg" role="group" aria-label="Volume dos sons">${[["baixo","Baixo"],["medio","Médio"],["alto","Alto"]].map(([v,t])=>`<button data-sonsvol="${v}" aria-pressed="${S.vol===v}">${t}</button>`).join("")}</div>
-    <small style="margin-top:4px">Toque para ouvir:</small>
+    <span class="label vlab">Ouvir</span>
     <div class="vozes">${SONS_PROVA.map(([k,t])=>`<button class="vz" data-sonsprova="${k}">${t}</button>`).join("")}</div>`:""}</div>`}
 function vozCartao(){
   if(!tts&&!dict) return "";
@@ -2160,10 +2197,11 @@ function vozCartao(){
   return `<div class="aj cardy"><span class="label">Voz</span>
     ${antigo?`<small>Este aparelho está com a versão antiga do app. Para escolher a voz e ter a escuta mais paciente, instale a versão nova por cima: abra a página de download no navegador do celular.</small>
       <div class="btns"><a class="btn" href="${esc(pag)}">Abrir a página de download</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`:
-    `${tts?`<small>${vs.length>1?"Toque numa voz para ouvir e escolher. As marcadas com “online” costumam ser as mais naturais e precisam de internet.":vs.length?"Este aparelho tem uma voz em português.":"Uso a voz em português do aparelho."}</small>
-      ${vs.length?`<div class="vozes">${vs.map((v,i)=>`<button class="vz" data-voz="${esc(v.id)}" aria-pressed="${!!v.atual}">${v.nome&&v.nome.length<22?esc(v.nome):"Voz "+(i+1)}${v.rede?"<em>online</em>":""}</button>`).join("")}</div>`:`<div class="btns"><button class="btn" data-voz="">Ouvir a voz</button></div>`}`:""}
-    ${dict?.silencio?`<small style="margin-top:6px">Quanto silêncio eu espero antes de parar de ouvir:</small>
-      <div class="seg" role="group" aria-label="Silêncio antes de parar de ouvir">${SILS.map(([ms,t])=>`<button data-sil="${ms}" aria-pressed="${Math.abs((vozCfg.sil||3000)-ms)<300}">${t}</button>`).join("")}</div>`:""}`}</div>`}
+    `${tts?`${vs.length?`<div class="vozes">${vs.map((v,i)=>`<button class="vz" data-voz="${esc(v.id)}" aria-pressed="${!!v.atual}">${v.nome&&v.nome.length<22?esc(v.nome):"Voz "+(i+1)}${v.rede?"<em>online</em>":""}</button>`).join("")}</div>`:`<div class="btns"><button class="btn" data-voz="">Ouvir a voz</button></div>`}`:""}
+    ${dict?.silencio?`<span class="label vlab">Silêncio antes de parar de ouvir</span>
+      <div class="seg" role="group" aria-label="Silêncio antes de parar de ouvir">${SILS.map(([ms,t])=>`<button data-sil="${ms}" aria-pressed="${Math.abs((vozCfg.sil||SIL_PADRAO)-ms)<300}">${t}</button>`).join("")}</div>`:""}
+    ${dict?`<label class="chave"><input type="checkbox" role="switch" data-vozok ${vozCfg.ok?"checked":""}><i aria-hidden="true"></i><span>Só enviar depois que eu tocar em OK</span></label>
+      ${vozCfg.ok?`<small>O que eu ouvir fica escrito na caixa. Confira e toque em OK.</small>`:""}`:""}`}</div>`}
 const contaCartao=()=>`<div class="aj cardy"><small>${contaAba==="criar"?"Escolha um usuário e uma senha. O código da equipe é o que você recebeu de quem cuida do Guarito.":"Entre com o seu usuário e a sua senha. O que você anota é só seu e aparece igual em todos os seus aparelhos."}</small>
      <div class="seg" role="group" aria-label="Conta"><button data-caba="entrar" aria-pressed="${contaAba==="entrar"}">Entrar</button><button data-caba="criar" aria-pressed="${contaAba==="criar"}">Criar conta</button></div>
      <form class="cform" id="contaForm" autocomplete="on">
@@ -2173,25 +2211,66 @@ const contaCartao=()=>`<div class="aj cardy"><small>${contaAba==="criar"?"Escolh
        ${contaAba==="criar"?`<input id="cCodigo" type="password" placeholder="Código da equipe" aria-label="Código da equipe" autocomplete="off">`:""}
        ${contaMsg?`<p class="cerr" role="alert">${esc(contaMsg)}</p>`:""}
        <button class="btn primary" ${contaBusy?"disabled":""}>${contaBusy?"Um instante…":contaAba==="criar"?"Criar minha conta":"Entrar"}</button></form></div>`;
-function renderAjustes(box){
-  const ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
-  const st=syncState==="ok"?`Tudo sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet agora. Guardei neste aparelho e sincronizo quando a conexão voltar.":syncState==="banco"?"Por enquanto está guardado só neste aparelho: falta ligar o banco de dados do servidor.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo sozinho em instantes.";
-  if(!real){box.innerHTML=head("ajustes",contaAba==="criar"?"Criar conta":"Entrar","Guarito · versão "+esc(ver))+contaCartao();return}
-  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+avatarCartao()+(real?
-  `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Você entrou como ${esc(eu.usuario)}. O que você anota fica guardado só na sua conta e aparece igual em todos os aparelhos em que você entrar. ${st}</small>
-     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`+senhaCartao():
-contaCartao())+(real&&areas.length?`
-  <div class="aj cardy"><span class="label">Suas áreas</span><small>Toque no ícone ou na cor para trocar, e no nome para mudar. Até ${MAX_AREAS} áreas.</small>
+// Ajustes em abas: cada categoria abre pelo seu ícone. Trocar de aba não refaz a folha inteira: a pílula desliza e só o painel troca.
+const AJ_SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const AJ_ABAS=[
+  ["visual","Aparência",AJ_SVG('<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.9-.9 1.9-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.8-1.7h2.2a3.6 3.6 0 0 0 3.6-3.6C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="7.6" r="1.1" fill="currentColor" stroke="none"/>')],
+  ["conta","Conta",AJ_SVG('<circle cx="12" cy="8.3" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>')],
+  ["voz","Voz e sons",AJ_SVG('<rect x="8.6" y="3" width="6.8" height="11.4" rx="3.4"/><path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21"/>')],
+  ["avisos","Avisos",AJ_SVG('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4z"/><path d="M10 20.6a2.2 2.2 0 0 0 4 0"/>')],
+  ["conexoes","Conexões",AJ_SVG('<path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/>')],
+  ["memoria","Memória",AJ_SVG('<path d="M6.5 3.8h11v16.6L12 16.7l-5.5 3.7z"/>')]];
+let ajAba=(()=>{try{return localStorage.getItem("guarito-aj-aba")||"visual"}catch(e){return "visual"}})(), ajT=0;
+function ajSync(){return syncState==="ok"?`Sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet: sincronizo quando a conexão voltar.":syncState==="banco"?"Guardado só neste aparelho por enquanto.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo em instantes."}
+function ajCartoes(k){
+  if(k==="visual") return avatarCartao()+`<div class="aj cardy destbox">${destaqueEscolha()}</div>`;
+  if(k==="conta") return `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Usuário ${esc(eu.usuario)} · ${ajSync()}</small>
+     <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`+(areas.length?`
+  <div class="aj cardy"><span class="label">Suas áreas</span>
     ${areas.map(a=>`<div class="arow" style="--c:var(--z${a.id})"><button class="ic" data-aric="${a.id}" aria-label="Trocar o ícone de ${esc(a.name)}">${IC["z"+a.id]}</button><input data-arname="${a.id}" value="${esc(a.name)}" maxlength="24" aria-label="Nome da área" autocomplete="off"><button class="dot" data-arcor="${a.id}" aria-label="Trocar a cor de ${esc(a.name)}"></button><button class="del${delArea===a.id?" sure":""}" data-ardel="${a.id}" aria-label="Apagar a área ${esc(a.name)}">${delArea===a.id?"Apagar?":IC.trash}</button></div>`).join("")}
-    ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+`
-${fimCartao()}${fluxoCartao()}${avisosCartao()}${vozCartao()}${sonsCartao()}
-${winCartao()}${dobraCartao()}
-  <div class="aj cardy"><span class="label">O que eu lembro</span><small>Coisas que você me contou e que eu uso nas conversas. Dá para apagar qualquer uma.</small>
+    ${areas.length<MAX_AREAS?`<form class="add" id="areaForm"><input id="areaInput" placeholder="Nova área" aria-label="Nova área" autocomplete="off" maxlength="24"><button>Adicionar</button></form>`:""}</div>`:"")+senhaCartao();
+  if(k==="voz") return vozCartao()+sonsCartao();
+  if(k==="avisos") return fimCartao()+avisosCartao();
+  if(k==="conexoes") return fluxoCartao()+winCartao()+dobraCartao();
+  if(k==="memoria") return `<div class="aj cardy"><span class="label">O que eu lembro</span>
     ${mem.map(m=>`<div class="mrow"><span>${esc(m.t)}</span><button data-delmem="${m.id}" aria-label="Esquecer">${IC.x}</button></div>`).join("")||`<div class="empty">Ainda não guardei nada. Diga “lembre que…” na conversa ou escreva aqui.</div>`}
     <form class="add" id="memForm"><input id="memInput" placeholder="Ex.: prefiro reuniões à tarde" aria-label="Novo lembrete para o Guarito" autocomplete="off" maxlength="200"><button>Guardar</button></form></div>
-  <div class="aj cardy"><span class="label">O que eu fiz</span><small>Registro das ações do Guarito. Ele só rascunha e anota: enviar e-mail e pagar conta continuam com você.</small>
+  <div class="aj cardy"><span class="label">O que eu fiz</span>
     ${logs.slice(0,30).map(l=>`<div class="mrow"><span>${esc(l.t)}</span><em>${haQuanto(l.ts)}</em></div>`).join("")||`<div class="empty">Nada por enquanto.</div>`}</div>`;
-}
+  return ""}
+const ajAbasVivas=()=>AJ_ABAS.filter(([k])=>k!=="conexoes"||ajCartoes(k).trim());
+function renderAjustes(box){
+  const ver=document.querySelector('meta[name="guarito-versao"]')?.content||"";
+  box.classList.remove("ajc2");
+  if(!real){box.innerHTML=head("ajustes",contaAba==="criar"?"Criar conta":"Entrar","Guarito · versão "+esc(ver))+contaCartao();return}
+  const abas=ajAbasVivas(); if(!abas.some(a=>a[0]===ajAba)) ajAba=abas[0][0];
+  const i=abas.findIndex(a=>a[0]===ajAba);
+  box.classList.toggle("ajc2",!!G.amplo&&G.panel>=616);
+  box.innerHTML=head("ajustes","Ajustes","Guarito · versão "+esc(ver))+
+    `<nav class="ajtabs" role="tablist" aria-label="Categorias" style="--n:${abas.length};--i:${i}"><i class="ajpill" aria-hidden="true"></i>${abas.map(([k,n,ic])=>`<button type="button" role="tab" data-ajaba="${k}" aria-selected="${k===ajAba}" aria-controls="ajPainel" tabindex="${k===ajAba?0:-1}"><span class="ajic">${ic}</span><span class="ajn">${n}</span></button>`).join("")}</nav>
+    <div class="ajpainel" id="ajPainel" role="tabpanel" data-aba="${ajAba}">${ajCartoes(ajAba)}</div>`
+  // a barra de ícones gruda bem no alto da folha (o respiro de cima muda conforme a tela)
+  box.querySelector(".ajtabs").style.setProperty("--ajpt",(parseFloat(getComputedStyle(box).paddingTop)||0)+"px")}
+function ajIr(k,foco){
+  const box=$("#sheetIn"), nav=box&&box.querySelector(".ajtabs"), pn=$("#ajPainel"); if(!nav||!pn||k===ajAba) return;
+  const bts=[...nav.querySelectorAll("[data-ajaba]")], de=bts.findIndex(b=>b.dataset.ajaba===ajAba), para=bts.findIndex(b=>b.dataset.ajaba===k); if(para<0) return;
+  ajAba=k; try{localStorage.setItem("guarito-aj-aba",k)}catch(e){}
+  nav.style.setProperty("--i",para);
+  bts.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===para));b.tabIndex=j===para?0:-1});
+  const bt=bts[para]; bt.classList.remove("pula"); void bt.offsetWidth; bt.classList.add("pula"); if(foco) bt.focus();
+  const dir=para>de?1:-1, anima=!bReduce&&document.documentElement.dataset.motion!=="off";
+  // a aba nova começa do topo, logo abaixo da barra de ícones
+  const topo=()=>{const d=pn.getBoundingClientRect().top-box.getBoundingClientRect().top-nav.offsetHeight-14; if(d<0) box.scrollTo({top:box.scrollTop+d,behavior:anima?"smooth":"auto"})};
+  const troca=()=>{pn.innerHTML=ajCartoes(k); pn.dataset.aba=k; pn.classList.remove("ajsai","ajentra");
+    if(anima){pn.style.setProperty("--dir",dir); [...pn.children].forEach((c,j)=>c.style.setProperty("--j",j)); void pn.offsetWidth; pn.classList.add("ajentra")}};
+  clearTimeout(ajT); topo();
+  if(!anima) return troca();
+  pn.style.setProperty("--dir",dir); pn.classList.remove("ajentra"); pn.classList.add("ajsai"); ajT=setTimeout(troca,150)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ajaba]"); if(t){ajIr(t.dataset.ajaba);return}
+  if(e.target.closest&&e.target.closest("[data-fdaj]")){ajAba="avisos";try{localStorage.setItem("guarito-aj-aba",ajAba)}catch(_){}}},true);
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".ajtabs [data-ajaba]"); if(!t||!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  e.preventDefault(); const bts=[...t.parentNode.querySelectorAll("[data-ajaba]")], i=bts.indexOf(t);
+  const j=e.key==="Home"?0:e.key==="End"?bts.length-1:(i+(e.key==="ArrowRight"?1:-1)+bts.length)%bts.length; ajIr(bts[j].dataset.ajaba,true)});
 /* ---------- boas-vindas: no primeiro acesso cada pessoa cadastra as próprias áreas ---------- */
 const EXEMPLOS=[SUGEST[0],SUGEST[2],SUGEST[1]];                 // Trabalho, Saúde, Pessoal
 const icDe=s=>{const n=semAcento(s.name);return (n==="guara"||n==="acessa")&&LOGOS[n]?`<img class="logo" src="${LOGOS[n]}" alt="">`:(AIC[s.ic]||AIC.estrela)};
@@ -2631,7 +2710,6 @@ function renderFimDia(box){
 
 function fimCartao(){
   return `<div class="aj cardy" id="fimCard"><span class="label">Resumo do fim do dia</span>
-    <small>No horário que você escolher, eu junto o que foi feito, o que ficou para depois, os e-mails do dia e as contas.</small>
     <label class="chave"><input type="checkbox" role="switch" data-fim="on" ${FIM.on?"checked":""}><i aria-hidden="true"></i><span>Preparar o resumo todo dia</span></label>
     ${FIM.on?`<div class="fdhora"><span>Horário</span><input type="time" id="fimHora" value="${FIM.hora}" step="300" aria-label="Horário do resumo"></div>
     <div class="seg" role="group" aria-label="Dias do resumo"><button data-fimdias="0" aria-pressed="${!FIM.uteis}">Todos os dias</button><button data-fimdias="1" aria-pressed="${!!FIM.uteis}">Só dias úteis</button></div>`:""}
@@ -2671,11 +2749,11 @@ function avisosCartao(){
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
   const st=velho?`<small>Para eu avisar com o app fechado, o celular precisa da versão nova do app (${APK_NOME}). Instale por cima, pela página de download, aberta no navegador do celular.</small>
       <div class="btns"><a class="btn" href="${esc(pag)}">Abrir a página de download</a><button class="btn" data-copiar="${esc(pag)}">Copiar o link</button></div>`
-    :nat?(perm==="granted"?`<small>Os avisos chegam mesmo com o app fechado. Mais ou menos a cada meia hora, das 7h às 22h, eu confiro se chegou conta a pagar, e-mail importante ou cartinha da equipe. Não aviso cada e-mail que chega: só esses.</small>${avisosConferencia()}`
+    :nat?(perm==="granted"?`<small>Chegam mesmo com o app fechado, das 7h às 22h.</small>${avisosConferencia()}`
       :`<small>O Android ainda não deixou o Guarito mostrar notificações.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`)
     :perm==="nao"?`<small>Este navegador não mostra notificações. No celular, use o app do Guarito.</small>`
     :perm==="denied"?`<small>As notificações estão bloqueadas neste navegador. Para liberar, toque no cadeado ao lado do endereço e permita as notificações.</small>`
-    :perm==="granted"?`<small>Neste navegador os avisos aparecem enquanto o Guarito estiver aberto, mesmo em outra aba. Com o app do celular eles chegam também com tudo fechado.</small>`
+    :perm==="granted"?`<small>Aparecem enquanto o Guarito estiver aberto.</small>`
     :`<small>Deixe o navegador mostrar os avisos do Guarito.</small><div class="btns"><button class="btn primary" data-fimperm>Permitir notificações</button></div>`;
   const ch=(k,t)=>`<label class="chave"><input type="checkbox" role="switch" data-fim="${k}" ${FIM[k]?"checked":""}><i aria-hidden="true"></i><span>${t}</span></label>`;
   const lista=(k,vazio,ph,id,val)=>`${FIM[k].map((v,i)=>`<div class="mrow"><span>${esc(v)}</span><button data-fimdel="${k}:${i}" aria-label="Tirar ${esc(v)}">${IC.x}</button></div>`).join("")||`<div class="empty fdvazio">${vazio}</div>`}
@@ -2684,7 +2762,7 @@ function avisosCartao(){
     ${ch("notif","Avisar quando o resumo do dia ficar pronto")}
     ${ch("cartas","Avisar cartinhas da equipe")}
     ${ch("imp","Avisar e-mails importantes")}
-    ${FIM.imp?`<small class="fdsub2">O que conta como importante (o resto não vira aviso):</small>
+    ${FIM.imp?`<span class="label vlab fdsub2">O que é importante</span>
       ${ch("contas","Contas a pagar: fatura, boleto, vencimento, cobrança")}
       ${ch("alertas","Alertas de segurança e de pagamento recusado")}
       ${ch("gmail","Escritos por uma pessoa e marcados como importantes pelo Gmail")}
@@ -2832,10 +2910,12 @@ if(real) syncSoon(600);
 
 /* voz no navegador do computador (no app Android a voz vem do próprio aparelho) */
 const VOZKEY="guarito-voz";
-let vozCfg={voz:"",sil:3000}; try{Object.assign(vozCfg,JSON.parse(localStorage.getItem(VOZKEY)||"{}"))}catch(e){}
+let vozCfg={voz:"",sil:4500,ok:false}; try{Object.assign(vozCfg,JSON.parse(localStorage.getItem(VOZKEY)||"{}"))}catch(e){}
+// 16/12/2026: a espera antes de parar de ouvir passou a ser 4,5 s para todo mundo (uma vez; depois cada um pode mudar em Ajustes)
+if(!vozCfg.v2){vozCfg.sil=4500;vozCfg.v2=1;try{localStorage.setItem(VOZKEY,JSON.stringify(vozCfg))}catch(e){}}
 const guardaVoz=()=>{try{localStorage.setItem(VOZKEY,JSON.stringify(vozCfg))}catch(e){}};
 function vozDoNavegador(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return null;
-  const L={partial:[],final:[],state:[]}, em=(k,d)=>L[k].forEach(f=>{try{f(d)}catch(e){}}); let rec=null, sil=null, ms=vozCfg.sil||3000;
+  const L={partial:[],final:[],state:[]}, em=(k,d)=>L[k].forEach(f=>{try{f(d)}catch(e){}}); let rec=null, sil=null, ms=vozCfg.sil||4500;
   const arma=()=>{clearTimeout(sil);sil=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},ms)};
   // continua ouvindo nas pausas: só para depois de "ms" sem a pessoa falar
   return{start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;
@@ -2868,7 +2948,7 @@ let sample=null, dict=null, tts=null, speakOn=true, history=[], liveText="", dra
   if(!dict) dict=vozDoNavegador();
   if(!tts) tts=falaDoNavegador();
   try{tts?.onState?.(({state})=>flag("talking",state==="speaking"))}catch(e){}
-  try{if(dict?.silencio){if(localStorage.getItem(VOZKEY))dict.silencio(vozCfg.sil);else vozCfg.sil=dict.silencioAtual?.()||3000}}catch(e){}
+  try{dict?.silencio?.(vozCfg.sil||4500)}catch(e){}
   if(dict){
     dict.onPartial(({text})=>{liveText=text;if(dictTarget==="flip"){flipLive((draft+" "+text).trim());return}const i=$(dictCampo());if(i)i.value=(draft+" "+text).trim();say(esc((draft+" "+text).trim()||"Estou ouvindo…"),0,true)});
     dict.onFinal(({text})=>{draft=(draft+" "+text).trim();liveText="";const i=$(dictCampo());if(i)i.value=draft});
@@ -2878,14 +2958,22 @@ let sample=null, dict=null, tts=null, speakOn=true, history=[], liveText="", dra
       if(listening!==ouvia&&!window.GuaritoNative)som(listening?"ouvir":"ouvirFim"); ouvia=listening;   // no celular o próprio Android já faz o bipe
       if(listening){setState("listen");if(dictTarget==="flip")flipState("listen")}
       else{setState(restState());hush();const msg=(draft+" "+liveText).trim();draft="";liveText="";
-        if(msg){if(dictTarget==="chat")$("#chatInput").value="";dictTarget==="flip"?flipAsk(msg):dictTarget==="reply"?draftReply(msg):dictTarget==="novo"?draftNovo(msg):sendChat(msg,true)}
+        if(msg&&dictTarget==="chat"&&vozCfg.ok) vozConfere(msg);
+        else if(msg){if(dictTarget==="chat")$("#chatInput").value="";dictTarget==="flip"?flipAsk(msg):dictTarget==="reply"?draftReply(msg):dictTarget==="novo"?draftNovo(msg):sendChat(msg,true)}
         else if(dictTarget==="flip"){flipState("idle");flipSay(flipDefault())}}
     });
   }
   if(openArea==="chat"||openArea==="email") renderSheet();
 })();
 
-let dictTarget="chat";
+let dictTarget="chat", vozEspera=false;
+// Opção "Só enviar depois que eu tocar em OK": o que foi ouvido fica na caixa, o botão de enviar vira OK e a resposta continua falada.
+function vozConfere(msg){const i=$("#chatInput"); if(!i) return sendChat(msg,true);
+  i.value=msg; vozEspera=true; app.classList.add("vozok"); say(esc(msg),0,true);
+  try{i.focus({preventScroll:true});i.setSelectionRange(msg.length,msg.length)}catch(e){}}
+function vozSolta(){vozEspera=false;app.classList.remove("vozok")}
+document.addEventListener("input",e=>{if(e.target.id==="chatInput"&&vozEspera&&!e.target.value.trim())vozSolta()});
+document.addEventListener("change",e=>{if(!e.target.matches||!e.target.matches("[data-vozok]"))return;vozCfg.ok=e.target.checked;guardaVoz();if(!vozCfg.ok)vozSolta();ajPinta()});
 // Texto para a voz: sem marcações, endereços e símbolos que a voz leria ao pé da letra; pausas naturais entre os itens.
 const paraFalar=t=>String(t||"").replace(/https?:\/\/\S+/g," link ").replace(/[*_#`>|~]+/g,"").replace(/^\s*[-•]\s+/gm,"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,"").replace(/\s*\n+\s*/g,". ").replace(/([.!?:;])\s*\.\s/g,"$1 ").replace(/ {2,}/g," ").trim().slice(0,1900);
 function startListening(target){
@@ -3286,7 +3374,7 @@ document.addEventListener("submit",e=>{
   e.preventDefault();
   if(e.target.id==="novoForm"){const v=$("#novoInstr").value;draftNovo(v);return}
   if(e.target.id==="instrForm"){const v=$("#instrInput").value;draftReply(v);return}
-  if(e.target.id==="chatForm"){const v=$("#chatInput").value;if(!v.trim()){if(openArea!=="chat")openSheet("chat");return}$("#chatInput").value="";sendChat(v,false);return}
+  if(e.target.id==="chatForm"){const v=$("#chatInput").value,voz=vozEspera;vozSolta();if(!v.trim()){if(openArea!=="chat")openSheet("chat");return}$("#chatInput").value="";sendChat(v,voz);return}
   if(e.target.id==="contaForm"){ if(contaBusy)return;
     const corpo={op:contaAba,usuario:$("#cUsuario").value.trim().toLowerCase(),senha:$("#cSenha").value}; if(contaAba==="criar"){corpo.nome=$("#cNome").value.trim();corpo.codigo=$("#cCodigo").value.trim()}
     const falta=contaAba==="criar"&&corpo.nome.length<2?"nome":!/^[a-z0-9._-]{3,24}$/.test(corpo.usuario)?"usuario":corpo.senha.length<8&&contaAba==="criar"?"senha":!corpo.senha?"login":"";
@@ -3672,14 +3760,12 @@ window.__gDobra=a=>{a=+a;if(!(a>=0))return;DOBRA.ang=a;DOBRA.sensor=true;
 try{if(window.GuaritoNative&&GuaritoNative.pedeDobra)GuaritoNative.pedeDobra()}catch(e){}
 function dobraCartao(){
   const t=DOBRA.tipo, mostra=t||TESTE||/SM-F\d/i.test(DOBRA.mod)||/Android/i.test(navigator.userAgent); if(!mostra)return""; const md=dobraMede();
-  const quem=t?`Reconheci um ${dobraNome(t)}${DOBRA.mod?" ("+esc(DOBRA.mod)+")":""}.`:"Ainda não reconheci o modelo. Feche e abra o celular uma vez e eu descubro sozinho.";
-  const como=t==="fold"?"Ao abrir, a tela abre como um livro e o Guarito se espreguiça; ao fechar, as metades se juntam e ele se aperta na tela de fora.":
-    t==="flip"?"Ao abrir, a parte de cima levanta e o Guarito pula de dentro; ao fechar, ele espia na capinha. Para o app continuar na capinha, ligue o Guarito nela pelo Good Lock (MultiStar).":"";
-  return `<div class="aj cardy"><span class="label">Celular dobrável</span><small>${quem} ${como}</small>
+  const quem="Feche e abra o celular uma vez para eu reconhecer o modelo.";
+  return `<div class="aj cardy"><span class="label">Celular dobrável</span>${t?"":`<small>${quem}</small>`}
     <label class="chave"><input type="checkbox" role="switch" data-dobraon ${DOBRA.on?"checked":""}><i aria-hidden="true"></i><span>Animar ao abrir e fechar</span></label>
     <div class="btns">${[["livro","Livro"],["cortina","Cortina"],["luz","Luz no vinco"],["gotas","Gotas"]].map(([k,n])=>`<button class="btn${DOBRA.est===k?" primary":""}" data-dobraest="${k}" aria-pressed="${DOBRA.est===k}">${n}</button>`).join("")}</div>
-    <small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}${DOBRA.sensor?" · dobradiça a "+Math.round(DOBRA.ang)+"°":""}</small>
-    ${DOBRA.sensor?`<small>Sensor da dobradiça ligado: eu acompanho a dobra ao vivo e, com o celular meio aberto em cima da mesa, sento no vinco.</small>`:window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (${APK_NOME}) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="${esc(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
+    ${TESTE?`<small class="dobramed">Tela agora: ${Math.round(md.l)} × ${Math.round(md.L)}${DOBRA.mod?" · "+esc(DOBRA.mod):""}${DOBRA.sensor?" · dobradiça a "+Math.round(DOBRA.ang)+"°":""}</small>`:""}
+    ${DOBRA.sensor?"":window.GuaritoNative&&!(GuaritoNative.dobradica)?`<small>Para eu acompanhar a dobra ao vivo pelo sensor da dobradiça, instale o app novo (${APK_NOME}) por cima, pela página de download aberta no navegador do celular.</small><div class="btns"><a class="btn" href="${esc(location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/")}">Abrir a página de download</a></div>`:""}
     <div class="btns">${(t!=="flip"?[["fold-abre","Ver: abrir o Fold"],["fold-fecha","Ver: fechar o Fold"]]:[]).concat(t!=="fold"?[["flip-abre","Ver: abrir o Flip"],["flip-fecha","Ver: fechar o Flip"]]:[]).map(([k,n])=>`<button class="btn" data-dobraver="${k}">${n}</button>`).join("")}</div></div>`}
 document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-dobraest]");if(q){DOBRA.est=q.dataset.dobraest;try{localStorage.setItem("guarito-dobra-estilo",DOBRA.est)}catch(x){}renderSheet();return}
   const b=e.target.closest&&e.target.closest("[data-dobraver]");if(!b)return;
@@ -3882,13 +3968,14 @@ function miniBlob(k=avatar,largo){const V=BICHOS[k],id="mb"+(++mbN),p=bRest(),cy
 /* ---------- App do Windows: as duas janelas conversam pelo armazenamento do aparelho; a bolinha flutuante ---------- */
 let winCfg=null, avisouWinH=false, ditandoWin=0;
 const winVidro=()=>{try{return +localStorage.getItem("guarito-win-vidro")||40}catch(e){return 40}};
+const BOLA_GRANDE=112;
 function winCartao(){
   if(!window.__gWin||window.__gBolinha||!winCfg) return "";
-  return `<div class="aj cardy"><span class="label">No computador</span><small>A bolinha do Guarito fica num canto da tela, por cima das outras janelas. Clique nela para falar ou escrever; arraste para mudar de lugar; botão direito abre o app.</small>
+  return `<div class="aj cardy"><span class="label">No computador</span>
     <div class="seg" role="group" aria-label="Guarito no Windows"><button data-win="bolinha" aria-pressed="${!!winCfg.bolinha}">Bolinha no canto</button>${"cima" in winCfg?`<button data-win="cima" aria-pressed="${!!winCfg.cima}">Por cima das janelas</button>`:""}<button data-win="auto" aria-pressed="${!!winCfg.auto}">Abrir com o Windows</button></div>
-    <small style="margin-top:8px">Fundo da janelinha da bolinha: arraste para a esquerda para ficar mais transparente.</small>
+    <span class="label vlab">Fundo da janelinha</span>
     <input type="range" min="5" max="95" step="5" value="${winVidro()}" data-winvidro aria-label="Quanto o fundo da janelinha aparece" style="width:100%;accent-color:var(--acc)">
-    <small style="margin-top:6px">Atalhos em qualquer programa: Ctrl+Alt+G para escrever, Ctrl+Alt+V para falar. Fechar a janela não desliga o Guarito: ele fica no ícone perto do relógio.</small></div>`}
+    <small style="margin-top:6px">Atalhos: Ctrl+Alt+G escreve, Ctrl+Alt+V fala.</small>${(window.__gWin.bola||0)<BOLA_GRANDE?`<small>Para a bolinha maior, instale a versão nova do app do Windows por cima.</small><div class="btns"><a class="btn" href="https://github.com/acessacontato-ship-it/Guarito/releases/latest/download/Guarito-Windows.exe">Baixar a versão nova</a></div>`:""}</div>`}
 function ditadoDoWindows(motivo){
   if(!window.__gInv) return;
   if(!avisouWinH){avisouWinH=true;addSys(/privacidade/.test(motivo||"")?"Abri o ditado do Windows: fale e depois aperte Enter. Para eu mesmo ouvir, ligue “Reconhecimento de fala online” em Configurações, Privacidade, Fala.":"Abri o ditado do Windows: fale e depois aperte Enter. Para eu ouvir sozinho, instale a fala em português em Configurações, Hora e idioma, Fala.")}
@@ -3896,7 +3983,8 @@ function ditadoDoWindows(motivo){
   setTimeout(()=>window.__gInv("ditado_windows").catch(()=>{}),120)}
 function layoutBola(dur=0){
   const ab=app.classList.contains("bola-aberta"), bx=ab?parseFloat(app.style.getPropertyValue("--bx"))||0:0, by=ab?parseFloat(app.style.getPropertyValue("--by"))||0:0;
-  const S=90, cx=bx+42, cy=by+80-.445*S;
+  // a janela da bolinha tem o lado BOLA (84 nas cascas até a 0.4, maior a partir da 0.5): o desenho acompanha
+  const L=+window.__gWin?.bola||84, k=L/84, S=Math.round(90*k), cx=bx+L/2, cy=by+80*k-.445*S;
   G={W:app.clientWidth,H:app.clientHeight,S,cx,cy,desk:false,panel:0,mini:false,sheetTop:60,amplo:false};
   app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
   app.classList.add("narrow");app.classList.remove("desk","mini","amplo","peek","short","tiny");
@@ -4319,9 +4407,9 @@ function fluxoMsg(m){
 function fluxoCartao(){
   if(!real) return "";
   const empresas=p=>(p.empresas||[]).map(e=>e==="guara"?"Guará":"Acessa").join(" e ");
-  if(fluxo.chave) return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span>${fluxo.perfil?`<b>Conectado como ${esc(fluxo.perfil.nome)}</b><small>${esc(empresas(fluxo.perfil))} · ${fluxo.perfil.papel==="viewer"?"só consulta":"consulto e, com o seu “sim”, mudo prazo, prioridade, checklist e comento"}. Experimente: “quais livros vencem esta semana?”</small>`:`<small>${esc(fluxo.erro||"Conferindo a conexão…")}</small>`}
+  if(fluxo.chave) return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span>${fluxo.perfil?`<b>Conectado como ${esc(fluxo.perfil.nome)}</b><small>${esc(empresas(fluxo.perfil))} · ${fluxo.perfil.papel==="viewer"?"só consulta":"consulta e mudanças com o seu “sim”"}</small>`:`<small>${esc(fluxo.erro||"Conferindo a conexão…")}</small>`}
     <div class="btns"><button class="btn" data-fluxo="sair">Desconectar</button></div></div>`;
-  return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span><small>Conecte para eu consultar seus trabalhos no Fluxo e, com o seu “sim”, mudar prazos, prioridade, checklist e comentar. No Fluxo, abra Preferências e aparência, toque em Gerar código para o Guarito e digite o código aqui.</small>
+  return `<div class="aj cardy"><span class="label">Fluxo Guará/Acessa</span><small>No Fluxo, abra Preferências e aparência › Gerar código para o Guarito e digite o código aqui.</small>
     <form class="add" id="fluxoForm"><input id="fluxoInput" placeholder="ABCD-2345" aria-label="Código do Fluxo" autocomplete="off" autocapitalize="characters" maxlength="12"><button${fluxo.busy?" disabled":""}>${fluxo.busy?"Conectando…":"Conectar"}</button></form>${fluxo.erro?`<small>${esc(fluxo.erro)}</small>`:""}</div>`;
 }
 document.addEventListener("submit",e=>{if(e.target.id!=="fluxoForm")return;e.preventDefault();fluxoConectar($("#fluxoInput")?.value)});
