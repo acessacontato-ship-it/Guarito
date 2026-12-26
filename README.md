@@ -8,6 +8,7 @@ ao celular na próxima vez que o app for aberto, sem instalar APK novo. Sem inte
 a última versão guardada.
 
 - `index.html`: o app inteiro (interface, mascote e lógica).
+- `vidro.css`, `vidro.js`: o vidro Cristal (receita, letra que acompanha o fundo e a escolha em Ajustes > Aparência).
 - `sw.js`: guarda a última versão para abrir sem internet.
 - `fonts/`, `fonts.css`: fonte Outfit.
 - `icones/`, `manifest.webmanifest`: ícone e dados para instalar como app.
