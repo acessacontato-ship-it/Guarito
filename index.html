@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.16-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.26-1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1309,6 +1309,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .eqvoa{position:absolute;z-index:61;pointer-events:none;will-change:transform}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eqb{background:radial-gradient(circle at 50% 30%,#3a3560,color-mix(in srgb,var(--bc,#ffd6e6) 30%,#221d40))}}
 </style>
+<link rel="stylesheet" href="vidro.css"><script src="vidro.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <radialGradient id="gDark" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#4f4de6"/><stop offset=".42" stop-color="#27239f"/><stop offset="1" stop-color="#130f52"/></radialGradient>
   <radialGradient id="gHead" cx=".36" cy=".32" r=".82"><stop offset="0" stop-color="#f4fffb"/><stop offset=".3" stop-color="#c4f8ee"/><stop offset=".58" stop-color="#b5cffe"/><stop offset=".82" stop-color="#d6b8f8"/><stop offset="1" stop-color="#ff9fd0"/></radialGradient>
@@ -2225,7 +2226,7 @@ const AJ_ABAS=[
 let ajAba=(()=>{try{return localStorage.getItem("guarito-aj-aba")||"visual"}catch(e){return "visual"}})(), ajT=0;
 function ajSync(){return syncState==="ok"?`Sincronizado ${haQuanto(lastSync)}.`:syncState==="rede"?"Sem internet: sincronizo quando a conexão voltar.":syncState==="banco"?"Guardado só neste aparelho por enquanto.":syncState==="esperando"?"Sincronizando…":"Não consegui sincronizar agora. Tento de novo em instantes."}
 function ajCartoes(k){
-  if(k==="visual") return avatarCartao()+`<div class="aj cardy destbox">${destaqueEscolha()}</div>`;
+  if(k==="visual") return avatarCartao()+(window.vidroCartao?vidroCartao():"")+`<div class="aj cardy destbox">${destaqueEscolha()}</div>`;
   if(k==="conta") return `<div class="aj cardy"><span class="label">Sua conta</span><b>${esc(eu.nome)}</b><small>Usuário ${esc(eu.usuario)} · ${ajSync()}</small>
      <div class="btns"><button class="btn" data-aj="sync">Sincronizar agora</button><button class="btn" data-aj="sair">Sair deste aparelho</button></div></div>`+(areas.length?`
   <div class="aj cardy"><span class="label">Suas áreas</span>

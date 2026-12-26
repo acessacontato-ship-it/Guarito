@@ -1,0 +1,74 @@
+/* VIDRO CRISTAL (a mesma receita do Fluxo Guará). Liga com a classe .cristal no <html>, posta por vidro.js;
+   sem ela tudo volta ao vidro de antes. A bolinha do Windows tem o vidro próprio dela e fica de fora.
+   - Quase sem branco e com desfoque leve: o cenário e o bicho aparecem através da folha.
+   - A luz fica em dois cantos opostos, no lugar da linha branca em toda a volta.
+   - A leitura vem da letra, que fica branca ou escura conforme o que está atrás (data-letra, em vidro.js),
+     e do branco que a pessoa quiser somar em Ajustes > Aparência (--vb, de 0 a 1).
+   O menu e o balão de fala passam por cima do bicho e continuam com o vidro de antes, mais cheio. */
+html.cristal .app{
+  --cr:255,255,255;
+  --cr-barra:rgba(var(--cr),calc(.11 + var(--vb,.1)*.6));
+  --cr-folha:rgba(var(--cr),calc(.06 + var(--vb,.1)*.84));
+  --cr-luz:rgba(255,255,255,.95); --cr-luz2:rgba(255,255,255,.8);
+  --cr-sombra:0 16px 38px -16px var(--shade);
+  --cr-dentro:inset 1px 1px .5px -.3px var(--cr-luz),inset -1px -1px .5px -.3px var(--cr-luz2);
+  --cr-fio:
+    radial-gradient(ellipse 52% 120% at 6% 0%,var(--cr-luz) 0,rgba(255,255,255,.45) 42%,rgba(255,255,255,.08) 78%,transparent 100%),
+    radial-gradient(ellipse 46% 120% at 95% 100%,var(--cr-luz2) 0,rgba(255,255,255,.34) 44%,rgba(255,255,255,.06) 78%,transparent 100%);
+}
+html.cristal .app:is([data-atmo="noite"],[data-atmo="luar"],[data-atmo="telhadon"]){
+  --cr:26,23,62; --cr-luz:rgba(255,255,255,.6); --cr-luz2:rgba(255,255,255,.42);
+}
+
+/* peças */
+html.cristal .glass:not(.mi,.bubble){background:var(--cr-barra);-webkit-backdrop-filter:blur(7px) saturate(150%);backdrop-filter:blur(7px) saturate(150%);
+  box-shadow:var(--cr-dentro),var(--cr-sombra)}
+html.cristal .sheet.glass{background:var(--cr-folha);-webkit-backdrop-filter:blur(11px) saturate(160%);backdrop-filter:blur(11px) saturate(160%);
+  box-shadow:0 24px 60px -20px var(--shade)}
+html.cristal .sheet.glass::after{content:"";position:absolute;inset:0;z-index:3;padding:1.2px;border-radius:inherit;pointer-events:none;background:var(--cr-fio);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* beiradas que curvam a imagem: só Chrome, Edge e o app do Windows, no computador */
+html.cristal .glass[data-refrata]{backdrop-filter:var(--refracao) blur(2.5px) saturate(150%)}
+html.cristal .sheet.glass[data-refrata]{backdrop-filter:var(--refracao) blur(9px) saturate(160%)}
+
+/* resumo: cada cartão é um vidro; o de trás não mostra o texto, senão as letras se misturam */
+html.cristal .app.resumo .sheet{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.cristal .app.resumo .sheet::after{display:none}
+html.cristal .card{background:rgba(var(--cr),calc(.14 + var(--vb,.1)*.8));-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:var(--cr-dentro),0 22px 40px -22px var(--shade)}
+html.cristal .card[data-pos="1"] *{visibility:hidden}
+html.cristal .ajtabs{background:rgba(var(--cr),calc(.2 + var(--vb,.1)*.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--cr-dentro),0 10px 22px -16px var(--shade)}
+
+/* letra conforme o fundo: troca as cores do bloco inteiro, com os tons de área que combinam */
+html.cristal [data-letra="escura"]{
+  --guara:#c93f1f; --acessa:#077a65; --ufj:#1f56cf; --pessoal:#7434dd; --email:#9a5f00; --contas:#0a7549; --resumo:#4d45d6; --late:#bd1f3c; --chat:#463fd0; --musica:#0b7540; --ajustes:#463fd0; --equipe:#ab1f57;
+  --ink:#1b1840; --mut:#3a3660; --card:rgba(255,255,255,.2); --field:rgba(255,255,255,.34); --line:rgba(27,24,64,.16); --edge2:rgba(255,255,255,.34);
+  text-shadow:0 0 2px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.45)}
+html.cristal [data-letra="clara"]{
+  --guara:#ffb09c; --acessa:#6ff0d8; --ufj:#b5ccff; --pessoal:#d9c2ff; --email:#ffd483; --contas:#86ebc0; --resumo:#cbc8ff; --late:#ffb3bf; --chat:#cbc8ff; --musica:#86ebb0; --ajustes:#cbc8ff; --equipe:#ffbfd6;
+  --ink:#fff; --mut:rgba(255,255,255,.86); --card:rgba(255,255,255,.1); --field:rgba(255,255,255,.16); --line:rgba(255,255,255,.22); --edge2:rgba(255,255,255,.2);
+  text-shadow:0 0 2px rgba(20,10,50,.45),0 1px 6px rgba(20,10,50,.4)}
+html.cristal :where([data-letra]){color:var(--ink);transition:color .35s ease,text-shadow .35s ease}
+html.cristal [data-letra].glass:is(.calbtn,.eqfaixa){color:var(--ink)}
+/* peças com fundo próprio cheio não levam o brilho em volta da letra */
+html.cristal [data-letra] :is(.primary,.cta,.asksend,.seen,.askmic[aria-pressed="true"],.upd b,.eqb,input,select,textarea,svg),
+html.cristal [data-letra]:is(.primary,.cta){text-shadow:none}
+/* blocos de dentro: quem separa é a luz, não o branco */
+html.cristal .sheet :is(.cardy,.task,.bill,.fdrow,.eqcl,.ini-row,.ini-chip:not([aria-pressed="true"])){box-shadow:var(--cr-dentro),0 8px 20px -16px var(--shade)}
+
+/* escolha em Ajustes > Aparência */
+.vdreg{display:grid;gap:6px;margin-top:4px;font-size:13.5px;font-weight:600}
+.vdreg span{display:flex;justify-content:space-between}
+/* etiquetas e selos: o fundo guarda a cor, a letra fica no tom do bloco */
+html.cristal [data-letra] .pill,html.cristal [data-letra].pill{background:color-mix(in srgb,var(--c) 22%,var(--field));color:color-mix(in srgb,var(--c) 22%,var(--ink));text-shadow:none}
+html.cristal [data-letra] .seen.new{background:var(--field);color:var(--ink)}
+html.cristal [data-letra="clara"].hchip i{color:#1b1840;text-shadow:none}
+html.cristal [data-letra] :is(input,textarea)::placeholder{color:var(--mut);opacity:1}
+/* a lua atrás da folha apagaria a letra branca: no computador, com a folha aberta, ela fica mais fraca */
+html.cristal .c-luar .lua{transition:opacity .6s}
+html.cristal .app.open.desk .c-luar .lua{opacity:.3}
+html.cristal [data-letra] :is(.bi,.bact button){color:color-mix(in srgb,var(--c,var(--contas)) 22%,var(--ink));background:color-mix(in srgb,var(--c,var(--contas)) 14%,var(--field))}
+html.cristal [data-letra] .seg button,html.cristal [data-letra].seg button{color:var(--ink)}
+html.cristal [data-letra] .due{--c:var(--mut);background:color-mix(in srgb,var(--c) 14%,var(--field));color:color-mix(in srgb,var(--c) 22%,var(--ink));text-shadow:none}
+html.cristal [data-letra] .due.hot{--c:var(--email)} html.cristal [data-letra] .due.late{--c:var(--guara)}
