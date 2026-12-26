@@ -127,7 +127,7 @@ solido.addEventListener("change",function(){veste();liga()});
 window.vidroCartao=function(){
   if(bolinha||solido.matches)return "";
   var b=function(k,n){return '<button data-vidro="'+k+'" aria-pressed="'+(cfg.estilo===k)+'">'+n+"</button>"};
-  return '<div class="aj cardy"><span class="label">Vidro</span><div class="seg" role="group" aria-label="Vidro">'+b("cristal","Cristal")+b("antes","O de antes")+"</div>"+
+  return '<div class="aj cardy"><span class="label">Vidro</span><div class="seg" role="group" aria-label="Vidro">'+b("cristal","Cristal")+b("antes","Clássico")+"</div>"+
     (cfg.estilo==="cristal"?'<label class="vdreg"><span>Branco no vidro <output id="vdN">'+cfg.branco+'%</output></span><input class="rg" type="range" min="0" max="100" step="5" value="'+cfg.branco+'" data-vidrobranco></label>':"")+"</div>"};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-vidro]");if(!b||cfg.estilo===b.dataset.vidro)return;
   cfg.estilo=b.dataset.vidro;muda();var c=b.closest(".aj");if(c)c.outerHTML=window.vidroCartao()});
