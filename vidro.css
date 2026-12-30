@@ -68,11 +68,11 @@ html.cristal :is(.ajpill,.seg button[aria-pressed="true"]){box-shadow:var(--cr-v
 
 /* letra conforme o fundo: troca as cores do bloco inteiro, com os tons de área que combinam */
 html.cristal [data-letra="escura"]{
-  --guara:#c93f1f; --acessa:#077a65; --ufj:#1f56cf; --pessoal:#7434dd; --email:#9a5f00; --contas:#0a7549; --resumo:#4d45d6; --late:#bd1f3c; --chat:#463fd0; --musica:#0b7540; --ajustes:#463fd0; --equipe:#ab1f57;
+  --guara:#c93f1f; --acessa:#077a65; --ufj:#1f56cf; --pessoal:#7434dd; --email:#9a5f00; --contas:#0a7549; --dia:#0a7549; --resumo:#4d45d6; --late:#bd1f3c; --chat:#463fd0; --musica:#0b7540; --ajustes:#463fd0; --equipe:#ab1f57;
   --ink:#1b1840; --mut:#2b2752; --card:rgba(255,255,255,.15); --field:rgba(255,255,255,.3); --line:rgba(27,24,64,.11); --edge2:rgba(27,24,64,.055); --cr-volume:inset 0 0 0 1px rgba(27,24,64,.055);
   text-shadow:0 0 2px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.45)}
 html.cristal [data-letra="clara"]{
-  --guara:#ffb09c; --acessa:#6ff0d8; --ufj:#b5ccff; --pessoal:#d9c2ff; --email:#ffd483; --contas:#86ebc0; --resumo:#cbc8ff; --late:#ffb3bf; --chat:#cbc8ff; --musica:#86ebb0; --ajustes:#cbc8ff; --equipe:#ffbfd6;
+  --guara:#ffb09c; --acessa:#6ff0d8; --ufj:#b5ccff; --pessoal:#d9c2ff; --email:#ffd483; --contas:#86ebc0; --dia:#86ebc0; --resumo:#cbc8ff; --late:#ffb3bf; --chat:#cbc8ff; --musica:#86ebb0; --ajustes:#cbc8ff; --equipe:#ffbfd6;
   --ink:#fff; --mut:rgba(255,255,255,.94); --card:rgba(255,255,255,.075); --field:rgba(255,255,255,.14); --line:rgba(255,255,255,.14); --edge2:rgba(255,255,255,.05); --cr-volume:inset 0 0 0 1px rgba(255,255,255,.035);
   text-shadow:0 0 2px rgba(20,10,50,.45),0 1px 6px rgba(20,10,50,.4)}
 html.cristal :where([data-letra]){color:var(--ink);transition:color .35s ease,text-shadow .35s ease}
