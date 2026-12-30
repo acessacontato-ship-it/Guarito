@@ -11,6 +11,7 @@ fn main() {
             "config_ler",
             "config_definir",
             "atualizar_agora",
+            "janela",
         ])),
     )
     .expect("falha no build do Tauri");

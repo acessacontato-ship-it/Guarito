@@ -16,6 +16,7 @@
     "allow-ditado-windows",
     "allow-config-ler",
     "allow-config-definir",
-    "allow-atualizar-agora"
+    "allow-atualizar-agora",
+    "allow-janela"
   ]
 }
