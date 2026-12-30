@@ -28,6 +28,9 @@ const SITE: &str = "https://acessacontato-ship-it.github.io/Guarito/";
 const BOLA: f64 = 112.0;
 const PAINEL_W: f64 = 380.0;
 const PAINEL_H: f64 = 600.0;
+/// Tamanho inicial da janela principal no modo compacto (px lógicos).
+const COMPACTA_W: f64 = 440.0;
+const COMPACTA_H: f64 = 720.0;
 
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
@@ -40,10 +43,14 @@ struct Config {
     iniciado: bool,
     /// última versão que o Guarito tentou instalar sozinho (não insiste se a instalação falhar)
     tentou: Option<String>,
+    /// modo da janela escolhido na barra: "cheia", "compacta" ou nenhum (tamanho livre)
+    modo: Option<String>,
+    /// onde ficou a janela compacta: posição em px da tela, largura e altura em px lógicos
+    compacta: Option<(i32, i32, f64, f64)>,
 }
 impl Default for Config {
     fn default() -> Self {
-        Config { bolinha: true, cima: true, x: None, y: None, iniciado: false, tentou: None }
+        Config { bolinha: true, cima: true, x: None, y: None, iniciado: false, tentou: None, modo: None, compacta: None }
     }
 }
 
@@ -82,7 +89,7 @@ fn gravar_config(app: &AppHandle) {
 
 fn script_inicial(janela: &str) -> String {
     format!(
-        "window.__gWin={{casca:{},janela:{},bola:{},barra:true}};",
+        "window.__gWin={{casca:{},janela:{},bola:{},barra:true,modos:true}};",
         serde_json::to_string(CASCA).unwrap(),
         serde_json::to_string(janela).unwrap(),
         BOLA
@@ -99,7 +106,7 @@ fn criar_principal(app: &AppHandle, visivel: bool) -> tauri::Result<WebviewWindo
         .center()
         // sem a moldura do Windows: a barra de vidro (arrastar, minimizar, maximizar, fechar) é desenhada pela página
         .decorations(false)
-        .visible(visivel)
+        .visible(false)
         .on_page_load(|w, p| {
             if p.event() == PageLoadEvent::Started {
                 esperar_barra(&w);
@@ -107,6 +114,18 @@ fn criar_principal(app: &AppHandle, visivel: bool) -> tauri::Result<WebviewWindo
         })
         .initialization_script(script_inicial("principal"))
         .build()?;
+    // volta no modo em que a pessoa deixou
+    let modo = app.state::<Estado>().cfg.lock().unwrap().modo.clone();
+    match modo.as_deref() {
+        Some("compacta") => compactar(app, &w),
+        Some("cheia") if visivel => {
+            let _ = w.maximize();
+        }
+        _ => {}
+    }
+    if visivel {
+        let _ = w.show();
+    }
     let w2 = w.clone();
     w.on_window_event(move |e| {
         // fechar só esconde: o Guarito continua ligado perto do relógio, recebendo as novidades
@@ -116,6 +135,56 @@ fn criar_principal(app: &AppHandle, visivel: bool) -> tauri::Result<WebviewWindo
         }
     });
     Ok(w)
+}
+
+/// Janela compacta: pequena, onde a pessoa deixou da última vez ou no lado direito da tela.
+fn compactar(app: &AppHandle, w: &WebviewWindow) {
+    let salva = app.state::<Estado>().cfg.lock().unwrap().compacta;
+    if w.is_maximized().unwrap_or(false) {
+        let _ = w.unmaximize();
+    }
+    // a posição guardada só vale se o meio da barra ainda cair em algum monitor
+    let monitores = w.available_monitors().unwrap_or_default();
+    let achado = salva.and_then(|(x, y, l, _)| {
+        monitores.iter().find(|m| {
+            let (a, cx) = (m.work_area(), x + (l * m.scale_factor() / 2.0) as i32);
+            cx >= a.position.x && cx < a.position.x + a.size.width as i32
+                && y >= a.position.y - 8 && y < a.position.y + a.size.height as i32 - 60
+        })
+    });
+    let (l, h) = salva.map(|s| (s.2, s.3)).unwrap_or((COMPACTA_W, COMPACTA_H));
+    let atual = w.current_monitor().ok().flatten().or_else(|| w.primary_monitor().ok().flatten());
+    let Some(m) = achado.or(atual.as_ref()) else {
+        let _ = w.set_size(LogicalSize::new(l, h));
+        return;
+    };
+    let (a, sf) = (*m.work_area(), m.scale_factor());
+    let (aw, ah) = (a.size.width as i32, a.size.height as i32);
+    let (pw, ph) = (((l * sf) as i32).min(aw), ((h * sf) as i32).min(ah - (24.0 * sf) as i32));
+    let pos = match (achado, salva) {
+        (Some(_), Some((x, y, _, _))) => PhysicalPosition::new(x, y),
+        _ => PhysicalPosition::new(a.position.x + aw - pw - (24.0 * sf) as i32, a.position.y + (ah - ph) / 2),
+    };
+    // primeiro o lugar (pode ser outro monitor, com outra escala), depois o tamanho
+    let _ = w.set_position(pos);
+    let _ = w.set_size(PhysicalSize::new(pw as u32, ph as u32));
+}
+
+/// Guarda o lugar e o tamanho da janela compacta (só enquanto ela for mesmo pequena).
+fn lembrar_compacta(app: &AppHandle, w: &WebviewWindow) {
+    if app.state::<Estado>().cfg.lock().unwrap().modo.as_deref() != Some("compacta")
+        || w.is_maximized().unwrap_or(true)
+        || w.is_minimized().unwrap_or(true)
+        || !w.is_visible().unwrap_or(false)
+    {
+        return;
+    }
+    let (Ok(p), Ok(t), Ok(sf)) = (w.outer_position(), w.inner_size(), w.scale_factor()) else { return };
+    let (l, h) = (t.width as f64 / sf, t.height as f64 / sf);
+    if l < 880.0 {
+        app.state::<Estado>().cfg.lock().unwrap().compacta = Some((p.x, p.y, l, h));
+        gravar_config(app);
+    }
 }
 
 /// Se a página não desenhar a barra em alguns segundos (sem internet, versão antiga guardada, erro),
@@ -404,11 +473,33 @@ fn janela(app: AppHandle, window: WebviewWindow, acao: String) -> Result<bool, S
         "arrastar" => window.start_dragging().map_err(|e| e.to_string())?,
         "minimizar" => window.minimize().map_err(|e| e.to_string())?,
         "maximizar" => {
+            lembrar_compacta(&app, &window);
             if cheia { window.unmaximize() } else { window.maximize() }.map_err(|e| e.to_string())?;
+            // daqui em diante o tamanho é livre
+            app.state::<Estado>().cfg.lock().unwrap().modo = None;
+            gravar_config(&app);
             return Ok(!cheia);
         }
+        "cheia" => {
+            lembrar_compacta(&app, &window);
+            app.state::<Estado>().cfg.lock().unwrap().modo = Some("cheia".into());
+            gravar_config(&app);
+            window.maximize().map_err(|e| e.to_string())?;
+            return Ok(true);
+        }
+        "compacta" => {
+            app.state::<Estado>().cfg.lock().unwrap().modo = Some("compacta".into());
+            compactar(&app, &window);
+            gravar_config(&app);
+            return Ok(false);
+        }
+        // a página avisa depois de cada mudança de tamanho
+        "estado" => lembrar_compacta(&app, &window),
         // fechar só esconde: o Guarito continua ligado perto do relógio
-        "fechar" => window.hide().map_err(|e| e.to_string())?,
+        "fechar" => {
+            lembrar_compacta(&app, &window);
+            window.hide().map_err(|e| e.to_string())?
+        }
         _ => {}
     }
     Ok(cheia)
