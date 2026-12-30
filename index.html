@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -163,7 +163,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 
-.app{--ajustes:var(--chat);--equipe:#ee5f92;position:relative;height:100%;overflow:hidden;background:var(--base);color:var(--ink);isolation:isolate;--cx:50vw;--cy:50vh;--hz:60vh;--panel:0px}
+.app{--ajustes:var(--chat);--dia:var(--contas);--equipe:#ee5f92;position:relative;height:100%;overflow:hidden;background:var(--base);color:var(--ink);isolation:isolate;--cx:50vw;--cy:50vh;--hz:60vh;--panel:0px}
 .sky{position:absolute;inset:0;background:var(--sky);z-index:0}
 .glow{position:absolute;inset:-10%;z-index:0;filter:blur(70px);opacity:.75;pointer-events:none}
 .glow i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
@@ -456,6 +456,8 @@ h1,h2,h3,p{margin:0}
 /* resumo em cartões */
 .hchip{pointer-events:auto;margin-top:14px;height:38px;padding:0 16px 0 12px;border-radius:19px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--ink);transition:transform .25s var(--spring)}
 .hchip:active{transform:scale(.95)}
+.app.mini .mdia,.app.narrow:not(.mini) .cdia{display:none}.mi .mdia{margin-left:-12px}.app.muito .mi .mdia,.app.short .mi .mdia{margin-left:-8px}
+#helloDia{margin-left:4px}#helloDia svg{color:var(--dia)}#helloDia i{background:var(--dia)}
 .hchip svg{width:18px;height:18px;color:var(--resumo)}
 .hchip i{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-style:normal;font-size:12px;display:grid;place-items:center;background:var(--resumo);color:#fff}
 .app.resumo .sheet{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
@@ -589,7 +591,7 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 /* boas-vindas e áreas de cada pessoa */
 .app.inicio .dock{opacity:0;pointer-events:none}
 /* antes de entrar: só o olá e o convite, sem dados de ninguém */
-.app.fora .dock,.app.fora .calbtn,.app.fora #helloChip{display:none}
+.app.fora .dock,.app.fora .calbtn,.app.fora #helloChip,.app.fora #helloDia,.app.mini #helloDia{display:none}
 .app.fora .hello p{max-width:24ch}
 .hconta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .hconta[hidden]{display:none}
@@ -727,6 +729,14 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .seg button{flex:1;height:38px;border-radius:18px;font-weight:600;color:var(--mut);transition:background .3s,color .2s,box-shadow .3s}
 .seg button[aria-pressed="true"]{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge2),inset 0 1.5px 0 var(--edge),0 6px 14px -8px var(--shade)}
 /* agenda */
+.diah{display:flex;align-items:center;gap:10px;width:100%;padding:2px 6px 0 2px;text-align:left}
+.diah .dic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.diah .dic:has(img.logo){background:none;overflow:hidden}
+.diah .dic svg{width:16px;height:16px}.diah .dic img{width:100%;height:100%}
+.diah b{flex:1;min-width:0;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.diah small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.diah:active{transform:scale(.98)}
+.evadd.diaadd select{flex:1}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge2);transition:transform .25s var(--spring),background .25s}
 .day small{font-size:11.5px;color:var(--mut);text-transform:capitalize}
@@ -953,6 +963,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .app.amplo .agbar .seg{flex:none;width:188px;padding:3px;border-radius:18px}
 .app.amplo .agbar .seg button{height:30px;font-size:13.5px;border-radius:15px}
 .app.amplo .sheet-in.c2>.cols>.agbar,.app.amplo .sheet-in.c2>.cols>.month,.app.amplo .sheet-in.c2>.cols>.week{column-span:all}
+.app.amplo .sheet-in.c2>.cols>.week{margin-bottom:18px}
 .app.amplo .month .wk{padding:6px 0}
 .app.amplo .mday{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:3px 4px;padding:4px 5px 5px;min-height:0;height:62px}
 @supports (height:1cqh){.app.amplo .mday{height:clamp(58px,calc((100cqh - 262px)/var(--rows,5)),112px)}}
@@ -1488,7 +1499,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
     <b id="today"></b>
     <button class="eqfaixa glass" id="eqFaixa" data-open="equipe" hidden aria-label="Equipe"></button>
   </header>
-  <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button><button class="hchip glass hsom" data-open="musica" id="helloSom" hidden></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
+  <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button><button class="hchip glass" data-open="dia" id="helloDia"></button><button class="hchip glass hsom" data-open="musica" id="helloSom" hidden></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <button class="upd glass" id="upd" hidden><i></i><span>Atualização disponível</span><b>Atualizar</b></button>
   <button class="upd glass" id="updApk" data-apknovo hidden><i></i><span>App novo do celular</span><b>Atualizar</b></button>
   <button class="upd glass" id="updWin" data-winatualiza hidden><i></i><span>App novo do Windows</span><b>Atualizar</b></button>
@@ -1548,6 +1559,7 @@ const IC={
   mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  dia:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.500l1.700 1.700L8.300 5M3.500 12.500l1.700 1.700 3.100-3.200M3.500 18.500l1.700 1.700 3.100-3.200M12 7h8.500M12 13h8.500M12 19h8.500"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   note:'<svg viewBox="0 0 24 24" fill="none" stroke="#c99a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12l2 2 4-4M8 17h8"/></svg>'
@@ -1795,7 +1807,7 @@ let G={W:0,H:0,S:320,cx:0,cy:0,desk:false,panel:0,sheetTop:192};
 const isPeek=()=>!!openArea&&openArea!=="decor"&&!G.desk;
 function restState(){if(busy)return"think";if(listening)return"listen";
   if(openArea==="inicio")return iniPasso?"idle":"write";
-  return {musica:"relax",contas:"read",agenda:"write",pessoal:"relax",guara:"read",acessa:"work",ufj:"work",email:"work"}[J(openArea)]||"idle"}
+  return {musica:"relax",dia:"write",contas:"read",agenda:"write",pessoal:"relax",guara:"read",acessa:"work",ufj:"work",email:"work"}[J(openArea)]||"idle"}
 function paint(){const a=openArea&&!["chat","decor","inicio"].includes(openArea)?" a-"+J(openArea):"";scene.setAttribute("class","pd st-"+cur+a+" v-"+avatar+[...flags].map(f=>" "+f).join(""))}
 function setState(s,ms){clearTimeout(stateTimer);cur=s;paint();if(ms)stateTimer=setTimeout(()=>setState(restState()),ms)}
 function flag(f,on){if(flags.has(f)===!!on)return;on?flags.add(f):flags.delete(f);paint()}
@@ -1841,7 +1853,7 @@ function layout(dur=.8){
   const cx=(W-panel)/2, cy=feet-S*.445;
   const sheetTop=mini?58+BARRA:Math.max(192,H*.21);
   G={W,H,S,cx,cy,desk,panel,mini,sheetTop,amplo};
-  app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["agenda","contas"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
+  app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["dia","agenda","contas"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
   app.style.setProperty("--st",sheetTop+"px");app.classList.toggle("mini",mini);app.classList.toggle("short",H<620);app.classList.toggle("narrow",W<430);app.classList.toggle("tiny",H<440);
   app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
   app.style.setProperty("--hz",(cy+S*.27)+"px");app.style.setProperty("--hy",Math.max(BARRA?218:150,cy+S*.445-S*.75*.557-88)+"px");app.style.setProperty("--pw",pw+"px");app.style.setProperty("--panel",panel+"px");
@@ -2009,7 +2021,9 @@ function renderHello(){
   $("#helloLogin").hidden=real;
   if(!real){$("#helloT").textContent="Olá!";$("#helloS").textContent="Eu sou o Guarito, seu assistente. Entre para a gente começar.";return}
   const cs=cards().filter(x=>!x.end), nu=cs.filter(x=>!seenCards.has(x.id)).length;
-  $("#helloChip").innerHTML=`${IC.resumo}Resumo do dia${nu?`<i>${nu}</i>`:""}`;
+  $("#helloChip").innerHTML=`${IC.resumo}<span>Resumo<span class="cdia"> do dia</span></span>${nu?`<i>${nu}</i>`:""}`;
+  const fz=tasks.filter(t=>!t.d&&noDia(t,0)).length;
+  $("#helloDia").innerHTML=`${IC.dia}<span>Checklist<span class="cdia"> do dia</span></span>${fz?`<i>${fz}</i>`:""}`;
   const n=events.filter(e=>e.d===0).length, p=tasks.filter(t=>!t.d&&t.due!=null&&t.due<=1).length;
   $("#helloT").textContent=hello()+", "+NOME+".";
   const b=billsDue().filter(x=>x.due<=2).length, parts=[`${n} compromisso${n!==1?"s":""}`];
@@ -2020,10 +2034,10 @@ function renderHello(){
 /* ---------- barra ---------- */
 // ambiente de teste (?teste=1 liga, ?teste=0 desliga): mostra demonstrações que a equipe não vê, como a tela do Flip
 const TESTE=(()=>{try{const q=new URLSearchParams(location.search).get("teste");if(q==="1")localStorage.setItem("guarito-teste","1");if(q==="0")localStorage.removeItem("guarito-teste");return localStorage.getItem("guarito-teste")==="1"}catch(e){return false}})();
-const MNAME={musica:"Música",equipe:"Equipe",fimdia:"Fim do dia",resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
+const MNAME={dia:'Checklist<span class="mdia">&nbsp;do dia</span>',musica:"Música",equipe:"Equipe",fimdia:"Fim do dia",resumo:"Resumo do dia",agenda:"Agenda",email:"E-mails",contas:"Contas",decor:"Decorar",flip:"Tela do Flip",ajustes:"Ajustes"};
 let menuSig=null;
 function renderMenu(){
-  const MENU=["resumo",...Object.keys(AREAS),"agenda","email","musica","equipe","contas","decor",...(TESTE?["flip"]:[]),"ajustes"], sig=JSON.stringify(MENU.map(k=>[k,AREAS[k]&&[AREAS[k].name,AREAS[k].ic,AREAS[k].cor]]));
+  const MENU=["dia","resumo",...Object.keys(AREAS),"agenda","email","musica","equipe","contas","decor",...(TESTE?["flip"]:[]),"ajustes"], sig=JSON.stringify(MENU.map(k=>[k,AREAS[k]&&[AREAS[k].name,AREAS[k].ic,AREAS[k].cor]]));
   if(sig!==menuSig){menuSig=sig;
     $("#menu").innerHTML=MENU.map((k,i)=>`<button class="mi glass" role="menuitem" style="--c:var(--${k==="flip"?"chat":k});--i:${MENU.length-1-i}" ${k==="flip"?"data-flipopen":`data-open="${k}"`} aria-current="false"><span class="mic">${IC[k]}</span>${MNAME[k]||esc(AREAS[k].name)}<small></small></button>`).join("")}
   menuCabe()}
@@ -2031,13 +2045,14 @@ function renderMenu(){
 function menuCabe(){const n=$("#menu").children.length, H=app.clientHeight-BARRA; app.classList.toggle("muito",!!H&&n*(app.classList.contains("narrow")?52:58)+96>H);
   app.style.setProperty("--mih",Math.max(28,Math.min(38,Math.floor((H-78)/Math.ceil(n/2))-5))+"px")}
 renderMenu();
-function badgeN(k){return k==="resumo"?0:k==="equipe"?(window.__eqN||0):k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
+function badgeN(k){return k==="resumo"||k==="dia"?0:k==="equipe"?(window.__eqN||0):k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
 function renderDock(){
   let any=0;
   document.querySelectorAll(".mi").forEach(b=>{const k=b.dataset.open; if(!k)return; b.setAttribute("aria-current",String(openArea===k));
     const n=badgeN(k); any+=n; const ic=b.querySelector(".mic"); let bd=ic.querySelector(".badge");
     if(n&&!bd){bd=document.createElement("i");bd.className="badge";ic.appendChild(bd)} else if(!n&&bd) bd.remove();
     if(k==="resumo"){const u=cards().filter(x=>!x.end&&!seenCards.has(x.id)).length;b.querySelector("small").textContent=u?`${u} novo${u!==1?"s":""}`:"";return}
+    if(k==="dia"){const f=tasks.filter(t=>!t.d&&noDia(t,0)).length;b.querySelector("small").textContent=f?`${f} para fazer`:"";return}
     b.querySelector("small").textContent=k==="equipe"?(n?plural(n,"cartinha","cartinhas"):window.__eqAqui?`${window.__eqAqui} por aqui`:""):k==="contas"&&n?`${n} vencendo`:k==="email"&&n?`${n} novo${n!==1?"s":""}`:AREAS[k]&&n?`${n} prazo${n!==1?"s":""}`:""});
   $("#menuBtn .badge").hidden=!any;
   renderHello();
@@ -2054,21 +2069,23 @@ const NOVOKEY="guarito5-novos-"+(eu?eu.usuario:"");
 let novos=[], openNovo=null, novoBusy=false; try{const n=JSON.parse(localStorage.getItem(NOVOKEY)||"[]"); if(Array.isArray(n)) novos=n.filter(x=>x&&x.id)}catch(e){}
 let mailFull=false, resErro={}; const resBusy=new Set(), CURTO=320;
 let iniPasso=0, iniSel=[], iniMsg="", iniT=[], delArea=null;
-const WORKSPOT={resumo:0,guara:-30,acessa:0,ufj:0,pessoal:30,agenda:-30,email:0,contas:0,chat:0};
+const WORKSPOT={dia:0,resumo:0,guara:-30,acessa:0,ufj:0,pessoal:30,agenda:-30,email:0,contas:0,chat:0};
 function openSheet(k){
-  if(window.__gBolinha&&!(["chat","resumo","agenda","email","contas","fimdia"].includes(k)||k in AREAS)){if(k!=="inicio"&&real)window.__gInv("abrir_app",{area:k}).catch(()=>{});return}   // na bolinha do Windows: conversa e resumos; o resto abre no app
+  if(window.__gBolinha&&!(["chat","dia","resumo","agenda","email","contas","fimdia"].includes(k)||k in AREAS)){if(k!=="inicio"&&real)window.__gInv("abrir_app",{area:k}).catch(()=>{});return}   // na bolinha do Windows: conversa e resumos; o resto abre no app
   if(!real&&k!=="ajustes") return;                       // sem entrar só existe a folha da conta
   if(real&&!areas.length) k="inicio";                    // primeiro acesso: antes de tudo, as áreas
   else if(k==="inicio"||(!AREAS[k]&&!(k in MNAME)&&k!=="chat")) return;
   if(k!=="inicio"&&k!==openArea)som("abrir");
   toggleMenu(false); app.classList.toggle("inicio",k==="inicio");
   if(k!=="email"){openMail=null;openNovo=null}
+  if(k==="dia")diaSel=0;
   openArea=k; app.classList.add("open"); app.classList.toggle("decor",k==="decor"); app.classList.toggle("resumo",k==="resumo"); if(k==="resumo"){deckI=0} app.classList.toggle("chat",k==="chat"); if(k!=="decor"){selId=null}
   sheet.setAttribute("aria-hidden","false"); sheet.style.transform="";
   layout(); renderRoom(); renderSheet(); renderDock(); $("#sheetIn").scrollTop=k==="chat"?1e6:0;
   if(G.desk&&J(k) in WORKSPOT){setState("idle");walkTo(WORKSPOT[J(k)],()=>setState(restState()))} else setState(restState());
   gazeRest();
   if(k==="decor") say("Vamos decorar meu cantinho!");
+  else if(k==="dia"){const p=tasks.filter(t=>!t.d&&noDia(t,0)).length;say(p?`${plural(p,"tarefa")} para hoje, de todas as áreas.`:"Nenhuma tarefa pendente para hoje.")}
   else if(k==="agenda") say("Anotando tudo no calendário.");
   else if(k==="resumo"){hush();gaze(0,1)}
   else if(k==="contas"){const v=billsDue().filter(x=>x.due<=7);say(v.length?`${v.length} conta${v.length!==1?"s":""} vencendo nos próximos 7 dias.`:"Nenhuma conta vencendo esta semana.")}
@@ -2084,7 +2101,7 @@ function openSheet(k){
 function closeSheet(){if(openArea==="inicio"&&real&&!areas.length)return;if(openArea&&openArea!=="inicio")som("fechar");if(openNovo!=null)leNovo();iniLimpa();app.classList.remove("inicio");openArea=null;openMail=null;openNovo=null;selId=null;app.classList.remove("open","decor","chat","resumo");sheet.setAttribute("aria-hidden","true");sheet.style.transform="";
   layout();renderRoom();renderDock();setState(restState());gazeRest();if(real)say(homeAlert());else hush()}
 function head(k,name,sub,extra=""){return `<div class="sh-head"><span class="ic" style="--c:var(--${k})">${IC[k]}</span><div><h2>${name}</h2><small>${sub}</small></div>${extra}<button class="hbtn amplob" data-amplo aria-pressed="${amploOn}" aria-label="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}" title="${amploOn?"Voltar o Guarito para o lado":"Ampliar: Guarito no cantinho"}">${amploOn?IC.encolher:IC.ampliar}</button><button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>`}
-function taskRow(t,isNew){const di=dueInfo(t);
+function taskRow(t,isNew,dia){const di=t.due===dia?null:dueInfo(t);
   return `<button class="task${isNew?" new":""}" style="--c:var(--${t.a})" role="checkbox" aria-checked="${!!t.d}" data-t="${t.id}">
     <span class="bx">${IC.check}</span>
     <span class="tx">${esc(t.t)}${t.note?`<small>da nota do Samsung Notes</small>`:""}</span>
@@ -2094,14 +2111,15 @@ let fresh=new Set();
 function renderSheet(){
   pintaFolha(); const k=openArea, box=$("#sheetIn");
   /* o conteúdo das folhas em lista fica dentro de .cols: é ele que vira duas colunas na tela larga, e a folha continua rolando para baixo */
-  if(k&&(k in AREAS||["agenda","contas","ajustes","email","fimdia"].includes(k))&&!box.querySelector(":scope>.cols")){
+  if(k&&(k in AREAS||["dia","agenda","contas","ajustes","email","fimdia"].includes(k))&&!box.querySelector(":scope>.cols")){
     const ae=document.activeElement, d=document.createElement("div"); d.className="cols"; d.append(...box.childNodes); box.append(d);
     if(ae&&ae!==document.activeElement&&box.contains(ae)) try{ae.focus({preventScroll:true})}catch(e){}}
 }
 function pintaFolha(){
   const k=openArea, box=$("#sheetIn");
   if(!k) return;
-  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["agenda","contas","fimdia"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
+  if(G.amplo) box.classList.toggle("c2",G.panel>=616&&(k in AREAS||["dia","agenda","contas","fimdia"].includes(k)||(k==="email"&&openMail==null&&openNovo==null)));
+  if(k==="dia") return renderDia(box);
   if(k==="agenda") return renderAgenda(box);
   if(k==="chat") return renderChat(box);
   if(k==="email") return renderMail(box);
@@ -2125,6 +2143,29 @@ function pintaFolha(){
   <div class="notes cardy" id="notesBox"><span class="nic">${IC.note}</span><div><b>Trazer do Samsung Notes</b><small>Compartilhe a nota como PDF ou imagem e o Guarito transforma em checklist.</small></div>
     <input type="file" id="noteFile" accept="image/*,application/pdf"><label for="noteFile">Enviar nota</label></div>
   ${done.length?`<div class="tasks"><span class="label">Feitas<button data-limpar="${k}">Limpar feitas</button></span>${done.map(t=>taskRow(t)).join("")}</div>`:""}`;
+  fresh.clear();
+}
+/* ---------- checklist do dia: as tarefas de todas as áreas numa folha só ---------- */
+let diaSel=0, diaArea="";
+// O que entra no dia. Hoje junta o que venceu, o que é de hoje, o que não tem prazo e o que foi feito hoje; os outros dias, só o que é daquele dia.
+const noDia=(t,d)=>t.due===d||(d===0&&(t.d?t.f===iso(0):t.due==null||t.due<0));
+function renderDia(box){
+  const d=diaSel, doDia=tasks.filter(t=>noDia(t,d)), feitas=doDia.filter(t=>t.d).length, C=2*Math.PI*20, pct=doDia.length?feitas/doDia.length:0;
+  const nome=d===0?"Hoje":d===1?"Amanhã":at(d).toLocaleDateString("pt-BR",{weekday:"long"}), dt=at(d).toLocaleDateString("pt-BR",{day:"numeric",month:"long"});
+  const quando=d===0?"para hoje":d===1?"para amanhã":"para "+at(d).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","");
+  const grupos=Object.keys(AREAS).map(k=>({k,l:doDia.filter(t=>t.a===k).sort((a,b)=>(a.d?1:0)-(b.d?1:0)||(a.due??99)-(b.due??99))})).filter(g=>g.l.length);
+  const faltam=grupos.map(g=>({k:g.k,n:g.l.filter(t=>!t.d).length})).filter(g=>g.n);
+  const evs=events.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t));
+  if(!AREAS[diaArea]) diaArea=Object.keys(AREAS)[0];
+  const form=`<form class="evadd diaadd" id="diaForm"><input type="text" id="diaInput" placeholder="Nova tarefa ${quando}" aria-label="Nova tarefa ${quando}" autocomplete="off" maxlength="120">
+    <div class="row"><select id="diaArea" aria-label="Área">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}"${k===diaArea?" selected":""}>${esc(a.name)}</option>`).join("")}</select><button>Adicionar</button></div></form>`;
+  box.innerHTML=head("dia","Checklist do dia","Todas as áreas juntas")+
+  `<div class="week">${[...Array(7)].map((_,i)=>{const x=at(i),as=[...new Set(tasks.filter(t=>!t.d&&noDia(t,i)).map(t=>t.a))];
+    return `<button class="day${i===0?" today":""}" data-dia="${i}" aria-pressed="${i===d}" aria-label="${x.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}"><small>${wd(x)}</small><b>${x.getDate()}</b><span class="dd">${as.slice(0,5).map(a=>`<i style="background:var(--${a})"></i>`).join("")}</span></button>`}).join("")}</div>
+  <div class="ringrow cardy"><svg viewBox="0 0 50 50"><circle class="trk" cx="25" cy="25" r="20"/><circle class="val" cx="25" cy="25" r="20" stroke="var(--dia)" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"${feitas?"":` style="opacity:0"`}/></svg>
+    <div><b>${doDia.length?`${feitas} de ${doDia.length} feitas`:"Dia livre"}</b><small>${nome.charAt(0).toUpperCase()+nome.slice(1)}, ${dt}. ${faltam.length?`Falta${faltam.length===1&&faltam[0].n===1?"":"m"} ${joinE(faltam.map(g=>`${g.n} em ${esc(AREAS[g.k].name)}`))}.`:doDia.length?"Tudo feito!":"Nenhuma tarefa."}</small></div></div>`+
+  grupos.map(g=>`<div class="tasks"><button class="diah" style="--c:var(--${g.k})" data-open="${g.k}" aria-label="Abrir ${esc(AREAS[g.k].name)}"><span class="dic">${IC[g.k]}</span><b>${esc(AREAS[g.k].name)}</b><small>${g.l.filter(t=>t.d).length} de ${g.l.length}</small></button>${g.l.map(t=>taskRow(t,fresh.has(t.id),d)).join("")}</div>`).join("")+form+
+  (evs.length?`<div class="tasks"><span class="label">Compromissos</span>${evs.map(e=>`<div class="ev"><span class="bar" style="background:var(--${e.a})"></span><span class="tm">${esc(e.t)}</span><div><b>${esc(e.title)}</b><small>${esc(AREAS[e.a].name)}${e.where?" · "+esc(e.where):""}</small></div></div>`).join("")}</div>`:"");
   fresh.clear();
 }
 /* ---------- ajustes: dados, código de acesso, memória e registro do que o Guarito fez ---------- */
@@ -3346,12 +3387,14 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){if(listening)dict?.stop().catch(()=>{});closeSheet();return}
   if(e.target.closest("[data-speak]")){speakOn=!speakOn;if(!speakOn)tts?.stop?.();renderSheet();return}
   const sg=e.target.closest("[data-sug]"); if(sg){sendChat(sg.dataset.sug,false);return}
+  const dd=e.target.closest("[data-dia]"); if(dd){diaSel=+dd.dataset.dia;const sc=$("#sheetIn").scrollTop;renderSheet();$("#sheetIn").scrollTop=sc;return}
   const d=e.target.closest("[data-day]"); if(d){selDay=+d.dataset.day;renderSheet();return}
   const t=e.target.closest("[data-t]"); if(t){
     const task=tasks.find(x=>x.id===+t.dataset.t); task.d=task.d?0:1; save();
     const sc=$("#sheetIn").scrollTop; renderSheet(); $("#sheetIn").scrollTop=sc; renderDock();
     if(!task.d)som("desfeito");
-    if(task.d){setState("cheer",900);const left=tasks.filter(x=>x.a===task.a&&!x.d).length;som(left?"feito":"tudo");
+    if(task.d){setState("cheer",900);const noD=openArea==="dia", left=tasks.filter(x=>!x.d&&(noD?noDia(x,diaSel):x.a===task.a)).length;som(left?"feito":"tudo");
+      if(noD){say(left?`Feito! ${left===1?"Falta 1":`Faltam ${left}`} no dia.`:diaSel?"Tudo feito nesse dia!":"Tudo feito hoje. Que dia!");return}
       say(left?`Feito! Faltam ${left} em ${esc(AREAS[task.a].name)}.`:`Tudo feito em ${esc(AREAS[task.a].name)}!`)}
     return}
   if(e.target.closest("#mascot")&&openArea!=="decor") poke();
@@ -3408,6 +3451,9 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="memForm"){const v=$("#memInput").value.trim();if(!v)return;mem.push({id:uid++,t:v.slice(0,200),u:0});save();renderSheet();$("#memInput")?.focus();say("Guardado na memória.");return}
   if(e.target.id==="evForm"){const v=$("#evTitle").value.trim();if(!v){$("#evTitle").focus();return}
     events.push({id:uid++,a:$("#evArea").value,d:selDay,t:($("#evTime").value||"09:00").slice(0,5),title:v.slice(0,80),where:"",fresh:1});save();renderSheet();renderDock();setState("write",1800);say("Marcado na agenda.");return}
+  if(e.target.id==="diaForm"){const v=$("#diaInput").value.trim();if(!v){$("#diaInput").focus();return}
+    diaArea=$("#diaArea").value; const t=T(diaArea,v,diaSel); tasks.push(t); fresh.add(t.id); som("enviar"); save(); const sc=$("#sheetIn").scrollTop; renderSheet(); $("#sheetIn").scrollTop=sc; renderDock(); $("#diaInput").focus({preventScroll:true});
+    say(`Anotado em ${esc(AREAS[diaArea].name)}.`);return}
   if(e.target.id!=="addForm") return;
   const v=$("#addInput").value.trim(); if(!v) return;
   const t=T(openArea,v,0); tasks.push(t); fresh.add(t.id); som("enviar"); save(); renderSheet(); renderDock(); $("#addInput").focus();
