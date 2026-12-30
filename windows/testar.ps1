@@ -7,6 +7,7 @@ public class W {
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
   [DllImport("user32.dll")] public static extern void mouse_event(uint f,int x,int y,uint d,IntPtr e);
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out R r);
+  [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h,out R r);
   [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h,int i);
   [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
   [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
@@ -23,9 +24,11 @@ public class W {
 "@
 [W]::SetProcessDPIAware() | Out-Null
 $saida = New-Item -ItemType Directory -Force capturas
-function Foto($n) { $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; $g=[Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$saida/$n.png"); $g.Dispose(); $i.Dispose() }
+function Foto($n) { $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; $g=[Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$saida/$n.png")
+  # a captura também vai no log, em base64, para dar para ver sem baixar o artefato
+  $m=New-Object IO.MemoryStream; $i.Save($m,[Drawing.Imaging.ImageFormat]::Jpeg); "FOTO $n " + [Convert]::ToBase64String($m.ToArray()); $g.Dispose(); $i.Dispose() }
 function Ret { $r=New-Object W+R; [W]::GetWindowRect($h,[ref]$r)|Out-Null; $r }
-function Diz($n) { $r=Ret; "{0}: {1},{2} {3}x{4} moldura={5} max={6} min={7} visivel={8}" -f $n,$r.L,$r.T,($r.Rt-$r.L),($r.B-$r.T),(([W]::GetWindowLong($h,-16) -band 0xC00000) -eq 0xC00000),[W]::IsZoomed($h),[W]::IsIconic($h),[W]::IsWindowVisible($h) }
+function Diz($n) { $r=Ret; $c=New-Object W+R; [W]::GetClientRect($h,[ref]$c)|Out-Null; "{0}: {1},{2} {3}x{4} moldura={5} max={6} min={7} visivel={8}" -f $n,$r.L,$r.T,($r.Rt-$r.L),($r.B-$r.T),(($r.B-$r.T)-$c.B -gt 20),[W]::IsZoomed($h),[W]::IsIconic($h),[W]::IsWindowVisible($h) }
 function Clica($x,$y) { [W]::SetCursorPos($x,$y)|Out-Null; Start-Sleep -m 150; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 60; [W]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep -m 1200 }
 $p = Start-Process windows/src-tauri/target/release/Guarito.exe -PassThru
 Start-Sleep 14
