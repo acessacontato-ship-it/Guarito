@@ -1,53 +1,79 @@
-/* VIDRO CRISTAL (a mesma receita do Fluxo Guará). Liga com a classe .cristal no <html>, posta por vidro.js;
-   sem ela tudo volta ao vidro de antes. A bolinha do Windows tem o vidro próprio dela e fica de fora.
+/* VIDRO CRISTAL (mesma família dos sites da Guará e da Acessa; mais delicado desde 30/12/2026). Liga com a classe
+   .cristal no <html>, posta por vidro.js; sem ela tudo volta ao vidro de antes. A bolinha do Windows tem o vidro
+   próprio dela e fica de fora.
    - Quase sem branco e com desfoque leve: o cenário e o bicho aparecem através da folha.
-   - A luz fica em dois cantos opostos, no lugar da linha branca em toda a volta.
+   - A luz fica só em dois cantos opostos, com alcance em px, e some entre eles. Nada de contorno em toda a volta.
+   - No claro a luz branca some no fundo: um fio escuro quase apagado e uma sombra solta seguram a forma.
+   - A cor do fundo ganha pouco reforço, senão o rosé vira rosa-choque atrás do vidro.
    - A leitura vem da letra, que fica branca ou escura conforme o que está atrás (data-letra, em vidro.js),
      e do branco que a pessoa quiser somar em Ajustes > Aparência (--vb, de 0 a 1).
-   O menu e o balão de fala passam por cima do bicho e continuam com o vidro de antes, mais cheio. */
+   Mudou uma transparência aqui? Mude também em vidro.js (VEU e REFORCO), que calcula a cor da letra.
+   O menu e o balão de fala passam por cima do bicho e por isso são mais cheios. */
 html.cristal .app{
   --cr:255,255,255;
-  --cr-barra:rgba(var(--cr),calc(.11 + var(--vb,.1)*.6));
-  --cr-folha:rgba(var(--cr),calc(.06 + var(--vb,.1)*.84));
+  --cr-barra:rgba(var(--cr),calc(var(--vb,.1)*.6));
+  --cr-foco:rgba(var(--cr),calc(.14 + var(--vb,.1)*.6));
+  --cr-folha:rgba(var(--cr),calc(.02 + var(--vb,.1)*.88));
+  --cr-cartao:rgba(var(--cr),calc(.08 + var(--vb,.1)*.86));
+  --cr-tom:saturate(110%);
   --cr-luz:rgba(255,255,255,.95); --cr-luz2:rgba(255,255,255,.8);
-  --cr-sombra:0 16px 38px -16px var(--shade);
-  --cr-dentro:inset 1px 1px .5px -.3px var(--cr-luz),inset -1px -1px .5px -.3px var(--cr-luz2);
+  --cr-volume:inset 0 0 0 1px rgba(27,24,64,.055);
+  --cr-sombra:var(--cr-volume),0 14px 28px -16px var(--shade);
+  --cr-solta:var(--cr-volume),0 10px 20px -16px var(--shade);
+  --edge2:rgba(27,24,64,.055);
+  /* o tamanho vai em background-size para o fio não correr pela borda inteira em peça pequena nem em folha grande */
   --cr-fio:
-    radial-gradient(ellipse 52% 120% at 6% 0%,var(--cr-luz) 0,rgba(255,255,255,.45) 42%,rgba(255,255,255,.08) 78%,transparent 100%),
-    radial-gradient(ellipse 46% 120% at 95% 100%,var(--cr-luz2) 0,rgba(255,255,255,.34) 44%,rgba(255,255,255,.06) 78%,transparent 100%);
+    radial-gradient(ellipse 92% 100% at 8% 0%,var(--cr-luz) 0,color-mix(in srgb,var(--cr-luz) 47%,transparent) 36%,color-mix(in srgb,var(--cr-luz) 12%,transparent) 70%,transparent 100%) 0 0/min(46%,230px) min(96%,130px) no-repeat border-box,
+    radial-gradient(ellipse 92% 100% at 92% 100%,var(--cr-luz2) 0,color-mix(in srgb,var(--cr-luz2) 44%,transparent) 38%,color-mix(in srgb,var(--cr-luz2) 10%,transparent) 70%,transparent 100%) 100% 100%/min(40%,200px) min(88%,115px) no-repeat border-box;
 }
 html.cristal .app:is([data-atmo="noite"],[data-atmo="luar"],[data-atmo="telhadon"]){
-  --cr:26,23,62; --cr-luz:rgba(255,255,255,.6); --cr-luz2:rgba(255,255,255,.42);
+  --cr:26,23,62; --cr-luz:rgba(255,255,255,.72); --cr-luz2:rgba(255,255,255,.52);
+  --cr-volume:inset 0 0 0 1px rgba(255,255,255,.035); --edge2:rgba(255,255,255,.045);
 }
 
 /* peças */
-html.cristal .glass:not(.mi,.bubble){background:var(--cr-barra);-webkit-backdrop-filter:blur(7px) saturate(150%);backdrop-filter:blur(7px) saturate(150%);
-  box-shadow:var(--cr-dentro),var(--cr-sombra)}
-html.cristal .sheet.glass{background:var(--cr-folha);-webkit-backdrop-filter:blur(11px) saturate(160%);backdrop-filter:blur(11px) saturate(160%);
-  box-shadow:0 24px 60px -20px var(--shade)}
-html.cristal .sheet.glass::after{content:"";position:absolute;inset:0;z-index:3;padding:1.2px;border-radius:inherit;pointer-events:none;background:var(--cr-fio);
+html.cristal .glass:not(.mi,.bubble){background:var(--cr-barra);-webkit-backdrop-filter:blur(6px) var(--cr-tom);backdrop-filter:blur(6px) var(--cr-tom);
+  box-shadow:var(--cr-sombra)}
+html.cristal .glass:is(.mi,.bubble){box-shadow:var(--cr-sombra)}
+html.cristal .mi.glass{background:rgba(var(--cr),.5)}
+html.cristal .mi[aria-current="true"]{box-shadow:inset 0 0 0 1.5px var(--c),0 14px 28px -16px var(--shade)}
+html.cristal .sheet.glass{background:var(--cr-folha);-webkit-backdrop-filter:blur(11px) var(--cr-tom);backdrop-filter:blur(11px) var(--cr-tom);
+  box-shadow:var(--cr-volume),0 24px 60px -24px var(--shade)}
+/* em vez de somar branco, o próprio fundo escurece atrás da letra branca (e clareia um pouco atrás da escura) */
+html.cristal .glass[data-letra="escura"]{--cr-tom:saturate(104%) brightness(1.03)}
+html.cristal .app:not([data-atmo="noite"],[data-atmo="luar"],[data-atmo="telhadon"]) .glass[data-letra="clara"]{--cr-tom:saturate(112%) brightness(.8)}
+/* passar o mouse: o vidro acende um pouco */
+@media (hover:hover) and (pointer:fine){html.cristal :is(.calbtn,.eqfaixa,.hchip,.menubtn,.upd).glass:hover{background:var(--cr-foco)}}
+
+/* a luz: um fio só nos dois cantos */
+:where(html.cristal) :where(.glass,.cardy,.task,.bill,.fdrow,.eqcl,.ev,.mail,.evadd,.add,.composer,.preset,.acct,.btn,.sug,.back,.msg.bot){position:relative}
+html.cristal :is(.glass,.card,.ajtabs,.cardy,.task,.bill,.fdrow,.eqcl,.ev,.mail,.evadd,.add,.composer,.preset,.acct,.btn:not(.primary),.sug,.back,.msg.bot)::after{
+  content:"";position:absolute;inset:0;z-index:3;padding:1px;border-radius:inherit;pointer-events:none;background:var(--cr-fio);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* dentro da folha o fio é mais fraco: quem manda é o da folha */
+html.cristal .sheet :is(.cardy,.task,.bill,.fdrow,.eqcl,.ev,.mail,.evadd,.add,.composer,.preset,.acct,.btn,.sug,.back,.msg.bot)::after{opacity:.7}
 /* beiradas que curvam a imagem: só Chrome, Edge e o app do Windows, no computador */
-html.cristal .glass[data-refrata]{backdrop-filter:var(--refracao) blur(2.5px) saturate(150%)}
-html.cristal .sheet.glass[data-refrata]{backdrop-filter:var(--refracao) blur(9px) saturate(160%)}
+html.cristal .glass[data-refrata]{backdrop-filter:var(--refracao) blur(2.5px) var(--cr-tom)}
+html.cristal .sheet.glass[data-refrata]{backdrop-filter:var(--refracao) blur(9px) var(--cr-tom)}
 
 /* resumo: cada cartão é um vidro; o de trás não mostra o texto, senão as letras se misturam */
 html.cristal .app.resumo .sheet{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 html.cristal .app.resumo .sheet::after{display:none}
-html.cristal .card{background:rgba(var(--cr),calc(.14 + var(--vb,.1)*.8));-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
-  box-shadow:var(--cr-dentro),0 22px 40px -22px var(--shade)}
+html.cristal .card{background:var(--cr-cartao);-webkit-backdrop-filter:blur(12px) var(--cr-tom);backdrop-filter:blur(12px) var(--cr-tom);
+  box-shadow:var(--cr-volume),0 22px 40px -22px var(--shade)}
 html.cristal .card[data-pos="1"] *{visibility:hidden}
-html.cristal .ajtabs{background:rgba(var(--cr),calc(.2 + var(--vb,.1)*.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--cr-dentro),0 10px 22px -16px var(--shade)}
+html.cristal .ajtabs{background:rgba(var(--cr),calc(.12 + var(--vb,.1)*.78));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--cr-solta)}
+html.cristal :is(.ajpill,.seg button[aria-pressed="true"]){box-shadow:var(--cr-volume),0 6px 14px -8px var(--shade)}
 
 /* letra conforme o fundo: troca as cores do bloco inteiro, com os tons de área que combinam */
 html.cristal [data-letra="escura"]{
   --guara:#c93f1f; --acessa:#077a65; --ufj:#1f56cf; --pessoal:#7434dd; --email:#9a5f00; --contas:#0a7549; --resumo:#4d45d6; --late:#bd1f3c; --chat:#463fd0; --musica:#0b7540; --ajustes:#463fd0; --equipe:#ab1f57;
-  --ink:#1b1840; --mut:#3a3660; --card:rgba(255,255,255,.2); --field:rgba(255,255,255,.34); --line:rgba(27,24,64,.16); --edge2:rgba(255,255,255,.34);
+  --ink:#1b1840; --mut:#2b2752; --card:rgba(255,255,255,.15); --field:rgba(255,255,255,.3); --line:rgba(27,24,64,.11); --edge2:rgba(27,24,64,.055); --cr-volume:inset 0 0 0 1px rgba(27,24,64,.055);
   text-shadow:0 0 2px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.45)}
 html.cristal [data-letra="clara"]{
   --guara:#ffb09c; --acessa:#6ff0d8; --ufj:#b5ccff; --pessoal:#d9c2ff; --email:#ffd483; --contas:#86ebc0; --resumo:#cbc8ff; --late:#ffb3bf; --chat:#cbc8ff; --musica:#86ebb0; --ajustes:#cbc8ff; --equipe:#ffbfd6;
-  --ink:#fff; --mut:rgba(255,255,255,.86); --card:rgba(255,255,255,.1); --field:rgba(255,255,255,.16); --line:rgba(255,255,255,.22); --edge2:rgba(255,255,255,.2);
+  --ink:#fff; --mut:rgba(255,255,255,.94); --card:rgba(255,255,255,.075); --field:rgba(255,255,255,.14); --line:rgba(255,255,255,.14); --edge2:rgba(255,255,255,.05); --cr-volume:inset 0 0 0 1px rgba(255,255,255,.035);
   text-shadow:0 0 2px rgba(20,10,50,.45),0 1px 6px rgba(20,10,50,.4)}
 html.cristal :where([data-letra]){color:var(--ink);transition:color .35s ease,text-shadow .35s ease}
 html.cristal [data-letra].glass:is(.calbtn,.eqfaixa){color:var(--ink)}
@@ -55,7 +81,7 @@ html.cristal [data-letra].glass:is(.calbtn,.eqfaixa){color:var(--ink)}
 html.cristal [data-letra] :is(.primary,.cta,.asksend,.seen,.askmic[aria-pressed="true"],.upd b,.eqb,input,select,textarea,svg),
 html.cristal [data-letra]:is(.primary,.cta){text-shadow:none}
 /* blocos de dentro: quem separa é a luz, não o branco */
-html.cristal .sheet :is(.cardy,.task,.bill,.fdrow,.eqcl,.ini-row,.ini-chip:not([aria-pressed="true"])){box-shadow:var(--cr-dentro),0 8px 20px -16px var(--shade)}
+html.cristal .sheet :is(.cardy,.task,.bill,.fdrow,.eqcl,.ini-row,.ini-chip:not([aria-pressed="true"])){box-shadow:var(--cr-volume),0 10px 22px -18px var(--shade)}
 
 /* escolha em Ajustes > Aparência */
 .vdreg{display:grid;gap:6px;margin-top:4px;font-size:13.5px;font-weight:600}
@@ -63,7 +89,7 @@ html.cristal .sheet :is(.cardy,.task,.bill,.fdrow,.eqcl,.ini-row,.ini-chip:not([
 /* etiquetas e selos: o fundo guarda a cor, a letra fica no tom do bloco */
 html.cristal [data-letra] .pill,html.cristal [data-letra].pill{background:color-mix(in srgb,var(--c) 22%,var(--field));color:color-mix(in srgb,var(--c) 22%,var(--ink));text-shadow:none}
 html.cristal [data-letra] .seen.new{background:var(--field);color:var(--ink)}
-html.cristal [data-letra="clara"].hchip i{color:#1b1840;text-shadow:none}
+html.cristal [data-letra="clara"].hchip i,html.cristal [data-letra="clara"] .mconta em{color:#1b1840;text-shadow:none}
 html.cristal [data-letra] :is(input,textarea)::placeholder{color:var(--mut);opacity:1}
 /* a lua atrás da folha apagaria a letra branca: no computador, com a folha aberta, ela fica mais fraca */
 html.cristal .c-luar .lua{transition:opacity .6s}

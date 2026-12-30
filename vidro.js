@@ -42,6 +42,8 @@ function caixaCena(){
     return c}}
 
 /* ---------- letra branca ou escura ---------- */
+// as mesmas transparências de vidro.css, somadas ao branco escolhido (--vb)
+var VEU={barra:function(v){return v*.6},folha:function(v){return .02+v*.88},cartao:function(v){return .08+v*.86}}, REFORCO=1.1;
 var SOLTOS="#today,.calbtn,.eqfaixa,.hchip.glass,.upd,.decobar,.menubtn,.ask", marcados=new Set(), parado=true, quadro=0, espera=0, ultima=0;
 // desce até blocos baixos, porque uma folha alta passa por mais de uma cor do cenário
 function blocos(el,fora){
@@ -59,11 +61,11 @@ function confere(){
   var ve=caixaCena(),H=app.clientHeight,W=app.clientWidth,vb=cfg.branco/100,noite=/^(noite|luar|telhadon)$/.test(app.dataset.atmo||""),tinta=noite?[26,23,62]:[255,255,255];
   // em telas grandes e tablets o app inteiro é ampliado (zoom): as medidas voltam para a escala dele
   var quadroApp=app.getBoundingClientRect(),z=quadroApp.height/H||1,lista=[],ab=app.classList.contains("open"),dy=0;
-  document.querySelectorAll(SOLTOS).forEach(function(e){var r=e.getBoundingClientRect();if(r.width)lista.push([e,r,e.id==="today"?0:.11+vb*.6,0])});
+  document.querySelectorAll(SOLTOS).forEach(function(e){var r=e.getBoundingClientRect();if(r.width)lista.push([e,r,e.id==="today"?0:VEU.barra(vb),0])});
   if(ab){
     // a folha entra deslizando: vale o lugar onde ela vai parar
     dy=(folha.getBoundingClientRect().top-quadroApp.top)/z-folha.offsetTop;
-    var resumo=app.classList.contains("resumo"),base=resumo?.14+vb*.8:.06+vb*.84;
+    var resumo=app.classList.contains("resumo"),base=resumo?VEU.cartao(vb):VEU.folha(vb);
     blocos(dentro,[]).forEach(function(p){lista.push([p[0],p[1],base,dy])})}
   var novo=new Map();
   lista.forEach(function(p){var r=p[1],t=(r.top-quadroApp.top)/z-p[3],h=r.height/z,m=[0,0,0],n=0;
@@ -71,9 +73,9 @@ function confere(){
     for(var i=0;i<3;i++)for(var j=0;j<2;j++){var c=ve(Math.min(W,Math.max(0,(r.left+r.width*(.15+.35*i))/z)),t+h*(.3+.4*j));m=[m[0]+c[0],m[1]+c[1],m[2]+c[2]];n++}
     m=m.map(function(v){return v/n});
     // o vidro também reforça as cores (saturate do CSS), o que clareia roxos e azuis
-    if(p[2]){var g=.213*m[0]+.715*m[1]+.072*m[2];m=m.map(function(v){return Math.max(0,Math.min(255,g+(v-g)*1.6))})}
+    if(p[2]){var g=.213*m[0]+.715*m[1]+.072*m[2];m=m.map(function(v){return Math.max(0,Math.min(255,g+(v-g)*REFORCO))})}
     m=cobre(m,tinta,Math.min(1,p[2]));
-    if(p[0].closest(".cardy,.task,.bill,.fdrow,.eqcl"))m=cobre(m,[255,255,255],.12);
+    if(p[0].closest(".cardy,.task,.bill,.fdrow,.eqcl,.evadd,.ev,.mail,.add,.composer,.acct,.preset"))m=cobre(m,[255,255,255],p[0].closest(".evadd,.add,.composer")?.2:.1);
     novo.set(p[0],pedeClara(claridade(m),p[0].dataset.letra==="clara")?"clara":"escura")});
   marcados.forEach(function(e){if(!novo.has(e)){delete e.dataset.letra;marcados.delete(e)}});
   novo.forEach(function(v,e){if(e.dataset.letra!==v)e.dataset.letra=v;marcados.add(e)})}
