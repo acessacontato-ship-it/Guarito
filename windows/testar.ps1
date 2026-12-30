@@ -48,6 +48,10 @@ for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($r.Rt-6-20*$i,$r.T+400)|Out-Null; St
 [W]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep 1; Diz "estreitou"; Foto 4-estreita
 $r=Ret; Clica ($r.Rt-39) ($r.T+27); Diz "fechou"
 Stop-Process -Id $p.Id -Force; Start-Sleep 2
+# segunda abertura: confere o ícone na barra de tarefas
+$p = Start-Process windows/src-tauri/target/release/Guarito.exe -PassThru
+Start-Sleep 10; $h = [W]::Achar($p.Id); Diz "segunda vez"; Foto 4b-segunda-vez
+Stop-Process -Id $p.Id -Force; Start-Sleep 2
 # sem a página: o Windows devolve a moldura
 Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 acessacontato-ship-it.github.io"
 Remove-Item -Recurse -Force "$env:LOCALAPPDATA\br.guara.guarito" -ErrorAction SilentlyContinue
