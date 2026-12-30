@@ -98,3 +98,30 @@ html.cristal [data-letra] :is(.bi,.bact button){color:color-mix(in srgb,var(--c,
 html.cristal [data-letra] .seg button,html.cristal [data-letra].seg button{color:var(--ink)}
 html.cristal [data-letra] .due{--c:var(--mut);background:color-mix(in srgb,var(--c) 14%,var(--field));color:color-mix(in srgb,var(--c) 22%,var(--ink));text-shadow:none}
 html.cristal [data-letra] .due.hot{--c:var(--email)} html.cristal [data-letra] .due.late{--c:var(--guara)}
+
+/* ---------- botões: também são vidro, inclusive dentro de outra peça de vidro ----------
+   Relevo: brilho que entra por um canto e sai pelo oposto, beirada de baixo mais funda e sombra curta.
+   Sem backdrop-filter: dentro da folha o fundo já vem desfocado, e desfocar de novo pesaria no celular. */
+html.cristal .app{--bt-a:rgba(255,255,255,.54);--bt-b:rgba(255,255,255,.3);--bt-fundo:rgba(27,24,64,.15);--bt-cai:rgba(27,24,64,.24);--bt-fio:rgba(255,255,255,.85)}
+html.cristal .app:is([data-atmo="noite"],[data-atmo="luar"],[data-atmo="telhadon"]),html.cristal [data-letra="clara"]{
+  --bt-a:rgba(255,255,255,.19);--bt-b:rgba(255,255,255,.1);--bt-fundo:rgba(6,4,24,.42);--bt-cai:rgba(4,2,20,.6);--bt-fio:rgba(255,255,255,.34)}
+html.cristal [data-letra="escura"]{--bt-a:rgba(255,255,255,.54);--bt-b:rgba(255,255,255,.3);--bt-fundo:rgba(27,24,64,.15);--bt-cai:rgba(27,24,64,.24);--bt-fio:rgba(255,255,255,.85)}
+
+:where(html.cristal) :where(.btn:not(.primary),.hbtn,.vz,.mini:not(.app),.sug,.chip:not([aria-pressed="true"]),.back,.mconta,.bicho,.tile,.preset,.day:not([aria-pressed="true"]),.notes label,.bact button,.conn .cr button,.eqchips button:not([aria-pressed="true"]),.spctl button,.spcopia,.del,.ini-chip,.seg button[aria-pressed="true"],.calbtn,.menubtn,.hchip:not(.cheio),.fchip,.label button,.mrow button,.btn.primary,.add button,.composer .send,.asksend,.cta,.evadd button,.chip[aria-pressed="true"],.day[aria-pressed="true"],.eqchips button[aria-pressed="true"],.eqmandar,.upd b,.hchip.cheio,.spplay,.msg.me,:is(.askmic,.cmic,.fmic)[aria-pressed="true"]){position:relative}
+html.cristal .app :is(.btn:not(.primary),.hbtn,.vz,.mini:not(.app),.sug,.chip:not([aria-pressed="true"]),.back,.mconta,.bicho,.tile,.preset,.day:not([aria-pressed="true"]),.notes label,.bact button,.conn .cr button,.eqchips button:not([aria-pressed="true"]),.spctl button,.spcopia,.del,.ini-chip,.seg button[aria-pressed="true"],.calbtn,.menubtn,.hchip:not(.cheio),.fchip,.label button,.mrow button){
+  background-image:radial-gradient(ellipse 72% 95% at 12% 0%,var(--bt-a),transparent 100%),radial-gradient(ellipse 60% 80% at 92% 100%,var(--bt-b),transparent 100%)}
+html.cristal .app :is(.btn:not(.primary),.hbtn,.vz,.mini:not(.app),.sug,.chip:not([aria-pressed="true"]),.back,.mconta,.bicho,.tile,.preset,.day:not([aria-pressed="true"]),.notes label,.bact button,.conn .cr button,.eqchips button:not([aria-pressed="true"]),.spctl button,.spcopia,.del,.ini-chip,.seg button[aria-pressed="true"],.calbtn,.menubtn,.hchip:not(.cheio),.fchip,.label button,.mrow button):not(.mconta[aria-pressed="true"],.bicho[aria-pressed="true"],.vz[aria-pressed="true"],.ini-chip[aria-pressed="true"]){
+  box-shadow:inset 1px 1px 1px -.4px var(--bt-fio),inset 0 -8px 11px -10px var(--bt-fundo),0 9px 16px -10px var(--bt-cai),0 1px 2px -1px var(--bt-cai)}
+
+/* com cor: vidro tingido. A cor continua mandando, o fundo aparece um pouco e a luz é a mesma */
+html.cristal .app :is(.btn.primary,.add button,.composer .send,.asksend,.cta,.evadd button,.chip[aria-pressed="true"],.day[aria-pressed="true"],.eqchips button[aria-pressed="true"],.eqmandar,.upd b,.hchip.cheio,.spplay,.msg.me,:is(.askmic,.cmic,.fmic)[aria-pressed="true"]){
+  --tinta:var(--pri);background-color:transparent;
+  background-image:radial-gradient(ellipse 54% 62% at 12% 0%,rgba(255,255,255,.3),transparent 100%),radial-gradient(ellipse 46% 58% at 92% 100%,rgba(255,255,255,.2),transparent 100%),
+    linear-gradient(105deg,color-mix(in srgb,var(--tinta) 92%,transparent),color-mix(in srgb,var(--tinta) 80%,transparent) 55%,color-mix(in srgb,var(--tinta) 66%,transparent));
+  box-shadow:inset 0 -8px 12px -11px rgba(4,2,20,.3),0 11px 20px -11px color-mix(in srgb,var(--tinta) 55%,var(--shade)),0 1px 2px -1px var(--bt-cai);text-shadow:none}
+html.cristal .app :is(.askmic,.cmic,.fmic)[aria-pressed="true"]{--tinta:var(--acc)}
+@media (hover:hover) and (pointer:fine){html.cristal .app :is(.btn:not(.primary),.hbtn,.vz,.mini:not(.app),.sug,.chip:not([aria-pressed="true"]),.back,.mconta,.bicho,.tile,.preset,.day:not([aria-pressed="true"]),.notes label,.bact button,.conn .cr button,.eqchips button:not([aria-pressed="true"]),.spctl button,.spcopia,.del,.ini-chip,.seg button[aria-pressed="true"],.calbtn,.menubtn,.hchip:not(.cheio),.fchip,.label button,.mrow button,.btn.primary,.add button,.composer .send,.asksend,.cta,.evadd button,.chip[aria-pressed="true"],.day[aria-pressed="true"],.eqchips button[aria-pressed="true"],.eqmandar,.upd b,.hchip.cheio,.spplay,.msg.me,:is(.askmic,.cmic,.fmic)[aria-pressed="true"]):hover{filter:brightness(1.06)}}
+
+html.cristal .app :is(.btn:not(.primary),.hbtn,.vz,.mini:not(.app),.sug,.chip:not([aria-pressed="true"]),.back,.mconta,.bicho,.tile,.preset,.day:not([aria-pressed="true"]),.notes label,.bact button,.conn .cr button,.eqchips button:not([aria-pressed="true"]),.spctl button,.spcopia,.del,.ini-chip,.seg button[aria-pressed="true"],.calbtn,.menubtn,.hchip:not(.cheio),.fchip,.label button,.mrow button,.btn.primary,.add button,.composer .send,.asksend,.cta,.evadd button,.chip[aria-pressed="true"],.day[aria-pressed="true"],.eqchips button[aria-pressed="true"],.eqmandar,.upd b,.hchip.cheio,.spplay,.msg.me,:is(.askmic,.cmic,.fmic)[aria-pressed="true"])::after{content:"";position:absolute;inset:0;z-index:1;padding:1px;border-radius:inherit;pointer-events:none;opacity:1;background:var(--cr-fio);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
