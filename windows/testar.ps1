@@ -39,14 +39,14 @@ Diz "abriu"; Foto 1-abriu
 $r=Ret; $x=$r.L+300; $y=$r.T+27; [W]::SetCursorPos($x,$y)|Out-Null; Start-Sleep -m 200; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 500
 for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($x-3*$i,$y+3*$i)|Out-Null; Start-Sleep -m 40 }
 [W]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep 1; Diz "arrastou"; Foto 2-arrastou
-$r=Ret; Clica ($r.Rt-62) ($r.T+27); Diz "maximizou"; Foto 3-maximizada
-$r=Ret; Clica ($r.Rt-62) ($r.T+27); Diz "restaurou"
-$r=Ret; Clica ($r.Rt-96) ($r.T+27); Diz "minimizou"; [W]::ShowWindow($h,9)|Out-Null; Start-Sleep 1; Diz "voltou"
+$r=Ret; Clica ($r.Rt-80) ($r.T+27); Diz "maximizou"; Foto 3-maximizada
+$r=Ret; Clica ($r.Rt-80) ($r.T+27); Diz "restaurou"
+$r=Ret; Clica ($r.Rt-121) ($r.T+27); Diz "minimizou"; [W]::ShowWindow($h,9)|Out-Null; Start-Sleep 1; Diz "voltou"
 # puxar a beirada para mudar o tamanho
-$r=Ret; [W]::SetCursorPos($r.Rt-2,$r.T+400)|Out-Null; Start-Sleep -m 200; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 300
-for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($r.Rt-2-20*$i,$r.T+400)|Out-Null; Start-Sleep -m 40 }
+$r=Ret; [W]::SetCursorPos($r.Rt-6,$r.T+400)|Out-Null; Start-Sleep -m 200; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 300
+for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($r.Rt-6-20*$i,$r.T+400)|Out-Null; Start-Sleep -m 40 }
 [W]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep 1; Diz "estreitou"; Foto 4-estreita
-$r=Ret; Clica ($r.Rt-28) ($r.T+27); Diz "fechou"
+$r=Ret; Clica ($r.Rt-39) ($r.T+27); Diz "fechou"
 Stop-Process -Id $p.Id -Force; Start-Sleep 2
 # sem a página: o Windows devolve a moldura
 Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 acessacontato-ship-it.github.io"
