@@ -1,0 +1,37 @@
+/* Barra da janela do app do Windows (janela.js): substitui a moldura do sistema por uma peça de vidro solta no alto.
+   Só existe com a classe .comBarra no <html>; no celular e no navegador nada muda.
+   A altura total (8 de respiro + 38) é a mesma de BARRA no index.html. */
+.barra{position:absolute;z-index:80;left:8px;right:8px;top:8px;height:38px;padding:0 5px 0 11px;border-radius:19px;
+  display:flex;align-items:center;gap:8px;color:var(--ink);user-select:none;-webkit-user-select:none;cursor:default;transition:opacity .25s}
+/* a tirinha em volta também arrasta a janela */
+.barra::before{content:"";position:absolute;inset:-8px -8px 0;z-index:-1}
+.barra img{width:20px;height:20px;border-radius:6px;pointer-events:none}
+.barra b{flex:1;min-width:0;font-weight:600;font-size:13.5px;letter-spacing:-.005em;pointer-events:none}
+.barra button{position:relative;flex:none;width:36px;height:28px;border-radius:14px;display:grid;place-items:center;
+  background-color:transparent;transition:background-color .2s,color .2s,transform .25s var(--spring)}
+.barra button+button{margin-left:-3px}
+/* o alvo do clique vai até a beira da janela: jogar o mouse no canto acerta o Fechar */
+.barra button::before{content:"";position:absolute;inset:-13px -2px -5px}
+.barra button:last-child::before{right:-13px}
+.barra svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.barra button:hover{background-color:var(--field)}
+.barra .bfecha:hover{background-color:#e5484d;color:#fff}
+.barra button:active{transform:scale(.92)}
+.barra .volta{display:none}
+.maximizada .barra .volta{display:block}.maximizada .barra .cresce{display:none}
+/* outra janela está na frente */
+.semFoco .barra :is(img,b,button){opacity:.62}
+/* vidro Cristal: botões em relevo, com a luz em dois cantos opostos, como os outros botões do app */
+html.cristal .app .barra button{
+  background-image:radial-gradient(ellipse 72% 95% at 12% 0%,var(--bt-a),transparent 100%),radial-gradient(ellipse 60% 80% at 92% 100%,var(--bt-b),transparent 100%);
+  box-shadow:inset 1px 1px 1px -.4px var(--bt-fio),inset 0 -8px 11px -10px var(--bt-fundo),0 6px 11px -8px var(--bt-cai)}
+html.cristal .app .barra .bfecha:hover{background-color:rgba(229,72,77,.86);text-shadow:none}
+
+/* o que ficava no alto da tela desce para dar lugar à barra */
+.comBarra .app .top{top:42px}
+.comBarra .app.mini .hello{margin-top:44px}
+.comBarra .app .upd{margin-top:42px}
+.comBarra .app.desk .sheet{top:54px}.comBarra .app.mini.desk .sheet{top:52px}
+.comBarra .cc-x{margin-top:42px}
+/* a apresentação das novidades não cobre os botões da janela */
+.comBarra #tour{clip-path:inset(46px 0 0)}.comBarra #tour .tc{margin-top:42px}

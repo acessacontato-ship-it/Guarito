@@ -44,7 +44,7 @@ function caixaCena(){
 /* ---------- letra branca ou escura ---------- */
 // as mesmas transparências de vidro.css, somadas ao branco escolhido (--vb)
 var VEU={barra:function(v){return v*.6},folha:function(v){return .02+v*.88},cartao:function(v){return .08+v*.86}}, REFORCO=1.1;
-var SOLTOS="#today,.calbtn,.eqfaixa,.hchip.glass,.upd,.decobar,.menubtn,.ask", marcados=new Set(), parado=true, quadro=0, espera=0, ultima=0;
+var SOLTOS="#today,.calbtn,.eqfaixa,.hchip.glass,.upd,.decobar,.menubtn,.ask,.barra", marcados=new Set(), parado=true, quadro=0, espera=0, ultima=0;
 // desce até blocos baixos, porque uma folha alta passa por mais de uma cor do cenário
 function blocos(el,fora){
   for(var i=0;i<el.children.length;i++){var k=el.children[i];

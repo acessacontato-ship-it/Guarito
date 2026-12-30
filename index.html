@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-2"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-3"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1309,7 +1309,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .eqvoa{position:absolute;z-index:61;pointer-events:none;will-change:transform}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eqb{background:radial-gradient(circle at 50% 30%,#3a3560,color-mix(in srgb,var(--bc,#ffd6e6) 30%,#221d40))}}
 </style>
-<link rel="stylesheet" href="vidro.css"><script src="vidro.js"></script>
+<link rel="stylesheet" href="vidro.css"><link rel="stylesheet" href="janela.css"><script src="vidro.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <radialGradient id="gDark" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#4f4de6"/><stop offset=".42" stop-color="#27239f"/><stop offset="1" stop-color="#130f52"/></radialGradient>
   <radialGradient id="gHead" cx=".36" cy=".32" r=".82"><stop offset="0" stop-color="#f4fffb"/><stop offset=".3" stop-color="#c4f8ee"/><stop offset=".58" stop-color="#b5cffe"/><stop offset=".82" stop-color="#d6b8f8"/><stop offset="1" stop-color="#ff9fd0"/></radialGradient>
@@ -1360,6 +1360,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 </defs></svg>
 
 <div class="app" id="app">
+  <script src="janela.js"></script>
   <div class="sky"></div>
   <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cena" id="cena" aria-hidden="true"></div>
@@ -1807,12 +1808,13 @@ function placeBubble(t=target()){
   const h=G.S*.75*t.s, bw=bubble.offsetWidth||240, max=G.W-G.panel-bw/2-12;
   bubble.style.setProperty("--bx",Math.max(bw/2+12,Math.min(max,G.cx+t.x))+"px");
   const acc=Math.max({ufj:50,email:30,guara:24,pessoal:10,acessa:8}[J(openArea)]||0,BICHOS[avatar].alto||0)*h/300;
-  bubble.style.setProperty("--by",Math.max((bubble.offsetHeight||44)+8,G.cy+t.y-h*.557-(acc?6:14)-acc)+"px")}
+  bubble.style.setProperty("--by",Math.max((bubble.offsetHeight||44)+8+BARRA,G.cy+t.y-h*.557-(acc?6:14)-acc)+"px")}
 function placeMascot(dur=.8,ease="var(--soft)"){
   const t=target();
   app.style.setProperty("--mt",dur+"s");app.style.setProperty("--me",ease);
   mascot.style.setProperty("--mx",t.x+"px");mascot.style.setProperty("--my",t.y+"px");mascot.style.setProperty("--ms",t.s);
   placeBubble(t)}
+const BARRA=document.documentElement.classList.contains("comBarra")?46:0;   // barra da janela no Windows (janela.js)
 let Z=1, amploOn=false; try{amploOn=localStorage.getItem("guarito-amplo")==="1"}catch(e){}
 // tablet e monitor grande: tudo um pouco maior (zoom do app inteiro); telas baixas (capa do Flip, celular deitado): modo compacto
 function pickZoom(){const w=innerWidth,h=innerHeight,m=Math.min(w,h),touch=matchMedia("(pointer:coarse)").matches;
@@ -1837,12 +1839,12 @@ function layout(dur=.8){
   else S=Math.max(150,S);
   if(window.dobraFlex==="h"&&!openArea&&!mini&&!desk){S=Math.min(S,H*.32);feet=H*.5+2}
   const cx=(W-panel)/2, cy=feet-S*.445;
-  const sheetTop=mini?58:Math.max(192,H*.21);
+  const sheetTop=mini?58+BARRA:Math.max(192,H*.21);
   G={W,H,S,cx,cy,desk,panel,mini,sheetTop,amplo};
   app.classList.toggle("amplo",amplo); $("#sheetIn").classList.toggle("c2",amplo&&pw>=600&&(openArea in AREAS||["agenda","contas"].includes(openArea)||(openArea==="email"&&openMail==null&&openNovo==null)));
   app.style.setProperty("--st",sheetTop+"px");app.classList.toggle("mini",mini);app.classList.toggle("short",H<620);app.classList.toggle("narrow",W<430);app.classList.toggle("tiny",H<440);
   app.style.setProperty("--S",S+"px");app.style.setProperty("--cx",cx+"px");app.style.setProperty("--cy",cy+"px");
-  app.style.setProperty("--hz",(cy+S*.27)+"px");app.style.setProperty("--hy",Math.max(150,cy+S*.445-S*.75*.557-88)+"px");app.style.setProperty("--pw",pw+"px");app.style.setProperty("--panel",panel+"px");
+  app.style.setProperty("--hz",(cy+S*.27)+"px");app.style.setProperty("--hy",Math.max(BARRA?218:150,cy+S*.445-S*.75*.557-88)+"px");app.style.setProperty("--pw",pw+"px");app.style.setProperty("--panel",panel+"px");
   app.classList.toggle("desk",desk);
   const pk=isPeek(); app.classList.toggle("peek",pk);
   if(pk!==flags.has("peek")){const asa=!!BICHOS[avatar].wing&&!vooRaf;   // quem tem asa vai voando até o cartão (e de volta)
@@ -2026,7 +2028,7 @@ function renderMenu(){
     $("#menu").innerHTML=MENU.map((k,i)=>`<button class="mi glass" role="menuitem" style="--c:var(--${k==="flip"?"chat":k});--i:${MENU.length-1-i}" ${k==="flip"?"data-flipopen":`data-open="${k}"`} aria-current="false"><span class="mic">${IC[k]}</span>${MNAME[k]||esc(AREAS[k].name)}<small></small></button>`).join("")}
   menuCabe()}
 // com muitas áreas em tela baixa, o menu passa para duas colunas
-function menuCabe(){const n=$("#menu").children.length, H=app.clientHeight; app.classList.toggle("muito",!!H&&n*(app.classList.contains("narrow")?52:58)+96>H);
+function menuCabe(){const n=$("#menu").children.length, H=app.clientHeight-BARRA; app.classList.toggle("muito",!!H&&n*(app.classList.contains("narrow")?52:58)+96>H);
   app.style.setProperty("--mih",Math.max(28,Math.min(38,Math.floor((H-78)/Math.ceil(n/2))-5))+"px")}
 renderMenu();
 function badgeN(k){return k==="resumo"?0:k==="equipe"?(window.__eqN||0):k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
