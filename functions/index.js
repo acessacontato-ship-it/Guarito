@@ -338,11 +338,12 @@ exports.gmail = onRequest(
         if (ultimoDia.size > 500) ultimoDia.clear();
         ultimoDia.set(chave, agora);
         const cfg = await cfgDe(quem.uid, op === "resumo" ? null : b.cfg);
-        const docs = temGoogle() ? await gmailDocs(quem.uid) : [], contas = {};
+        // com os avisos de e-mail desligados, o celular ainda confere as cartinhas: aí nem se lê o Gmail
+        const docs = temGoogle() && (op !== "importantes" || cfg.imp) ? await gmailDocs(quem.uid) : [], contas = {}, revogadas = [];
         await Promise.all(docs.map(async d => {
           const c = contaPublica(d);
           try { contas[c.id] = { email: c.email, area: c.area, ...(await diaDaConta(d, b.desde, cfg, op === "importantes")) }; }
-          catch (e) { contas[c.id] = { email: c.email, area: c.area, erro: e.revogado || e.status === 401 || e.status === 403 ? "reconectar" : "agora" }; console.error("Erro no dia da conta", e.message); }
+          catch (e) { contas[c.id] = { email: c.email, area: c.area, erro: e.revogado || e.status === 401 || e.status === 403 ? "reconectar" : "agora" }; if (e.revogado) revogadas.push(c); console.error("Erro no dia da conta", e.message); }
         }));
         const todas = Object.values(contas).filter(c => !c.erro);
         const mail = docs.length ? { novos: todas.reduce((s, c) => s + c.novos, 0), respondidos: todas.reduce((s, c) => s + c.respondidos, 0),
@@ -354,7 +355,12 @@ exports.gmail = onRequest(
             i.abrir = "email";
           }
           const cartas = cfg.cartas ? await cartasNovas(quem.uid, b.desde) : [];
-          const lista = (mail ? mail.importantes : []).concat(cartas);
+          // conta do Gmail que perdeu a autorização: sem isto os avisos de e-mail paravam em silêncio (um aviso por semana)
+          const semana = Math.floor(agora / (7 * 864e5));
+          const religar = revogadas.map(c => ({ gid: "reconectar-" + c.id + "-" + semana, tipo: "conta", de: c.email, assunto: "Conecte a conta de novo", motivo: "o Gmail pediu autorização",
+            ts: agora, titulo: "Preciso que você reconecte o Gmail", texto: "A conta " + c.email + " perdeu a autorização e eu parei de ver os e-mails dela. Toque para conectar de novo.", abrir: "email" }));
+          // o celular mostra no máximo 3 por vez: primeiro as cartinhas e as contas a religar
+          const lista = cartas.concat(religar, mail ? mail.importantes : []);
           // app do celular mais velho que o publicado em baixar/: um aviso (uma vez por aparelho) para atualizar.
           // O app 0.10 em diante baixa sozinho em segundo plano; os mais velhos mostram o aviso e abrem o Guarito, que oferece o botão.
           const apk = parseInt(req.get("x-guarito-apk"), 10) || 0;

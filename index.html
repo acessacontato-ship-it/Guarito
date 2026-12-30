@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-5"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-6"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -584,10 +584,12 @@ img.logo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:c
 .upd b{font-weight:600;height:24px;padding:0 10px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:var(--prion);font-size:12.5px}
 .upd:active{transform:translateX(-50%) scale(.96)}
 .app.open #updWin{display:none}
-#upd:not([hidden])+#updApk,#upd:not([hidden])~#updWin{top:calc(108px + env(safe-area-inset-top,0px))}
+.app.open #updAv{display:none}
+#updApk:not([hidden])~#updAv{top:calc(108px + env(safe-area-inset-top,0px))}#upd:not([hidden])~#updApk:not([hidden])~#updAv{top:calc(148px + env(safe-area-inset-top,0px))!important}
+#upd:not([hidden])+#updApk,#upd:not([hidden])~#updAv,#upd:not([hidden])~#updWin{top:calc(108px + env(safe-area-inset-top,0px))}
 @keyframes updin{from{opacity:0;transform:translate(-50%,-16px)}}
 @keyframes updp{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.app.mini .upd span{display:none}.app.mini .upd{top:4px;height:30px}.app.mini #upd:not([hidden])+#updApk{top:38px}
+.app.mini .upd span{display:none}.app.mini .upd{top:4px;height:30px}.app.mini :is(#upd:not([hidden])+#updApk,#upd:not([hidden])~#updAv,#updApk:not([hidden])~#updAv){top:38px}
 /* boas-vindas e áreas de cada pessoa */
 .app.inicio .dock{opacity:0;pointer-events:none}
 /* antes de entrar: só o olá e o convite, sem dados de ninguém */
@@ -1502,6 +1504,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
   <div class="hello" id="hello"><h1 id="helloT"></h1><p id="helloS"></p><button class="hchip glass" data-open="resumo" id="helloChip"></button><button class="hchip glass" data-open="dia" id="helloDia"></button><button class="hchip glass hsom" data-open="musica" id="helloSom" hidden></button> <div class="hconta" id="helloLogin" hidden><button class="hchip cheio" data-conta="entrar">Entrar</button><button class="hchip glass" data-conta="criar">Criar conta</button></div></div>
   <button class="upd glass" id="upd" hidden><i></i><span>Atualização disponível</span><b>Atualizar</b></button>
   <button class="upd glass" id="updApk" data-apknovo hidden><i></i><span>App novo do celular</span><b>Atualizar</b></button>
+  <button class="upd glass" id="updAv" data-avligar hidden><i></i><span>Avisos desligados</span><b>Ligar</b></button>
   <button class="upd glass" id="updWin" data-winatualiza hidden><i></i><span>App novo do Windows</span><b>Atualizar</b></button>
   <div class="bubble glass" id="bubble" role="status"></div>
   <div class="decobar glass" id="decobar" hidden></div>
@@ -2703,15 +2706,33 @@ async function notificar(titulo,texto,tag){
   const op={body:texto,tag,icon:"icones/icone-192.png",badge:"icones/icone-192.png",data:{abrir:tag==="fimdia"?"fimdia":tag.startsWith("mail-")?"email":tag.startsWith("recado")?"equipe":""}};
   try{const r=await navigator.serviceWorker?.getRegistration(); if(r){await r.showNotification(titulo,op);return}}catch(e){}
   try{new Notification(titulo,op)}catch(e){}}
-// o app do celular (versão 0.7 em diante) agenda sozinho o resumo e confere os e-mails importantes, mesmo fechado
+// o app do celular (versão 0.7 em diante) agenda sozinho o resumo e confere os e-mails importantes, mesmo fechado.
+// "imp" liga essa conferência, que também traz as cartinhas; o servidor separa o que a pessoa quis receber
 function nativoAvisos(){if(!NATIVO_AVISOS())return;
-  try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp}))}catch(e){}}
+  try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp||FIM.cartas?1:0}))}catch(e){}}
 setTimeout(nativoAvisos,1500);
-window.__gAvisosMudou=()=>{if(openArea==="ajustes")ajPinta(); if(NATIVO_AVISOS()&&GuaritoNative.podeAvisar())say("Pronto! Agora eu consigo te avisar.",6000)};
-// no app do celular, uma vez só: o Guarito pergunta se pode mandar avisos (o Android pede a permissão)
-setTimeout(()=>{if(!real||!NATIVO_AVISOS()||typeof GuaritoNative.podeAvisar!=="function"||GuaritoNative.podeAvisar()||openArea||flipOpen)return;
-  try{if(localStorage.getItem("guarito-convite-avisos"))return;localStorage.setItem("guarito-convite-avisos","1")}catch(e){return}
-  setState("wave",1600);say(`Posso te mandar avisos? Só o resumo do dia às ${FIM.hora}, contas a pagar, e-mails importantes e cartinhas da equipe. <button data-fimperm>Permitir</button>`,20000)},9000);
+// O que falta para o celular avisar: "perm" (o Android não deixou notificar), "bat" (a economia de bateria põe o Guarito
+// para dormir) ou "" (tudo certo, ou a pessoa desligou todos os avisos)
+function avisosFalta(){
+  if(!real||!NATIVO_AVISOS()||!((FIM.on&&FIM.notif)||FIM.imp||FIM.cartas)) return "";
+  const N=window.GuaritoNative;
+  try{if(typeof N.podeAvisar==="function"&&!N.podeAvisar())return "perm"; if(typeof N.bateriaLivre==="function"&&!N.bateriaLivre())return "bat"}catch(e){}
+  return ""}
+function avisosSelo(){const b=$("#updAv"); if(!b)return; const f=avisosFalta(); b.hidden=!f;
+  if(f)b.querySelector("span").textContent=f==="perm"?"Avisos desligados":"Avisos podem atrasar"}
+// liga tudo em sequência: a permissão, depois a bateria, e no fim um aviso de verdade para a pessoa ver que funciona
+let avLigando=0, avPediuBat=0, avT=0;
+function avisosLigar(){const f=avisosFalta(); avLigando=Date.now(); avPediuBat=0; clearInterval(avT); avT=setInterval(avisosPasso,1000);
+  if(f==="perm"){try{GuaritoNative.pedirAvisos()}catch(e){}} else avisosPasso()}
+function avisosPasso(){
+  if(!avLigando) return; const f=avisosFalta();
+  if(f==="bat"&&!avPediuBat){avPediuBat=1; say("Falta só um passo: toque em <b>Permitir</b> para o Android não me pôr para dormir.",12000); try{GuaritoNative.pedirBateria()}catch(e){}}
+  if(!f){avisosFim(); nativoAvisos(); notificar("Avisos ligados",`Oi, ${NOME}! É assim que eu vou te chamar.`,"teste"); setState("cheer",1200); say("Pronto! Mandei um aviso de teste para você ver.",8000)}
+  else if(Date.now()-avLigando>90000) avisosFim();
+  avisosSelo()}
+function avisosFim(){avLigando=0; clearInterval(avT); if(openArea==="ajustes")ajPinta()}
+window.__gAvisosMudou=()=>{if(openArea==="ajustes")ajPinta(); if(avLigando)avisosPasso(); else avisosSelo()};
+if(real&&window.GuaritoNative){setTimeout(avisosSelo,2500); document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(avisosSelo,600)}); setInterval(()=>{if(!document.hidden)avisosSelo()},60000)}
 // aberto pela notificação: vai direto para o resumo (ou para os e-mails)
 // App do celular mais velho que o publicado em baixar/ (APK_ATUAL é o versionCode; suba junto com o servidor, functions/index.js)
 const APK_ATUAL=7, APK_NOME="0.10";
@@ -2774,7 +2795,8 @@ function avisosConferencia(){
   const linha=u<0?"":u===0?`<small class="avconf parado">O celular ainda não fez nenhuma conferência.</small>`
     :`<small class="avconf${parado?" parado":""}">Última conferência do celular: ${quando}.</small>`;
   const bat=livre===false?`<small>O Android está economizando bateria com o Guarito, e isso pode atrasar ou cortar os avisos.</small><div class="btns"><button class="btn primary" data-avbat>Deixar o Guarito avisar sempre</button></div>`
-    :parado&&livre!==true?`<small>Se demorar, é quase sempre a economia de bateria. No celular, abra Configurações, Apps, Guarito, Bateria e escolha <b>Sem restrições</b>.</small>`:"";
+    :parado&&livre===true?`<small>Se demorar, abra no celular Configurações, Bateria, Limites de uso em segundo plano, e tire o Guarito das listas de aplicativos em suspensão.</small>`
+    :parado?`<small>Se demorar, é quase sempre a economia de bateria. No celular, abra Configurações, Apps, Guarito, Bateria e escolha <b>Sem restrições</b>.</small>`:"";
   const pag=location.origin+location.pathname.replace(/[^/]*$/,"")+"baixar/";
   const novo=apkVelho()?`<small>Tem versão nova do app do celular (${APK_NOME}): as cartinhas abrem direto na equipe, dá para liberar a bateria por aqui e as próximas atualizações chegam sozinhas.</small><div class="btns"><button class="btn" data-apknovo>Atualizar o app</button></div>`:"";
   return linha+bat+novo}
@@ -2816,7 +2838,7 @@ function avisosCartao(){
       <span class="label fdsub">Remetentes importantes</span>${lista("vip","Ninguém ainda. Ex.: o e-mail da sua chefia ou da gráfica.","Nome ou e-mail","fimVip",fimNovaVip)}
       <span class="label fdsub">Palavras no assunto</span>${lista("palavras","Nenhuma palavra.","Ex.: contrato","fimPal",fimNovaPal)}`:""}
     ${perm==="granted"&&(nat||!window.GuaritoNative)?`<div class="btns"><button class="btn" data-fimteste>Testar um aviso</button></div>`:""}</div>`}
-function mudaFim(f){f(FIM);FIM=GResumo.config(FIM);try{localStorage.setItem(FIM_KEY,JSON.stringify(FIM))}catch(e){} prefsMexeu(); nativoAvisos(); diaMailEm=0}
+function mudaFim(f){f(FIM);FIM=GResumo.config(FIM);try{localStorage.setItem(FIM_KEY,JSON.stringify(FIM))}catch(e){} prefsMexeu(); nativoAvisos(); avisosSelo(); diaMailEm=0}
 function ajPinta(){const b=$("#sheetIn"),sc=b.scrollTop;renderSheet();b.scrollTop=sc}
 document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset&&t.dataset.fim){const k=t.dataset.fim;mudaFim(c=>{c[k]=t.checked?1:0});ajPinta();
@@ -2828,14 +2850,14 @@ document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closes
   if(!FIM[k].some(x=>x.toLowerCase()===v.toLowerCase())) mudaFim(c=>{c[k]=[...c[k],v]});
   if(k==="vip")fimNovaVip="";else fimNovaPal=""; ajPinta(); const n=$(k==="vip"?"#fimVip":"#fimPal"); if(n)n.focus({preventScroll:true})},true);
 document.addEventListener("input",e=>{if(e.target.id==="fimVip")fimNovaVip=e.target.value;else if(e.target.id==="fimPal")fimNovaPal=e.target.value});
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-fimdias],[data-fimdel],[data-fimperm],[data-avbat],[data-apknovo],[data-fimteste],[data-fdfeita],[data-fdadia],[data-fdtudo],[data-fdmail]"); if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-fimdias],[data-fimdel],[data-fimperm],[data-avbat],[data-avligar],[data-apknovo],[data-fimteste],[data-fdfeita],[data-fdadia],[data-fdtudo],[data-fdmail]"); if(!t)return;
   const d=t.dataset;
   if(d.fimdias!=null){mudaFim(c=>{c.uteis=+d.fimdias});ajPinta();return}
   if(d.fimdel){const [k,i]=d.fimdel.split(":");mudaFim(c=>{c[k]=c[k].filter((_,j)=>j!==+i)});ajPinta();return}
   if(d.apknovo!=null){apkAtualizar();return}
-  if(d.avbat!=null){try{GuaritoNative.pedirBateria()}catch(e){} setTimeout(ajPinta,2500);return}
+  if(d.avligar!=null||d.avbat!=null){avisosLigar();return}
   if(d.fimperm!=null){
-    if(NATIVO_AVISOS()){try{GuaritoNative.pedirAvisos()}catch(e){} setTimeout(ajPinta,2500);return}
+    if(NATIVO_AVISOS()){avisosLigar();return}
     try{await Notification.requestPermission()}catch(e){} ajPinta(); if(permissaoWeb()==="granted")notificar("Pronto!","É assim que os avisos do Guarito vão aparecer.","teste");return}
   if(d.fimteste!=null){notificar("Teste do Guarito",`Oi, ${NOME}! Os avisos estão funcionando.`,"teste");say("Mandei um aviso de teste. Olhe a barra de notificações.");return}
   if(d.fdmail!=null){diaMailErro="";diaMailBusca(true);return}
