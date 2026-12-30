@@ -1,0 +1,114 @@
+/* Guarito no computador: ver pc.js. Tudo aqui depende de html.pc e das classes .pcg (tela cheia) e .pcc (compacto). */
+#pcRail,#pcTabs,#pcDia{display:none}
+html.pc .app.pcg #pcRail{display:flex}
+html.pc .app.pcg.comdia #pcDia,html.pc .app.pcc #pcDia,html.pc .app.pcc #pcTabs{display:block}
+html.pc .app :is(.pcr,.pct,.dt,.de,.dm,.dc,.dh,.dmais){color:var(--ink);text-align:left;cursor:pointer}
+
+/* ---------- menu fixo ---------- */
+#pcRail{position:absolute;z-index:6;left:12px;top:var(--st);bottom:12px;width:var(--rw,204px);padding:8px;border-radius:26px;flex-direction:column;gap:2px;overflow:hidden auto;scrollbar-width:none}
+#pcRail::-webkit-scrollbar{display:none}
+.pcr{flex:none;display:flex;align-items:center;gap:10px;height:38px;padding:0 12px 0 6px;border-radius:19px;font-weight:500;font-size:14.5px;transition:background-color .2s}
+.ri{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+.ri svg{width:19px;height:19px}.ri img.logo{width:26px;height:26px;border-radius:9px}
+.pcr .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcr em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut)}
+.pcr:hover,.pct:hover{background-color:var(--card)}
+.pcr[aria-current],.pct[aria-current]{background-color:var(--field);font-weight:600}
+#pcRail hr{flex:none;width:calc(100% - 20px);height:1px;margin:6px 10px;border:0;background:var(--line)}
+#pcRail .rf{flex:1}
+.railfino #pcRail{padding:8px 6px}
+.railfino .pcr{justify-content:center;padding:0;width:48px;position:relative}
+.railfino .pcr .rn{display:none}
+.railfino .pcr em{position:absolute;right:3px;top:1px;font-size:10.5px;line-height:15px;min-width:15px;padding:0 4px;text-align:center;border-radius:8px;background:var(--pri);color:var(--prion);text-shadow:none}
+@media (max-height:660px){.pcr{height:33px}#pcRail hr{margin:3px 10px}}
+
+/* ---------- coluna Hoje ---------- */
+#pcDia{position:absolute;z-index:4;right:12px;top:var(--st);max-height:calc(100% - var(--st) - 12px);width:var(--dw,312px);border-radius:26px;overflow:hidden auto;scrollbar-width:none;transition:opacity .3s}
+html.pc .app.pcc #pcDia{max-height:none}
+#pcDia .din{padding:14px 12px 16px;display:flex;flex-direction:column;gap:18px}
+.ds{display:flex;flex-direction:column;gap:1px}
+.dh{display:flex;align-items:baseline;gap:8px;padding:2px 8px 6px;border-radius:10px}
+.dh b{flex:1;font-weight:600;font-size:16px;letter-spacing:-.01em}.dh small{font-size:12.5px;color:var(--mut)}
+.dh:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dt,.de,.dm,.dc{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 8px;border-radius:13px;font-size:14px;transition:background-color .15s}
+.dt:hover,.de:hover,.dm:hover,.dc:hover,.dmais:hover{background-color:var(--card)}
+.dt .bx{width:19px;height:19px;box-shadow:inset 0 0 0 1.7px color-mix(in srgb,var(--c) 75%,var(--ink))}
+.dt .bx svg{width:11px;height:11px}.dt:hover .bx svg{opacity:.7;transform:none;stroke:currentColor}
+#pcDia .tx{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
+.da,.atr{flex:none;font-size:12px;color:var(--mut)}.da{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atr{font-weight:600;color:color-mix(in srgb,var(--late) 70%,var(--ink))}
+.dq{flex:none;width:92px;font-size:12.5px;color:var(--mut)}.dq b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dm{flex-direction:column;align-items:stretch;gap:0;line-height:1.35}.dm b,.dm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm b{font-weight:600;font-size:13.5px}.dm span{font-size:13px;color:var(--mut)}
+.dc small{flex:none;font-size:12.5px;color:var(--mut)}.dc b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.dmais{align-self:flex-start;padding:6px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.dv{padding:4px 8px;font-size:14px;color:var(--mut)}
+
+/* ---------- tela cheia ---------- */
+html.pc .app.pcg.desk .sheet{left:auto;right:var(--sr);top:var(--st);bottom:82px;width:var(--pw);border-radius:28px;transform:translateX(calc(100% + var(--sr) + 40px))}
+html.pc .app.pcg.desk.open .sheet{transform:none}
+html.pc .app.pcg .dock{left:var(--dkx);bottom:12px;width:var(--dkw);max-width:none;transform:translateX(-50%)}
+html.pc .app.pcg :is(.menubtn,.menu,.calbtn,#helloChip,#helloDia){display:none}
+html.pc .app.pcg .top{left:var(--esq);padding:20px 20px 0 10px;right:calc(var(--panel) + 12px);opacity:1}
+html.pc .app.pcg .hello{left:var(--esq);right:calc(var(--panel) + 12px);opacity:1}
+html.pc .app.pcg .hello h1{font-size:clamp(28px,2.3vw,38px)}
+html.pc .app.pcg .hello p{font-size:16px}
+/* com uma tela aberta a saudação sai: fica o Guarito com o balão dele */
+html.pc .app.pcg.open .hello,html.pc .app.pcg.apertado .top{opacity:0;pointer-events:none}
+html.pc .app.pcg.open .hello *,html.pc .app.pcg.apertado .top *{pointer-events:none}
+/* o cenário se enquadra no palco: lua, sol e árvores não ficam atrás do menu nem da coluna */
+html.pc .app.pcg .c-luar .lua{translate:calc(var(--panel)*-1)}
+html.pc .app.pcg .cena .c:not(.c-bambu) .a1,html.pc .app.pcg .c-telhado :is(.sol,.a2){translate:calc(var(--esq) - 12px)}
+html.pc .app.pcg .cena .c:not(.c-bambu) .a2,html.pc .app.pcg .c-telhado .a1{translate:calc(var(--panel)*-1)}
+html.pc .app.pcg .c-telhado .a2{translate:calc(var(--esq) - 12px)}
+html.pc .app.pcg .cena :is(.arv,.lua){transition:translate .7s var(--soft),opacity .4s,bottom .7s var(--soft),top .7s var(--soft)}
+html.pc .app.pcg.apertado .cena :is(.arv,.lua),html.pc .app.pcc .cena :is(.arv,.lua,.sol,.nuv,.longe,.mesas,.serra,.casas,.feno,.capim){opacity:0!important}
+html.pc .app.pcg .upd{left:var(--cx)}
+/* o resumo é um baralho: cartão com forma de cartão, não da altura da tela */
+html.pc .app.pcg.resumo .sheet-in{justify-content:center}
+html.pc .app.pcg .deck{flex:0 1 500px!important}
+
+/* ---------- compacto ---------- */
+html.pc .app.pcc .top{display:none}
+html.pc .app.pcc .hello{left:116px;right:14px;top:var(--topo);height:var(--alto);padding:0;transform:none;text-align:left;display:flex;flex-direction:column;justify-content:center;opacity:1}
+html.pc .app.pcc .hello h1{font-size:23px}
+html.pc .app.pcc .hello p{margin:3px 0 0;font-size:14px;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px}
+html.pc .app.pcc .hello .hchip{display:none}
+html.pc .app.pcc .bubble{left:112px;right:12px;top:var(--topo);bottom:auto;max-width:none;width:max-content;max-width:calc(100% - 124px);padding:9px 14px;font-size:14px;text-align:left;transform:translateY(8px) scale(.94);transform-origin:0 50%;margin-top:14px}
+html.pc .app.pcc .bubble.show{transform:none}
+html.pc .app.pcc:has(.bubble.show) .hello{opacity:0;pointer-events:none}
+html.pc .app.pcc #items{opacity:0}
+html.pc .app.pcc #pcDia,html.pc .app.pcc .sheet{left:10px;right:10px;width:auto;top:var(--st);bottom:132px;border-radius:24px}
+html.pc .app.pcc.open #pcDia{opacity:0;pointer-events:none;visibility:hidden}
+html.pc .app.pcc .sheet{transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .4s var(--soft),opacity .2s,visibility .2s}
+html.pc .app.pcc.open .sheet{transform:none;opacity:1;visibility:visible}
+html.pc .app.pcc .sheet :is(.grab){display:none}html.pc .app.pcc .paws{display:none}
+html.pc .app.pcc #pcTabs{display:flex;position:absolute;z-index:6;left:10px;right:10px;bottom:78px;height:46px;padding:4px;border-radius:23px;gap:2px;justify-content:space-between}
+.pct{flex:1 1 38px;min-width:0;height:38px;padding:0 5px;border-radius:19px;display:flex;align-items:center;justify-content:center;gap:4px;transition:background-color .2s}
+.pct[aria-current]{flex:0 1 auto;padding:0 14px 0 7px}
+.pct b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct .ri i{position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+html.pc .app.pcc .dock{left:50%;bottom:12px;width:calc(100% - 20px);max-width:none;transform:translateX(-50%)}
+html.pc .app.pcc.open .ask{opacity:1;transform:none;pointer-events:auto}
+html.pc .app.pcc .deckfoot{padding-left:0}html.pc .app.pcc .deckfoot .nav{display:flex}
+html.pc .app.pcc .deck{min-height:0}
+@media (min-width:640px){html.pc .app.pcc #pcDia .din{display:block;column-count:2;column-gap:20px}html.pc .app.pcc .ds{break-inside:avoid;margin-bottom:18px}}
+
+/* ---------- medidas de computador dentro das folhas: mais perto, sem ficar apertado ---------- */
+html.pc .app:is(.pcg,.pcc) .sheet-in{padding:18px;gap:14px}
+html.pc .app.resumo:is(.pcg,.pcc) .sheet-in{padding:0}
+html.pc .app:is(.pcg,.pcc) .sh-head h2{font-size:22px}
+html.pc .app:is(.pcg,.pcc) .sh-head .ic{width:38px;height:38px;border-radius:13px}
+html.pc .app:is(.pcg,.pcc) .sh-head .hbtn{width:36px;height:36px}
+html.pc .app:is(.pcg,.pcc) .tasks{gap:6px}
+html.pc .app:is(.pcg,.pcc) .task{padding:9px 12px;border-radius:16px;font-size:14.5px}
+html.pc .app:is(.pcg,.pcc) .task .bx{width:21px;height:21px}
+html.pc .app:is(.pcg,.pcc) .ringrow{padding:10px 14px}
+html.pc .app:is(.pcg,.pcc) .ringrow svg{width:42px;height:42px}
+html.pc .app:is(.pcg,.pcc) .ringrow b{font-size:17px}
+html.pc .app:is(.pcg,.pcc) .menubtn,html.pc .app:is(.pcg,.pcc) .ask{height:54px}
+/* título de lista nunca fica sozinho no pé de uma coluna */
+html.pc .app.pcg.amplo .sheet-in.c2>.cols>.tasks{display:block}
+html.pc .app.pcg.amplo .sheet-in.c2>.cols>.tasks>*+*{margin-top:6px}
+html.pc .app.pcg.amplo .sheet-in.c2>.cols>.tasks>:is(.label,.diah){break-after:avoid;margin-bottom:8px}
+html.pc .app.pcg.decor .amplob{display:none}

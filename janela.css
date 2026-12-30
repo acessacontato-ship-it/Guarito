@@ -19,6 +19,12 @@
 .barra button:active{transform:scale(.92)}
 .barra .volta{display:none}
 .maximizada .barra .volta{display:block}.maximizada .barra .cresce{display:none}
+/* tela cheia ou compacto */
+.barra .bmodo{width:auto;margin-right:6px}
+.bmodo span{display:flex;align-items:center;gap:6px;padding:0 12px 0 9px}
+.bmodo em{font-style:normal;font-weight:600;font-size:12.5px}
+@media (min-width:880px){.bmodo .pcheia{display:none}}
+@media (max-width:879.9px){.bmodo .pcomp{display:none}}
 /* outra janela está na frente */
 .semFoco .barra :is(img,b,button){opacity:.62}
 /* vidro Cristal: botões em relevo, com a luz em dois cantos opostos, como os outros botões do app */
