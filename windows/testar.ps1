@@ -42,6 +42,13 @@ for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($x-3*$i,$y+3*$i)|Out-Null; Start-Sle
 $r=Ret; Clica ($r.Rt-80) ($r.T+27); Diz "maximizou"; Foto 3-maximizada
 $r=Ret; Clica ($r.Rt-80) ($r.T+27); Diz "restaurou"
 $r=Ret; Clica ($r.Rt-121) ($r.T+27); Diz "minimizou"; [W]::ShowWindow($h,9)|Out-Null; Start-Sleep 1; Diz "voltou"
+# os dois modos: compacto, mudar de lugar, tela cheia e compacto de novo no mesmo lugar
+$r=Ret; Clica ($r.Rt-180) ($r.T+27); Diz "compacto"; Foto 3b-compacto
+$r=Ret; $x=$r.L+90; $y=$r.T+27; [W]::SetCursorPos($x,$y)|Out-Null; Start-Sleep -m 200; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 500
+for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($x-8*$i,$y+1*$i)|Out-Null; Start-Sleep -m 40 }
+[W]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep 1; Diz "compacto arrastado"
+$r=Ret; Clica ($r.Rt-180) ($r.T+27); Diz "tela cheia"; Foto 3c-tela-cheia
+$r=Ret; Clica ($r.Rt-180) ($r.T+27); Diz "compacto de novo"
 # puxar a beirada para mudar o tamanho
 $r=Ret; [W]::SetCursorPos($r.Rt-6,$r.T+400)|Out-Null; Start-Sleep -m 200; [W]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -m 300
 for($i=1;$i -le 10;$i++){ [W]::SetCursorPos($r.Rt-6-20*$i,$r.T+400)|Out-Null; Start-Sleep -m 40 }
