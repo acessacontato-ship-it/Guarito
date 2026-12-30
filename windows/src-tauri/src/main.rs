@@ -13,6 +13,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::webview::PageLoadEvent;
 use tauri::{
     AppHandle, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, WindowEvent,
@@ -53,6 +54,10 @@ struct Estado {
     /// onde a bolinha fechada estava quando o painel abriu (para voltar ao mesmo lugar)
     volta: Mutex<Option<PhysicalPosition<i32>>>,
     mexeu: AtomicU64,
+    /// a página já desenhou a barra da janela (sem isso, volta a moldura do Windows)
+    barra: AtomicBool,
+    /// conta os carregamentos da janela principal
+    carga: AtomicU64,
 }
 
 fn arquivo_config(app: &AppHandle) -> Option<std::path::PathBuf> {
@@ -77,7 +82,7 @@ fn gravar_config(app: &AppHandle) {
 
 fn script_inicial(janela: &str) -> String {
     format!(
-        "window.__gWin={{casca:{},janela:{},bola:{}}};",
+        "window.__gWin={{casca:{},janela:{},bola:{},barra:true}};",
         serde_json::to_string(CASCA).unwrap(),
         serde_json::to_string(janela).unwrap(),
         BOLA
@@ -92,7 +97,14 @@ fn criar_principal(app: &AppHandle, visivel: bool) -> tauri::Result<WebviewWindo
         .inner_size(1180.0, 800.0)
         .min_inner_size(380.0, 560.0)
         .center()
+        // sem a moldura do Windows: a barra de vidro (arrastar, minimizar, maximizar, fechar) é desenhada pela página
+        .decorations(false)
         .visible(visivel)
+        .on_page_load(|w, p| {
+            if p.event() == PageLoadEvent::Started {
+                esperar_barra(&w);
+            }
+        })
         .initialization_script(script_inicial("principal"))
         .build()?;
     let w2 = w.clone();
@@ -104,6 +116,23 @@ fn criar_principal(app: &AppHandle, visivel: bool) -> tauri::Result<WebviewWindo
         }
     });
     Ok(w)
+}
+
+/// Se a página não desenhar a barra em alguns segundos (sem internet, versão antiga guardada, erro),
+/// devolve a moldura do Windows: a janela nunca fica sem como mover ou fechar.
+fn esperar_barra(w: &WebviewWindow) {
+    let app = w.app_handle().clone();
+    let est = app.state::<Estado>();
+    est.barra.store(false, Ordering::SeqCst);
+    let n = est.carga.fetch_add(1, Ordering::SeqCst) + 1;
+    let (w, app2) = (w.clone(), app.clone());
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_secs(8));
+        let est = app2.state::<Estado>();
+        if est.carga.load(Ordering::SeqCst) == n && !est.barra.load(Ordering::SeqCst) {
+            let _ = w.set_decorations(true);
+        }
+    });
 }
 
 fn mostrar_principal(app: &AppHandle, area: Option<String>) {
@@ -358,6 +387,33 @@ fn bolinha_arrastar(window: WebviewWindow) -> Result<(), String> {
     window.start_dragging().map_err(|e| e.to_string())
 }
 
+/// Botões da barra de vidro da janela principal. Devolve se a janela está maximizada.
+#[tauri::command]
+fn janela(app: AppHandle, window: WebviewWindow, acao: String) -> Result<bool, String> {
+    if window.label() != "principal" {
+        return Err("só na janela principal".into());
+    }
+    let cheia = window.is_maximized().unwrap_or(false);
+    match acao.as_str() {
+        "pronta" => {
+            app.state::<Estado>().barra.store(true, Ordering::SeqCst);
+            if window.is_decorated().unwrap_or(false) {
+                window.set_decorations(false).map_err(|e| e.to_string())?;
+            }
+        }
+        "arrastar" => window.start_dragging().map_err(|e| e.to_string())?,
+        "minimizar" => window.minimize().map_err(|e| e.to_string())?,
+        "maximizar" => {
+            if cheia { window.unmaximize() } else { window.maximize() }.map_err(|e| e.to_string())?;
+            return Ok(!cheia);
+        }
+        // fechar só esconde: o Guarito continua ligado perto do relógio
+        "fechar" => window.hide().map_err(|e| e.to_string())?,
+        _ => {}
+    }
+    Ok(cheia)
+}
+
 #[tauri::command]
 fn bolinha_mostrar(app: AppHandle, ligar: bool) {
     if ligar {
@@ -544,7 +600,8 @@ fn main() {
             ditado_windows,
             config_ler,
             config_definir,
-            atualizar_agora
+            atualizar_agora,
+            janela
         ])
         .setup(move |app| {
             let h = app.handle().clone();
@@ -559,6 +616,8 @@ fn main() {
                 aberta: AtomicBool::new(false),
                 volta: Mutex::new(None),
                 mexeu: AtomicU64::new(0),
+                barra: AtomicBool::new(false),
+                carga: AtomicU64::new(0),
             });
             app.manage(atualiza::Atualiza::default());
             if primeira {

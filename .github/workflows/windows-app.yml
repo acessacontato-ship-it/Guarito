@@ -34,6 +34,14 @@ jobs:
         with:
           name: Guarito-Windows
           path: saida/Guarito-Windows.exe
+      - name: Abrir de verdade e fotografar a janela (só fora da main)
+        if: github.ref != 'refs/heads/main'
+        shell: pwsh
+        continue-on-error: true
+        run: ./windows/testar.ps1
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with: { name: capturas, path: capturas }
       - name: Publicar na página de downloads (só na main)
         if: github.ref == 'refs/heads/main'
         shell: pwsh
