@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-5"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1320,7 +1320,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .eqvoa{position:absolute;z-index:61;pointer-events:none;will-change:transform}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eqb{background:radial-gradient(circle at 50% 30%,#3a3560,color-mix(in srgb,var(--bc,#ffd6e6) 30%,#221d40))}}
 </style>
-<link rel="stylesheet" href="vidro.css"><link rel="stylesheet" href="janela.css"><script src="vidro.js"></script>
+<link rel="stylesheet" href="vidro.css"><link rel="stylesheet" href="janela.css"><link rel="stylesheet" href="pc.css"><script src="vidro.js"></script><script src="pc.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <radialGradient id="gDark" cx=".34" cy=".28" r=".95"><stop offset="0" stop-color="#4f4de6"/><stop offset=".42" stop-color="#27239f"/><stop offset="1" stop-color="#130f52"/></radialGradient>
   <radialGradient id="gHead" cx=".36" cy=".32" r=".82"><stop offset="0" stop-color="#f4fffb"/><stop offset=".3" stop-color="#c4f8ee"/><stop offset=".58" stop-color="#b5cffe"/><stop offset=".82" stop-color="#d6b8f8"/><stop offset="1" stop-color="#ff9fd0"/></radialGradient>
@@ -1813,12 +1813,12 @@ function setState(s,ms){clearTimeout(stateTimer);cur=s;paint();if(ms)stateTimer=
 function flag(f,on){if(flags.has(f)===!!on)return;on?flags.add(f):flags.delete(f);paint()}
 
 function target(){
-  if(window.__gBolinha) return{x:0,y:.445*G.S,s:1};
+  if(window.__gBolinha||G.fixo) return{x:0,y:.445*G.S,s:1};
   if(isPeek()){const w=Math.min(G.mini?104:216,G.W*.56);return{x:G.W/2-G.cx,y:G.sheetTop+w*.07+8-G.cy,s:w/(G.S*.75)}}
   return{x:spot/400*G.S,y:.445*G.S,s:1}}
 function placeBubble(t=target()){
   const h=G.S*.75*t.s, bw=bubble.offsetWidth||240, max=G.W-G.panel-bw/2-12;
-  bubble.style.setProperty("--bx",Math.max(bw/2+12,Math.min(max,G.cx+t.x))+"px");
+  bubble.style.setProperty("--bx",Math.max((G.esq||0)+bw/2+12,Math.min(max,G.cx+t.x))+"px");
   const acc=Math.max({ufj:50,email:30,guara:24,pessoal:10,acessa:8}[J(openArea)]||0,BICHOS[avatar].alto||0)*h/300;
   bubble.style.setProperty("--by",Math.max((bubble.offsetHeight||44)+8+BARRA,G.cy+t.y-h*.557-(acc?6:14)-acc)+"px")}
 function placeMascot(dur=.8,ease="var(--soft)"){
@@ -1834,10 +1834,10 @@ function pickZoom(){const w=innerWidth,h=innerHeight,m=Math.min(w,h),touch=match
     if(h>=620) z=Math.min(z,h/620);                 // o zoom não pode encolher a altura a ponto de virar modo compacto
     if(w>=760&&w>h*.85) z=Math.min(z,w/760);        // tablet deitado e dobrável aberto: sobra largura para o painel ao lado
     return Math.max(1,Math.round(z*100)/100)}
-  if(!touch&&w>=1700&&h>=950) return 1.15;
-  return 1}
+    return 1}
 function layout(dur=.8){
   if(window.__gBolinha){layoutBola(dur);return}
+  if(window.PC&&PC.layout(dur)) return;                 // computador: tela cheia ou compacto (pc.js)
   const z=pickZoom(); if(z!==Z){Z=z;app.style.zoom=z===1?"":z}
   const W=app.clientWidth,H=app.clientHeight,desk=W>=920||(W>=740&&W>H*.85),mini=H<580;
   // tela larga: o painel ocupa mais da metade; com "Guarito no cantinho" (amplo) ele ocupa quase tudo e o Guarito fica numa faixa à esquerda
@@ -1867,9 +1867,9 @@ function layout(dur=.8){
 /* voo dos personagens de asa: sai do chão, dá uma volta pela tela e pousa no mesmo lugar */
 let vooAlt=0, vooRaf=0;
 function voar(){
-  if(window.__gBolinha) return false;
+  if(window.__gBolinha||G.fixo) return false;
   if(vooRaf||bReduce||!BICHOS[avatar].wing||openArea||dragging||flipOpen||flags.has("walking")||cur==="sleep"||bubble.classList.contains("show")) return false;
-  const t0=performance.now(), dur=5400, x0=spot/400*G.S, lim=Math.max(0,(G.W-G.panel)/2-G.S*.36), A=Math.min(lim,G.S*.5)*(Math.random()<.5?-1:1);
+  const t0=performance.now(), dur=5400, x0=spot/400*G.S, lim=Math.max(0,(G.meia??(G.W-G.panel)/2)-G.S*.36), A=Math.min(lim,G.S*.5)*(Math.random()<.5?-1:1);
   const H=Math.max(36,Math.min(G.S*.62,G.cy+.445*G.S-G.S*.62-64));
   clearTimeout(walkT); flag("fly",true); flag("voando",true); app.classList.add("voa");
   const fim=corta=>{cancelAnimationFrame(vooRaf);vooRaf=0;vooAlt=0;flag("fly",false);flag("voando",false);app.classList.remove("voa");placeMascot(corta?.55:.2);if(!corta)B.kick(1.2)};
@@ -1882,9 +1882,9 @@ function voar(){
   vooRaf=requestAnimationFrame(passo); return true}
 let walkT;
 function walkTo(u,cb){
-  if(window.__gBolinha){cb&&cb();return}
+  if(window.__gBolinha||G.fixo){cb&&cb();return}
   if(isPeek()){cb&&cb();return}
-  const lim=Math.max(0,((G.W-G.panel)/2-G.S*.3)/G.S*400); u=Math.max(-lim,Math.min(lim,u));
+  const lim=Math.max(0,((G.meia??(G.W-G.panel)/2)-G.S*.3)/G.S*400); u=Math.max(-lim,Math.min(lim,u));
   const d=Math.abs(u-spot); if(d<8){cb&&cb();return}
   clearTimeout(walkT);clearTimeout(walkT2);
   if(d<46){spot=u;placeMascot(.7);walkT=setTimeout(()=>cb&&cb(),700);return}   // menos de um passo: só se ajeita, sentado
@@ -2055,6 +2055,7 @@ function renderDock(){
     if(k==="dia"){const f=tasks.filter(t=>!t.d&&noDia(t,0)).length;b.querySelector("small").textContent=f?`${f} para fazer`:"";return}
     b.querySelector("small").textContent=k==="equipe"?(n?plural(n,"cartinha","cartinhas"):window.__eqAqui?`${window.__eqAqui} por aqui`:""):k==="contas"&&n?`${n} vencendo`:k==="email"&&n?`${n} novo${n!==1?"s":""}`:AREAS[k]&&n?`${n} prazo${n!==1?"s":""}`:""});
   $("#menuBtn .badge").hidden=!any;
+  if(window.PC) PC.pinta();
   renderHello();
 }
 function toggleMenu(on=!app.classList.contains("menu-open")){if(on&&!app.classList.contains("menu-open")&&!openArea)som("toque");app.classList.toggle("menu-open",on);$("#menuBtn").setAttribute("aria-expanded",String(on));
@@ -4515,18 +4516,18 @@ if(real) fluxoCarregar();
 const ID="2026-12-15",CH="guarito-novidades";
 const P=[
  {t:"Tem novidade no Guarito!",x:"Vou te mostrar rapidinho o que chegou. Leva meio minuto."},
- {t:"Tudo começa aqui",x:"Este botão abre o menu com todas as telas do app.",el:"#menuBtn"},
- {t:"Equipe e cartinhas",x:"Veja quem da equipe está por aqui, o que cada um está ouvindo, e mande cartinhas para os colegas. O personagem de quem mandou entrega pulando!",el:'.mi[data-open="equipe"]',menu:1},
- {t:"Música com o Spotify",x:"Conecte o seu Spotify e é só pedir: “Guarito, toca algo calmo”. A equipe vê o que você está ouvindo.",el:'.mi[data-open="musica"]',menu:1},
+ {t:"Tudo começa aqui",x:"Por aqui você abre todas as telas do app.",el:"#menuBtn,#pcRail"},
+ {t:"Equipe e cartinhas",x:"Veja quem da equipe está por aqui, o que cada um está ouvindo, e mande cartinhas para os colegas. O personagem de quem mandou entrega pulando!",el:'.mi[data-open="equipe"],.pcr[data-open="equipe"]',menu:1},
+ {t:"Música com o Spotify",x:"Conecte o seu Spotify e é só pedir: “Guarito, toca algo calmo”. A equipe vê o que você está ouvindo.",el:'.mi[data-open="musica"],.pcr[data-open="musica"]',menu:1},
  {t:"Personagens novos",x:"Chegaram a Estrelinha, o Morcego aurora, o Gato galáxia e o Panda da lua, todos com brilho. Troque em Ajustes, na aparência.",el:"#scene",sq:1},
  {t:"Pode falar comigo",x:"Escreva aqui ou toque no microfone. Eu cuido de agenda, e-mails, prazos e lembretes.",el:"#chatForm"}];
 let i=0,box;
 const menuAberto=()=>$("#menuBtn").getAttribute("aria-expanded")==="true";
-function poe(){const p=P[i];if(p.menu&&!menuAberto())$("#menuBtn").click();if(!p.menu&&menuAberto())$("#menuBtn").click();
+function poe(){const p=P[i];if(p.menu&&!menuAberto()&&$("#menuBtn").offsetWidth)$("#menuBtn").click();if(!p.menu&&menuAberto())$("#menuBtn").click();
  box.querySelector(".tc").outerHTML=`<div class="tc" role="dialog" aria-live="polite"><b>${p.t}</b>${p.x}<div class="tb"><button class="tp">${i?"Voltar":"Pular"}</button><span class="tdots">${P.map((_,j)=>`<i class="${j===i?"a":""}"></i>`).join("")}</span><button class="tn">${i===P.length-1?"Entendi!":"Próximo"}</button></div></div>`;
  box.querySelector(".tn").onclick=()=>{i<P.length-1?(i++,poe()):fim()};box.querySelector(".tp").onclick=()=>{i?(i--,poe()):fim()};
  setTimeout(mira,p.menu?380:30);try{flag("talking",true);setTimeout(()=>flag("talking",false),1600)}catch(e){}}
-function mira(){const p=P[i],e=p.el&&document.querySelector(p.el),r=e&&e.getBoundingClientRect();
+function mira(){const p=P[i],e=p.el&&[...document.querySelectorAll(p.el)].find(x=>x.getBoundingClientRect().width),r=e&&e.getBoundingClientRect();
  if(!r||!r.width){box.classList.add("sem");return}box.classList.remove("sem");
  const pad=p.sq?-10:6,R=box.querySelector(".tr"),D=box.querySelector(".td");
  Object.assign(R.style,{left:r.left-pad+"px",top:r.top-pad+"px",width:r.width+2*pad+"px",height:r.height+2*pad+"px",borderRadius:p.sq?"40%":"999px"});

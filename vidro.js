@@ -44,7 +44,7 @@ function caixaCena(){
 /* ---------- letra branca ou escura ---------- */
 // as mesmas transparências de vidro.css, somadas ao branco escolhido (--vb)
 var VEU={barra:function(v){return v*.6},folha:function(v){return .02+v*.88},cartao:function(v){return .08+v*.86}}, REFORCO=1.1;
-var SOLTOS="#today,.calbtn,.eqfaixa,.hchip.glass,.upd,.decobar,.menubtn,.ask,.barra", marcados=new Set(), parado=true, quadro=0, espera=0, ultima=0;
+var SOLTOS="#today,.calbtn,.eqfaixa,.hchip.glass,.upd,.decobar,.menubtn,.ask,.barra,.pcr,.pct", marcados=new Set(), parado=true, quadro=0, espera=0, ultima=0;
 // desce até blocos baixos, porque uma folha alta passa por mais de uma cor do cenário
 function blocos(el,fora){
   for(var i=0;i<el.children.length;i++){var k=el.children[i];
@@ -62,6 +62,7 @@ function confere(){
   // em telas grandes e tablets o app inteiro é ampliado (zoom): as medidas voltam para a escala dele
   var quadroApp=app.getBoundingClientRect(),z=quadroApp.height/H||1,lista=[],ab=app.classList.contains("open"),dy=0;
   document.querySelectorAll(SOLTOS).forEach(function(e){var r=e.getBoundingClientRect();if(r.width)lista.push([e,r,e.id==="today"?0:VEU.barra(vb),0])});
+  var hoje=document.getElementById("pcDia");if(hoje&&hoje.offsetWidth&&getComputedStyle(hoje).visibility!=="hidden")blocos(hoje,[]).forEach(function(p){lista.push([p[0],p[1],VEU.folha(vb),0])});
   if(ab){
     // a folha entra deslizando: vale o lugar onde ela vai parar
     dy=(folha.getBoundingClientRect().top-quadroApp.top)/z-folha.offsetTop;
