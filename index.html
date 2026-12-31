@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-6"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="guarito-versao" content="2026.12.30-7"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.scdn.co https://*.scdn.co https://*.spotifycdn.com; font-src 'self' data:; connect-src 'self' https://us-central1-escala--velha-joana.cloudfunctions.net https://us-central1-fluxo-guara.cloudfunctions.net http://ipc.localhost ipc:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#fff8fb"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png"><link rel="stylesheet" href="fonts.css"><style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
 (function(){var N=window.GuaritoNative;if(!N)return;
 var L={partial:[],final:[],state:[]},pend=null;
@@ -1095,7 +1095,7 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--in
 .fdam{display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:600}.fdam span{flex:1}
 .fdhora{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:600;font-size:14.5px}
 .fdhora input{height:40px;padding:0 12px;border:0;border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--edge2)}
-.fdsub2{margin-top:10px}.avconf{display:block;margin-top:8px;font-weight:600}.avconf.parado{color:#b4532a}.empty.fdvazio{padding:10px;font-size:13px}
+.segmail button{flex:1 1 auto;font-size:clamp(12px,3.4vw,15px)}.crivo{margin-top:12px}.fdsub2{margin-top:10px}.avconf{display:block;margin-top:8px;font-weight:600}.avconf.parado{color:#b4532a}.empty.fdvazio{padding:10px;font-size:13px}
 #fimCard .chave,#avisosCard .chave{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.fdrow{animation:none}}
 
@@ -2003,6 +2003,10 @@ function compras(){const by=new Map();
     const k=x.loja+"|"+(x.pedido||x.item||m.subj), o=by.get(k);
     if(!o||(m.ts||0)>(o.m.ts||0)||(!m.ts&&!o.m.ts&&FORD[x.fase]>FORD[o.x.fase]&&x.fase!=="confirmado")) by.set(k,{m,x,i})});
   return [...by.values()].sort((a,b)=>FORD[a.x.fase]-FORD[b.x.fase]||a.i-b.i)}
+// propaganda e e-mail de lista ficam numa aba à parte e não entram em contagem, resumo nem aviso
+const ehPromo=m=>!!m.gid&&GResumo.propaganda({de:m.from,end:m.end,assunto:m.subj,corpo:m.body,lbl:m.lbl,lista:m.lista},FIM);
+const bons=()=>mails.filter(m=>!ehPromo(m));
+const porQue=m=>m.gid?GResumo.importante({de:m.from,end:m.end,assunto:m.subj,corpo:m.body,lbl:m.lbl,lista:m.lista},FIM):"";
 const avisos=()=>mails.filter(m=>{const x=lerEmail(m);return x&&x.kind==="aviso"&&!m.got});
 const compraNome=c=>c.x.item||`Pedido ${c.x.loja}`;
 const dueTxt=d=>d<0?(d===-1?"venceu ontem":`venceu há ${-d} dias`):d===0?"vence hoje":d===1?"vence amanhã":d<7?"vence "+at(d).toLocaleDateString("pt-BR",{weekday:"long"}):`vence em ${d} dias`;
@@ -2048,7 +2052,7 @@ function renderMenu(){
 function menuCabe(){const n=$("#menu").children.length, H=app.clientHeight-BARRA; app.classList.toggle("muito",!!H&&n*(app.classList.contains("narrow")?52:58)+96>H);
   app.style.setProperty("--mih",Math.max(28,Math.min(38,Math.floor((H-78)/Math.ceil(n/2))-5))+"px")}
 renderMenu();
-function badgeN(k){return k==="resumo"||k==="dia"?0:k==="equipe"?(window.__eqN||0):k==="email"?mails.filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
+function badgeN(k){return k==="resumo"||k==="dia"?0:k==="equipe"?(window.__eqN||0):k==="email"?bons().filter(m=>m.isNew&&m.unread).length:k==="contas"?billsDue().filter(x=>x.due<=1).length+compras().filter(c=>c.x.urgente&&c.m.unread).length:AREAS[k]?tasks.filter(t=>t.a===k&&!t.d&&t.due!=null&&t.due<=1).length:0}
 function renderDock(){
   let any=0;
   document.querySelectorAll(".mi").forEach(b=>{const k=b.dataset.open; if(!k)return; b.setAttribute("aria-current",String(openArea===k));
@@ -2067,7 +2071,7 @@ $("#menuBtn").addEventListener("click",e=>{e.stopPropagation();toggleMenu()});
 $("#scrim").addEventListener("click",()=>toggleMenu(false));
 
 /* ---------- folhas ---------- */
-let calView="semana", mailFilter="todos", mailConta="todas", openMail=null, draftBusy=false;   // mailConta: "todas" ou a conta escolhida no filtro
+let calView="semana", mailFilter="principais", mailConta="todas", openMail=null, draftBusy=false;   // mailConta: "todas" ou a conta escolhida no filtro
 try{mailConta=localStorage.getItem("guarito5-mconta-"+(eu?eu.usuario:""))||"todas"}catch(e){}
 const NOVOKEY="guarito5-novos-"+(eu?eu.usuario:"");
 let novos=[], openNovo=null, novoBusy=false; try{const n=JSON.parse(localStorage.getItem(NOVOKEY)||"[]"); if(Array.isArray(n)) novos=n.filter(x=>x&&x.id)}catch(e){}
@@ -2093,7 +2097,7 @@ function openSheet(k){
   else if(k==="agenda") say("Anotando tudo no calendário.");
   else if(k==="resumo"){hush();gaze(0,1)}
   else if(k==="contas"){const v=billsDue().filter(x=>x.due<=7);say(v.length?`${v.length} conta${v.length!==1?"s":""} vencendo nos próximos 7 dias.`:"Nenhuma conta vencendo esta semana.")}
-  else if(k==="email"){const u=mails.filter(m=>m.unread).length; if(real&&!gcontas.length)say("Conecte uma conta do Gmail para eu ler os seus e-mails.");else say(`${u} e-mail${u!==1?"s":""} sem ler.`); if(real)lerGmail(60000)}
+  else if(k==="email"){const u=bons().filter(m=>m.unread).length; if(real&&!gcontas.length)say("Conecte uma conta do Gmail para eu ler os seus e-mails.");else say(`${u} e-mail${u!==1?"s":""} sem ler.`); if(real)lerGmail(60000)}
   else if(k==="ajustes") hush();
   else if(k==="musica"){const t=spAgora&&!spAgora.nada&&spAgora.tocando?spAgora:null; say(!spEst||!spEst.conectado?"Conecte o seu Spotify e é só pedir música.":t?`Tocando “${esc(t.titulo)}”.`:"O que vamos ouvir?",6000); if(spEst&&spEst.conectado)spLer(1500); else spEstado()}
   else if(k==="fimdia"){const r=fimDados();setState("cheer",1100);say(r.pendentes.length?`${plural(r.feitas.length,"tarefa feita","tarefas feitas")} hoje. O que ficou, dá para passar para amanhã.`:r.feitas.length?"Tudo feito hoje. Que dia!":"Aqui está o seu dia.",8000);diaMailBusca(false)}
@@ -2405,7 +2409,7 @@ function cards(){
     out.push({id:"pend",c:"pessoal",ic:"check",title:"Pendências abertas",
     text:`${plural(tot,"tarefa aberta","tarefas abertas")} entre ${joinE(ar.map(x=>AREAS[x.k].name))}. A próxima é “${top.nx.t}”.`,
     rows:ar.map(x=>({b:AREAS[x.k].name,em:`${x.n} aberta${x.n!==1?"s":""}`,d:`var(--${x.k})`})),cta:`Abrir ${AREAS[top.k].name}`,open:top.k})}
-  const nm=mails.filter(m=>m.unread);
+  const nm=bons().filter(m=>m.unread);
   if(nm.length){const by=Object.keys(ACCTS).map(k=>({k,n:nm.filter(m=>m.a===k).length})).filter(x=>x.n);
     out.push({id:"mail",c:"email",ic:"email",title:"E-mails esperando",
     text:`${plural(nm.length,"e-mail sem ler","e-mails sem ler")}. Se quiser, eu já rascunho as respostas.`,
@@ -2479,7 +2483,7 @@ function renderContas(box){
   <div class="bills">${billFilter==="compras"?(cps.map(compraRow).join("")||`<div class="empty">Nenhuma compra a caminho. Quando chegar um e-mail de pedido ou de entrega, ela aparece aqui.</div>`):list.map(billRow).join("")||`<div class="empty">${billFilter==="pagas"?"Nenhuma conta paga ainda.":"Nada por aqui."}</div>`}</div>
   <div class="notes cardy" id="billBox"><span class="nic bol">${IC.contas}</span><div><b>Trazer um boleto</b><small>Compartilhe a foto ou o PDF de um boleto que chegou por WhatsApp ou papel.</small></div>
     <input type="file" id="billFile" accept="image/*,application/pdf"><label for="billFile">Enviar boleto</label></div>
-  <div class="note">${real?"Envie a foto ou o PDF de um boleto e eu leio o valor, o vencimento e o código. Quando os e-mails forem conectados, as contas e compras que chegarem por e-mail entram aqui sozinhas. O pagamento continua sendo feito no app do banco.":"Contas e compras de exemplo. Para guardar as suas de verdade, vá em Ajustes. O pagamento continua sendo feito no app do banco."}</div>`;
+  <div class="note">${real?"Envie a foto ou o PDF de um boleto e eu leio o valor, o vencimento e o código. Com o Gmail conectado, os boletos e as compras que chegam por e-mail entram aqui sozinhos. Confira o valor e a data antes de pagar. O pagamento continua sendo feito no app do banco.":"Contas e compras de exemplo. Para guardar as suas de verdade, vá em Ajustes. O pagamento continua sendo feito no app do banco."}</div>`;
 }
 function copyText(t){try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
   try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}catch(e){}}
@@ -2515,19 +2519,19 @@ function renderMail(box){
   if(openNovo!=null&&novos.some(x=>x.id===openNovo)) return renderNovo(box);
   openNovo=null;
   if(mailConta!=="todas"&&!ACCTS[mailConta]) mailConta="todas";
-  const daConta=mails.filter(m=>mailConta==="todas"||m.a===mailConta), list=daConta.filter(m=>mailFilter!=="naolidos"||m.unread);
-  const unread=mails.filter(m=>m.unread).length, hoje=mails.filter(m=>m.isNew).length, drafts=mails.filter(m=>m.draft&&!m.replied).length;
+  const daConta=mails.filter(m=>mailConta==="todas"||m.a===mailConta), promo=daConta.filter(ehPromo), certos=daConta.filter(m=>!ehPromo(m)), sel=mailFilter==="promo"?promo:mailFilter==="importantes"?certos.filter(porQue):certos.filter(m=>mailFilter!=="naolidos"||m.unread), list=sel;
+  const unread=bons().filter(m=>m.unread).length, hoje=bons().filter(m=>m.isNew).length, drafts=mails.filter(m=>m.draft&&!m.replied).length;
   box.innerHTML=head("email","E-mails",`${unread} sem ler · ${hoje} chegaram hoje${drafts?` · ${drafts} rascunho${drafts!==1?"s":""}`:""}`)+
-  `<div class="mcontas" role="group" aria-label="Mostrar e-mails de"${Object.keys(ACCTS).length<2?" hidden":""}><button class="mconta" data-mconta="todas" aria-pressed="${mailConta==="todas"}">Todas${unread?`<em>${unread}</em>`:""}</button>${Object.entries(ACCTS).map(([k,a])=>{const u=mails.filter(m=>m.a===k&&m.unread).length;
+  `<div class="mcontas" role="group" aria-label="Mostrar e-mails de"${Object.keys(ACCTS).length<2?" hidden":""}><button class="mconta" data-mconta="todas" aria-pressed="${mailConta==="todas"}">Todas${unread?`<em>${unread}</em>`:""}</button>${Object.entries(ACCTS).map(([k,a])=>{const u=bons().filter(m=>m.a===k&&m.unread).length;
     return `<button class="mconta" style="--c:var(--${k})" data-mconta="${k}" aria-pressed="${mailConta===k}" title="${esc(a.addr)}"><i></i>${esc(a.name)}${u?`<em>${u}</em>`:""}</button>`}).join("")}</div>
   ${mailConta!=="todas"?`<div class="mde">Mostrando só ${esc(ACCTS[mailConta].addr)}</div>`:""}
   ${real?`<div class="novob"><button class="btn" data-novo>${IC.send}Escrever e-mail</button></div>
   ${novos.length?`<div class="mails"><span class="label" style="margin:2px 4px 0">E-mails que você está escrevendo</span>${novos.map(n=>`<button class="mail rasc" data-novoabrir="${n.id}"><span class="av">${IC.send}</span><span class="who">${esc(n.para||"Sem destinatário")}</span><span class="when">rascunho</span><span class="subj">${esc(n.assunto||n.corpo.slice(0,60)||"Sem assunto")}</span></button>`).join("")}</div>`:""}`:""}
-  <div class="seg" role="group" aria-label="Filtro"><button data-mf="todos" aria-pressed="${mailFilter!=="naolidos"}">Todos</button><button data-mf="naolidos" aria-pressed="${mailFilter==="naolidos"}">Não lidos</button></div>
+  <div class="seg segmail" role="group" aria-label="Filtro">${[["principais","Principais"],["importantes","Importantes"],["naolidos","Não lidos"],["promo","Propaganda"]].map(([k,t])=>`<button data-mf="${k}" aria-pressed="${mailFilter===k}">${t}</button>`).join("")}</div>
   <div class="mails">${list.map(m=>`<button class="mail${m.unread?" unread":""}" style="--c:var(--${m.a})" data-mail="${m.id}">
     <span class="av">${esc(m.from.charAt(0))}</span>
     <span class="who">${esc(m.from)}</span><span class="when">${m.replied?"respondido":m.draft?"rascunho":esc(m.when)}</span>
-    <span class="subj">${esc(m.subj)}</span>${(x=>!x?"":x.kind==="compra"?`<span class="tag"${x.cls==="late"?' style="--tc:var(--late)"':""}>Compra · ${esc(x.faseTxt)}</span>`:`<span class="tag" style="--tc:var(--late)">${esc(x.titulo)}</span>`)(lerEmail(m))}</button>`).join("")||`<div class="empty">Nenhum e-mail aqui.</div>`}</div>
+    <span class="subj">${esc(m.subj)}</span>${(x=>!x?"":x.kind==="compra"?`<span class="tag"${x.cls==="late"?' style="--tc:var(--late)"':""}>Compra · ${esc(x.faseTxt)}</span>`:`<span class="tag" style="--tc:var(--late)">${esc(x.titulo)}</span>`)(lerEmail(m)||(porQue(m)==="Conta a pagar"?{titulo:"Conta a pagar"}:null))}</button>`).join("")||`<div class="empty">${mailFilter==="importantes"?"Nada importante esperando.":"Nenhum e-mail aqui."}</div>`}</div>
   <div class="conn cardy"><span class="label" style="margin:0">Contas de e-mail</span>
     ${real?contasGmail():Object.entries(ACCTS).map(([k,a])=>`<div class="cr" style="--c:var(--${k})"><i></i><div><b>${a.name}</b><span>${a.addr} · exemplo</span></div></div>`).join("")+
     `<small>As mensagens que aparecem aqui são exemplos. Entrando na sua conta do Guarito, você conecta os seus e-mails do Gmail, só para leitura. Nenhuma senha passa pelo Guarito.</small>`}</div>`;
@@ -2600,12 +2604,21 @@ async function resumirMail(m){
     if(t){m.res={t,p};guardarMails()} else resErro[m.id]=""}
   catch(err){resErro[m.id]=ERRO_RES[err&&err.code]||""}
   resBusy.delete(m.id); pintaRes(m)}
+// ensinar o filtro: vale para tudo o que vier deste remetente, em todos os aparelhos da pessoa
+function crivoMail(m){const eh=l=>FIM[l].includes(m.end), vip=eh("vip"), mudo=eh("mudos");
+  return `<div class="cardy aj crivo"><span class="label">E-mails deste remetente</span><small>${vip?"Você marcou como importante: eu sempre aviso.":mudo?"Você mandou para Propaganda: eu não aviso.":porQue(m)?"Este parece importante: "+esc(porQue(m).replace(/^./,c=>c.toLowerCase()))+".":ehPromo(m)?"Este parece propaganda.":"Este fica em Principais, sem aviso no celular."}</small>
+    <div class="btns"><button class="btn" data-crivo="vip" aria-pressed="${vip}">${vip?"Desmarcar importante":"É importante"}</button><button class="btn" data-crivo="mudos" aria-pressed="${mudo}">${mudo?"Tirar de Propaganda":"É propaganda"}</button></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-crivo]"), m=b&&mails.find(x=>x.id===openMail); if(!m||!m.end)return;
+  const k=b.dataset.crivo, o=k==="vip"?"mudos":"vip", tinha=FIM[k].includes(m.end);
+  mudaFim(c=>{c[o]=c[o].filter(x=>x!==m.end); c[k]=c[k].filter(x=>x!==m.end); if(!tinha)c[k]=[m.end,...c[k]]});
+  say(tinha?"Tudo bem, voltei ao normal com este remetente.":k==="vip"?`Combinado: e-mail de ${esc(m.from)} eu sempre aviso.`:`Combinado: ${esc(m.from)} vai para Propaganda.`);renderSheet();renderDock()});
 function renderMailOpen(box){
   const m=mails.find(x=>x.id===openMail); if(!m){openMail=null;return renderMail(box)}
   if(real&&!m.res&&!resBusy.has(m.id)&&!(m.id in resErro)) setTimeout(()=>resumirMail(m),0);
   box.innerHTML=`<div class="sh-head"><button class="back" data-mailback>${IC.backArrow}E-mails</button><div></div><button class="hbtn" data-close aria-label="Fechar">${IC.x}</button></div>
   <div class="read cardy"><div class="tagline"><span class="pill" style="--c:var(--${m.a})">${esc(ACCTS[m.a].name)}</span>${m.replied?`<span class="pill">respondido</span>`:""}</div>
     <h3>${esc(m.subj)}</h3><div class="meta">De ${esc(m.from)} · para ${esc(ACCTS[m.a].addr)} · ${esc(m.when)}</div><div id="mailRes">${corpoMail(m)}</div></div>
+  ${real&&m.gid&&m.end?crivoMail(m):""}
   <div class="reply">
     <span class="label">Responder com o Guarito</span>
     <form class="composer" id="instrForm"><input id="instrInput" placeholder="Diga o que responder. Ex.: aprovo a capa" aria-label="O que responder" autocomplete="off">
@@ -2709,12 +2722,12 @@ async function notificar(titulo,texto,tag){
 // o app do celular (versão 0.7 em diante) agenda sozinho o resumo e confere os e-mails importantes, mesmo fechado.
 // "imp" liga essa conferência, que também traz as cartinhas; o servidor separa o que a pessoa quis receber
 function nativoAvisos(){if(!NATIVO_AVISOS())return;
-  try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp||FIM.cartas?1:0}))}catch(e){}}
+  try{GuaritoNative.avisos(JSON.stringify({token:real&&eu?eu.token:"",nome:NOME,hora:FIM.hora,on:FIM.on,uteis:FIM.uteis,notif:FIM.notif,imp:FIM.imp||FIM.cartas||FIM.contas||FIM.tarefas?1:0}))}catch(e){}}
 setTimeout(nativoAvisos,1500);
 // O que falta para o celular avisar: "perm" (o Android não deixou notificar), "bat" (a economia de bateria põe o Guarito
 // para dormir) ou "" (tudo certo, ou a pessoa desligou todos os avisos)
 function avisosFalta(){
-  if(!real||!NATIVO_AVISOS()||!((FIM.on&&FIM.notif)||FIM.imp||FIM.cartas)) return "";
+  if(!real||!NATIVO_AVISOS()||!((FIM.on&&FIM.notif)||FIM.imp||FIM.cartas||FIM.contas||FIM.tarefas)) return "";
   const N=window.GuaritoNative;
   try{if(typeof N.podeAvisar==="function"&&!N.podeAvisar())return "perm"; if(typeof N.bateriaLivre==="function"&&!N.bateriaLivre())return "bat"}catch(e){}
   return ""}
@@ -2758,7 +2771,7 @@ function renderFimDia(box){
   let em;
   if(!gcontas.length) em=`<div class="empty">Conecte o Gmail para eu contar os e-mails do dia. <button class="mini" data-open="email">Conectar</button></div>`;
   else if(!r.email) em=`<div class="empty">${diaMailBusy?"Contando os e-mails de hoje…":diaMailErro?(ERRO_GMAIL[diaMailErro]||"Não consegui contar os e-mails agora.")+` <button class="mini" data-fdmail>Tentar de novo</button>`:"Contando os e-mails de hoje…"}</div>`;
-  else{const e=r.email, naoLidos=mails.filter(m=>m.unread).length;
+  else{const e=r.email, naoLidos=bons().filter(m=>m.unread).length;
     em=`<div class="fdnums"><div><b>${e.novos}</b><small>chegaram hoje</small></div><div><b>${e.respondidos}</b><small>respondidos</small></div><div><b>${naoLidos}</b><small>sem ler</small></div></div>`+
       (e.importantes.length?`<span class="label fdsub">Importantes sem ler</span>`+e.importantes.slice(0,6).map(i=>{const m=mails.find(x=>x.gid===i.gid);
         return row(i.assunto,"","var(--email)",{sub:i.de+" · "+i.motivo,late:1,btn:m?`<button class="mini" data-gomail="${m.id}">Abrir</button>`:""})}).join(""):`<small class="fdnote">Nenhum e-mail importante esperando.</small>`)}
@@ -2829,14 +2842,16 @@ function avisosCartao(){
       <form class="add" data-fimadd="${k}"><input id="${id}" placeholder="${ph}" aria-label="${ph}" autocomplete="off" maxlength="60" value="${esc(val)}"><button>Adicionar</button></form>`;
   return `<div class="aj cardy" id="avisosCard"><span class="label">Notificações</span>${st}
     ${ch("notif","Avisar quando o resumo do dia ficar pronto")}
+    ${ch("contas","Avisar contas e boletos, um dia antes e no dia do vencimento")}
+    ${ch("tarefas","Avisar tarefas atrasadas e as do dia, pela manhã")}
     ${ch("cartas","Avisar cartinhas da equipe")}
     ${ch("imp","Avisar e-mails importantes")}
     ${FIM.imp?`<span class="label vlab fdsub2">O que é importante</span>
-      ${ch("contas","Contas a pagar: fatura, boleto, vencimento, cobrança")}
       ${ch("alertas","Alertas de segurança e de pagamento recusado")}
       ${ch("gmail","Escritos por uma pessoa e marcados como importantes pelo Gmail")}
       <span class="label fdsub">Remetentes importantes</span>${lista("vip","Ninguém ainda. Ex.: o e-mail da sua chefia ou da gráfica.","Nome ou e-mail","fimVip",fimNovaVip)}
-      <span class="label fdsub">Palavras no assunto</span>${lista("palavras","Nenhuma palavra.","Ex.: contrato","fimPal",fimNovaPal)}`:""}
+      <span class="label fdsub">Palavras no assunto</span>${lista("palavras","Nenhuma palavra.","Ex.: contrato","fimPal",fimNovaPal)}
+      ${FIM.mudos.length?`<span class="label fdsub">Sempre em Propaganda</span>${FIM.mudos.map((v,i)=>`<div class="mrow"><span>${esc(v)}</span><button data-fimdel="mudos:${i}" aria-label="Tirar ${esc(v)}">${IC.x}</button></div>`).join("")}`:""}`:""}
     ${perm==="granted"&&(nat||!window.GuaritoNative)?`<div class="btns"><button class="btn" data-fimteste>Testar um aviso</button></div>`:""}</div>`}
 function mudaFim(f){f(FIM);FIM=GResumo.config(FIM);try{localStorage.setItem(FIM_KEY,JSON.stringify(FIM))}catch(e){} prefsMexeu(); nativoAvisos(); avisosSelo(); diaMailEm=0}
 function ajPinta(){const b=$("#sheetIn"),sc=b.scrollTop;renderSheet();b.scrollTop=sc}
@@ -2956,8 +2971,9 @@ async function lerGmail(minMs=120000){
     const chegou=gcontas.filter(c=>!antes.has(c.id));
     if(chegou.length){gEsperando=false; say(`Conta ${esc(chegou[0].email)} conectada!`,7000); setState("cheer",1200); som("sucesso")}
     const imp=primeira?[]:novos.map(m=>({m,motivo:GResumo.importante({de:m.from,end:m.end,assunto:m.subj,corpo:m.body,lbl:m.lbl,lista:m.lista},FIM)})).filter(x=>x.motivo);
+    const certos=novos.filter(m=>!ehPromo(m)); syncSoon(1500);   // o servidor pode ter posto boletos em Contas
     if(imp.length&&FIM.imp){avisoImportante(imp)}
-    else if(novos.length&&!primeira&&!openArea&&!flipOpen) say(novos.length===1?`Chegou e-mail de ${esc(novos[0].from)}. <button data-gomail="${novos[0].id}">Ver</button>`:`Chegaram ${novos.length} e-mails novos. <button data-open="email">Ver</button>`,9000);
+    else if(certos.length&&!primeira&&!openArea&&!flipOpen) say(certos.length===1?`Chegou e-mail de ${esc(certos[0].from)}. <button data-gomail="${certos[0].id}">Ver</button>`:`Chegaram ${certos.length} e-mails novos. <button data-open="email">Ver</button>`,9000);
   }finally{gBusy=false; redesenhar(); gPinta()}}
 if(real&&!window.__gBolinha){setTimeout(()=>lerGmail(0),2500); setInterval(()=>{if(!document.hidden)lerGmail(280000)},300000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>lerGmail(gEsperando?0:120000),gEsperando?800:300)})}
@@ -3065,7 +3081,7 @@ function contextText(){
   const fmt=d=>at(d).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   return "Hoje é "+fmt(0)+". Hora atual: "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".\n"+
   "TAREFAS (id | área | texto | prazo | status):\n"+tasks.map(t=>`${t.id} | ${AREAS[t.a].name} | ${t.t} | ${t.due==null?"sem prazo":fmt(t.due)} | ${t.d?"feita":"pendente"}`).join("\n")+
-  "\nE-MAILS (id | conta | de | assunto | lido? | trecho):\n"+mails.slice(0,40).map(m=>`${m.id} | ${ACCTS[m.a].name} | ${m.from} | ${m.subj} | ${m.unread?"não lido":"lido"}${m.replied?" (respondido)":""} | ${m.body.replace(/\s+/g," ").slice(0,160)}`).join("\n")+
+  "\nE-MAILS (id | conta | de | assunto | lido? | trecho):\n"+bons().slice(0,40).map(m=>`${m.id} | ${ACCTS[m.a].name} | ${m.from} | ${m.subj} | ${m.unread?"não lido":"lido"}${m.replied?" (respondido)":""} | ${m.body.replace(/\s+/g," ").slice(0,160)}`).join("\n")+
   "\nCONTAS A PAGAR E ASSINATURAS (nome | tipo | valor | vencimento | status):\n"+bills.map(x=>`${x.name} | ${x.kind} | ${brl(x.val)} | ${fmt(x.due)} | ${x.paid?"paga":"em aberto"}`).join("\n")+
   "\nCOMPRAS E ENTREGAS vistas nos e-mails (loja | item | situação | previsão | valor | rastreio):\n"+(compras().map(c=>`${c.x.loja} | ${compraNome(c)} | ${c.x.faseTxt}${c.x.taxa?" de R$ "+c.x.taxa:""} | ${c.x.quando||"sem previsão"} | ${c.x.valor!=null?brl(c.x.valor):"?"} | ${c.x.rastreio||"sem código"}`).join("\n")||"nenhuma")+
   "\nAVISOS DE CONTA vistos nos e-mails:\n"+(avisos().map(m=>`${lerEmail(m).titulo} | conta ${ACCTS[m.a].name} | ${m.subj}`).join("\n")||"nenhum")+

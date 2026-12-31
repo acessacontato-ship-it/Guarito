@@ -242,12 +242,25 @@ async function gmailGet(at, caminho) {
   if (!r.ok) { const e = new Error("gmail " + r.status); e.status = r.status; throw e; }
   return r.json();
 }
+const B = require("./boletos");
+// dia de hoje e hora no fuso da equipe (o servidor roda em outro)
+const emSP = (ms, o) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", ...o }).format(ms);
+const hojeSP = ms => emSP(ms, { year: "numeric", month: "2-digit", day: "2-digit" }), horaSP = ms => +emSP(ms, { hour: "2-digit", hourCycle: "h23" });
+const tokenDe = async doc => (await pedirToken({ grant_type: "refresh_token", refresh_token: G.decifrar(doc.data().rt, process.env.GMAIL_CLIENT_SECRET) })).access_token;
+// põe em Contas os boletos que chegaram por e-mail; se algo der errado aqui, a leitura dos e-mails segue normalmente
+async function contasDoEmail(uid, docs) {
+  try {
+    const contas = (await Promise.all(docs.map(async d => { try { return { id: contaPublica(d).id, at: await tokenDe(d) }; } catch (e) { return null; } }))).filter(Boolean);
+    if (contas.length) await B.varrer({ db: db(), uid, contas, get: gmailGet, hoje: hojeSP(Date.now()) });
+  } catch (e) { console.error("Erro nas contas por e-mail", e && e.message); }
+}
 // Caixa de entrada dos últimos 14 dias: a lista de ids, quais estão sem ler e o conteúdo só das que o app ainda não tem.
 async function lerCaixa(doc, conhecidos) {
   const at = (await pedirToken({ grant_type: "refresh_token", refresh_token: G.decifrar(doc.data().rt, process.env.GMAIL_CLIENT_SECRET) })).access_token;
   const lista = q => gmailGet(at, "messages?maxResults=" + q[1] + "&q=" + encodeURIComponent(q[0]));
-  const [todas, semLer] = await Promise.all([lista(["in:inbox newer_than:14d", 30]), lista(["in:inbox is:unread newer_than:14d", 60])]);
-  const ids = (todas.messages || []).map(m => String(m.id)), abertas = new Set((semLer.messages || []).map(m => String(m.id)));
+  // propaganda vem em lista separada e curta, para não empurrar para fora os e-mails de verdade
+  const [boas, promo, semLer] = await Promise.all([lista(["in:inbox newer_than:14d -category:promotions -category:social", 30]), lista(["in:inbox newer_than:14d {category:promotions category:social}", 10]), lista(["in:inbox is:unread newer_than:14d", 100])]);
+  const ids = [...new Set([...(boas.messages || []), ...(promo.messages || [])].map(m => String(m.id)))], abertas = new Set((semLer.messages || []).map(m => String(m.id)));
   const buscar = ids.filter(id => !conhecidos.has(id)), mensagens = [];
   for (let i = 0; i < buscar.length; i += 6)
     mensagens.push(...(await Promise.all(buscar.slice(i, i + 6).map(id => gmailGet(at, "messages/" + id + "?format=full").then(G.resumir).catch(() => null)))));
@@ -338,11 +351,13 @@ exports.gmail = onRequest(
         if (ultimoDia.size > 500) ultimoDia.clear();
         ultimoDia.set(chave, agora);
         const cfg = await cfgDe(quem.uid, op === "resumo" ? null : b.cfg);
+        // a primeira conferência do dia também cobre o que chegou depois das 22h de ontem, quando o celular para de conferir
+        const desde = op === "importantes" && horaSP(b.desde) === 0 ? b.desde - 2.5 * 36e5 : b.desde;
         // com os avisos de e-mail desligados, o celular ainda confere as cartinhas: aí nem se lê o Gmail
-        const docs = temGoogle() && (op !== "importantes" || cfg.imp) ? await gmailDocs(quem.uid) : [], contas = {}, revogadas = [];
+        const todosDocs = temGoogle() ? await gmailDocs(quem.uid) : [], docs = op !== "importantes" || cfg.imp ? todosDocs : [], contas = {}, revogadas = [];
         await Promise.all(docs.map(async d => {
           const c = contaPublica(d);
-          try { contas[c.id] = { email: c.email, area: c.area, ...(await diaDaConta(d, b.desde, cfg, op === "importantes")) }; }
+          try { contas[c.id] = { email: c.email, area: c.area, ...(await diaDaConta(d, desde, cfg, op === "importantes")) }; }
           catch (e) { contas[c.id] = { email: c.email, area: c.area, erro: e.revogado || e.status === 401 || e.status === 403 ? "reconectar" : "agora" }; if (e.revogado) revogadas.push(c); console.error("Erro no dia da conta", e.message); }
         }));
         const todas = Object.values(contas).filter(c => !c.erro);
@@ -354,18 +369,30 @@ exports.gmail = onRequest(
             i.titulo = i.motivo === "Conta a pagar" ? "Conta a pagar: " + i.de : "Importante: " + i.de;
             i.abrir = "email";
           }
-          const cartas = cfg.cartas ? await cartasNovas(quem.uid, b.desde) : [];
+          const cartas = cfg.cartas ? await cartasNovas(quem.uid, desde) : [];
+          if (cfg.contas && todosDocs.length) await contasDoEmail(quem.uid, todosDocs);
+          let lembra = [];
+          if (horaSP(agora) >= 8 && (cfg.contas || cfg.tarefas)) try {
+            const s = await db().collection("guarito_dados").doc(quem.uid).get();
+            if (s.exists) lembra = R.lembretes(JSON.parse(s.data().json), hojeSP(agora), cfg);
+          } catch (e) { console.error("Erro nos lembretes", e.message); }
+          // vários e-mails de uma vez viram um aviso só (o celular mostra no máximo 3 por vez e esquece o resto)
+          let emails = mail ? mail.importantes : [];
+          if (emails.length > 1) emails = [{ ...emails[0], titulo: emails.length + " e-mails importantes", texto: emails.slice(0, 4).map(i => i.de + ": " + i.assunto).join("; ") + (emails.length > 4 ? "; e mais " + (emails.length - 4) : ""), abrir: "email" }];
           // conta do Gmail que perdeu a autorização: sem isto os avisos de e-mail paravam em silêncio (um aviso por semana)
           const semana = Math.floor(agora / (7 * 864e5));
           const religar = revogadas.map(c => ({ gid: "reconectar-" + c.id + "-" + semana, tipo: "conta", de: c.email, assunto: "Conecte a conta de novo", motivo: "o Gmail pediu autorização",
             ts: agora, titulo: "Preciso que você reconecte o Gmail", texto: "A conta " + c.email + " perdeu a autorização e eu parei de ver os e-mails dela. Toque para conectar de novo.", abrir: "email" }));
-          // o celular mostra no máximo 3 por vez: primeiro as cartinhas e as contas a religar
-          const lista = cartas.concat(religar, mail ? mail.importantes : []);
+          // também as cartinhas: uma sozinha ou um aviso só
+          const recados = cartas.length > 1 ? [{ ...cartas[0], titulo: cartas.length + " cartinhas da equipe", texto: cartas.map(c => c.de + ": " + c.assunto).join("; ").slice(0, 300) }] : cartas;
+          // no máximo 3 por vez; os lembretes do dia valem o dia inteiro, então o que não couber agora vai na próxima conferência
+          let lista = recados.concat(emails, lembra, religar);
           // app do celular mais velho que o publicado em baixar/: um aviso (uma vez por aparelho) para atualizar.
           // O app 0.10 em diante baixa sozinho em segundo plano; os mais velhos mostram o aviso e abrem o Guarito, que oferece o botão.
           const apk = parseInt(req.get("x-guarito-apk"), 10) || 0;
           if (apk < APK_ATUAL) lista.push({ gid: "atualizar-" + APK_ATUAL, tipo: "atualizar", de: "app novo do Guarito", assunto: "Toque para abrir e atualizar",
             motivo: "versão " + APK_NOME, titulo: "Tem app novo do Guarito", texto: "Toque para atualizar para a versão " + APK_NOME + ".", abrir: "baixar", ts: agora });
+          lista = lista.slice(0, 3);
           // a hora da última conferência, para o cartão de Notificações mostrar se o celular está deixando o Guarito trabalhar
           try { await db().collection("guarito_avisos").doc(quem.uid).set({ ultima: agora, achou: lista.length }, { merge: true }); } catch (e) {}
           return res.json({ contas, mail: { ...(mail || { novos: 0, respondidos: 0, enviados: 0 }), importantes: lista } });
@@ -392,7 +419,7 @@ exports.gmail = onRequest(
         if (ultimaLeitura.size > 500) ultimaLeitura.clear();
         ultimaLeitura.set(quem.uid, agora);
         const conhecidos = new Set((Array.isArray(b.conhecidos) ? b.conhecidos : []).slice(0, 600).map(String));
-        const docs = await gmailDocs(quem.uid), caixas = {}, mensagens = [], contas = [];
+        const docs = await gmailDocs(quem.uid), caixas = {}, mensagens = [], contas = [], boletos = contasDoEmail(quem.uid, docs);
         await Promise.all(docs.map(async d => {
           const c = contaPublica(d);
           try {
@@ -408,6 +435,7 @@ exports.gmail = onRequest(
           }
           contas.push(c);
         }));
+        await boletos;
         return res.json({ contas: contas.sort((x, y) => x.email.localeCompare(y.email)), caixas, mensagens });
       }
       return res.status(400).json({ erro: "op" });
